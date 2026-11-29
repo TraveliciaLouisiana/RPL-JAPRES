@@ -21,7 +21,7 @@ formLogin.addEventListener("submit", async function (event) {
 
     // Arahkan berdasarkan role
     if (user.role === "admin") {
-        window.location.href = "admin-dashboard.html";
+        window.location.href = "/admin/pages/admin-dashboard.html";
     }
     else if (user.role === "mahasiswa") {
         // Cek apakah mahasiswa sudah mengisi form mengisi kelas atau belum
@@ -34,9 +34,10 @@ formLogin.addEventListener("submit", async function (event) {
             return;
         }
         window.location.href = tujuan;
+        window.location.href = "/mahasiswa/pages/jadwal.html";
     }
     else if (user.role === "dosen") {
-        window.location.href = "dosen-dashboard.html";
+        window.location.href = "/dosen/pages/dashboard.html";
     }
 });
 
