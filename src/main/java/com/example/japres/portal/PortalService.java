@@ -14,6 +14,8 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
+import java.util.HashSet;
+import java.util.Set;
 
 @Service
 public class PortalService {
@@ -214,7 +216,77 @@ public class PortalService {
         }
     }
 
-    //HELPER
+    public boolean sudahIsiFrs(String npm) {
+        Integer n = jdbc.queryForObject("SELECT COUNT(*) FROM frs_mengambil WHERE npm = ?", Integer.class, npm);
+        return n != null && n > 0;
+    }
+
+    public List<MataKuliahPilihan> pilihanFrs() {
+        // wadah hasil: kunci = kode mata kuliah, isi = data mata kuliah beserta daftar kelasnya
+        Map<String, MataKuliahPilihan> hasil = new LinkedHashMap<>();
+
+        jdbc.query("""
+                SELECT mk.kode_mk, mk.nama_mk, mk.sks, k.id_kelas, k.nama_kelas
+                FROM kelas k
+                JOIN mata_kuliah mk ON mk.kode_mk = k.kode_mk
+                ORDER BY mk.kode_mk, k.nama_kelas
+                """,
+                rs -> {
+                    // kode ini dijalankan sekali untuk setiap baris hasil query (1 baris = 1 kelas)
+                    String kode = rs.getString("kode_mk");
+
+                    // baca nama dan sks ke variabel dulu di sini, karena di dalam lambda kecil di bawah tidak boleh memanggil rs.getXxx()
+                    String namaMk = rs.getString("nama_mk");
+                    int sks = rs.getInt("sks");
+
+                    // kalau mata kuliah ini belum ada di wadah, buat dulu dengan daftar kelas kosong
+                    hasil.computeIfAbsent(kode, x -> new MataKuliahPilihan(
+                            kode, namaMk, sks, new ArrayList<>()));
+
+                    // tambahkan kelas dari baris ini ke daftar kelas mata kuliah tersebut
+                    hasil.get(kode).kelas().add(
+                            new KelasPilihan(rs.getString("id_kelas"), rs.getString("nama_kelas")));
+                });
+
+        // ubah isi wadah menjadi list biasa untuk dikirim ke browser
+        return new ArrayList<>(hasil.values());
+    }
+
+    // menyimpan FRS mahasiswa; @Transactional = kalau satu insert gagal, semuanya dibatalkan
+    @Transactional
+    public void simpanFrs(String npm, List<String> idKelas) {
+        // harus memilih minimal satu kelas
+        if (idKelas == null || idKelas.isEmpty()) {
+            throw new ApiException(HttpStatus.BAD_REQUEST, "Pilih minimal satu kelas.");
+        }
+
+        // form ini hanya untuk pengisian pertama; kalau FRS sudah ada, tolak supaya data lama tidak tertimpa
+        if (sudahIsiFrs(npm)) {
+            throw new ApiException(HttpStatus.CONFLICT, "FRS Anda sudah tersimpan sebelumnya.");
+        }
+
+        // kode mata kuliah yang sudah dipakai, untuk memastikan 1 mata kuliah hanya 1 kelas
+        Set<String> kodeDipakai = new HashSet<>();
+
+        for (String id : idKelas) {
+            // cari mata kuliah dari kelas ini; kalau kosong berarti id kelasnya tidak ada di database
+            List<String> kode = jdbc.queryForList("SELECT kode_mk FROM kelas WHERE id_kelas = ?", String.class, id);
+            if (kode.isEmpty()) {
+                throw new ApiException(HttpStatus.NOT_FOUND, "Kelas tidak ditemukan: " + id);
+            }
+            // add() mengembalikan false kalau kodenya sudah pernah dimasukkan
+            if (!kodeDipakai.add(kode.get(0))) {
+                throw new ApiException(HttpStatus.BAD_REQUEST, "Satu mata kuliah hanya boleh dipilih satu kelas.");
+            }
+        }
+
+        // semua lolos pemeriksaan, baru disimpan satu per satu
+        for (String id : idKelas) {
+            jdbc.update("INSERT INTO frs_mengambil (npm, id_kelas) VALUES (?, ?)", npm, id);
+        }
+    }
+        
+    // ------------------------------------------------------------------ HELPER
 
     private String tugasBesarDariKelompok(String idKelompok) {
         List<String> tb = jdbc.queryForList("SELECT id_tugas_besar FROM kelompok WHERE id_kelompok = ?", String.class, idKelompok);
