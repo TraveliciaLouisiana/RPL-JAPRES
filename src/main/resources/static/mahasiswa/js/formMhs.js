@@ -251,7 +251,7 @@ async function muatMatkul() {
     } catch (err) {
         // kalau belum login / sesi habis, kembali ke halaman login
         if (err.status === 401 || err.status === 403) {
-            window.location.href = "login.html";
+            window.location.href = "/login/login.html";
             return;
         }
         tampilkanPesan(err.message);
@@ -356,7 +356,7 @@ async function muatNama() {
     } catch (err) {
         // kalau sesi habis / belum login, kembali ke halaman login
         if (err.status === 401 || err.status === 403) {
-            window.location.href = "login.html";
+            window.location.href = "/login/login.html";
         }
     }
 }

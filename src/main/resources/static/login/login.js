@@ -24,17 +24,18 @@ formLogin.addEventListener("submit", async function (event) {
         window.location.href = "/admin/pages/admin-dashboard.html";
     }
     else if (user.role === "mahasiswa") {
-        // Cek apakah mahasiswa sudah mengisi form mengisi kelas atau belum
-        let tujuan = "formMhs.html";
+        // tujuan awal: form pengisian kelas. Pakai alamat lengkap (diawali /) karena login.html sekarang ada di folder /login/, bukan satu folder dengan formMhs.html
+        let tujuan = "/mahasiswa/pages/formMhs.html";
         try {
             const frs = await api("/portal/frs/status");
-            if (frs.sudahIsi) tujuan = "jadwal.html";
+            // kalau FRS sudah terisi, langsung ke jadwal
+            if (frs.sudahIsi) tujuan = "/mahasiswa/pages/jadwal.html";
         } catch (err) {
             alert(err.message);
             return;
         }
+        // pindah halaman satu kali saja, sesuai tujuan di atas
         window.location.href = tujuan;
-        window.location.href = "/mahasiswa/pages/jadwal.html";
     }
     else if (user.role === "dosen") {
         window.location.href = "/dosen/pages/dashboard.html";

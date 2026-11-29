@@ -874,3 +874,417 @@ WARNING: Unmatched cancel notification for request id 160
 2026.11.29 13:12:13 INFO  Memory monitor stopped
 2026.11.29 13:12:13 INFO  shutting down Metals
 2026.11.29 13:12:13 INFO  Exiting server
+2026.11.29 13:21:40 INFO  Started: Metals version 1.6.9 in folders 'D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES' for client Visual Studio Code 1.148.0.
+2026.11.29 13:21:40 INFO  Memory monitor started
+2026.11.29 13:21:42 WARN  Using H2 2.5.250 which is newer than the version Flyway has been verified with. The latest verified version of H2 is 2.3.232.
+2026.11.29 13:21:43 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.29 13:21:43 INFO  Attempting to connect to the build server...
+2026.11.29 13:21:43 INFO  No running Bloop server found, starting one.
+2026.11.29 13:21:48 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.29 13:21:48 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+Nov 29, 2026 1:21:51 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 6
+2026.11.29 13:21:51 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+Nov 29, 2026 1:21:51 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 10
+Nov 29, 2026 1:21:51 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 7
+2026.11.29 13:21:52 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.29 13:21:52 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.29 13:22:03 INFO  Starting compilation server
+2026.11.29 13:22:12 INFO  Tracing is disabled for protocol BSP. To enable tracing of incoming and outgoing JSON messages, create an empty file at D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\.metals\bsp.trace.json or C:\Users\Vilya\AppData\Local\scalameta\metals\cache\bsp.trace.json
+2026.11.29 13:22:13 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 13:22:14 WARN  no build target for: D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java
+Nov 29, 2026 1:22:14 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 23
+2026.11.29 13:22:14 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 13:22:15 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 13:22:15 INFO  time: Connected to build server in 32s
+2026.11.29 13:22:15 INFO  Connected to Build server: Bloop v2.1.2
+2026.11.29 13:22:15 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 13:22:15 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 13:22:16 INFO  time: Imported build in 0.72s
+Nov 29, 2026 1:22:16 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 28
+2026.11.29 13:22:16 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 13:22:24 WARN  Using H2 2.5.250 which is newer than the version Flyway has been verified with. The latest verified version of H2 is 2.3.232.
+2026.11.29 13:22:58 INFO  compiling japres (14 java sources)
+2026.11.29 13:23:00 WARN  javac exited with exit code 1
+2026.11.29 13:23:00 INFO  time: compiled japres in 1.58s
+Nov 29, 2026 1:23:03 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 64
+2026.11.29 13:23:08 INFO  time: indexed workspace in 51s
+2026.11.29 13:23:08 INFO  compiling japres (14 java sources)
+2026.11.29 13:23:08 WARN  javac exited with exit code 1
+2026.11.29 13:23:08 INFO  time: compiled japres in 0.94s
+Nov 29, 2026 1:23:27 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 71
+Nov 29, 2026 1:25:04 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 91
+Nov 29, 2026 1:25:24 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 130
+Nov 29, 2026 1:25:27 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 139
+Nov 29, 2026 1:25:28 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 146
+Nov 29, 2026 1:25:29 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 153
+2026.11.29 13:25:30 INFO  Created report: Optional[file:///D:/Data/Life/UNPAR/SEM%207/RPL/RPL-JAPRES/src/main/java/com/example/japres/portal/PortalController.java]
+2026.11.29 13:25:30 INFO  empty definition using pc, found symbol in pc:  (full report at: "D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\.metals\.reports\metals-full\2026-11-29\r_empty-definition_(japres)_13-25-29-992.md")
+Nov 29, 2026 1:25:30 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 159
+Nov 29, 2026 1:25:30 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 161
+Nov 29, 2026 1:25:31 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 173
+Nov 29, 2026 1:25:32 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 177
+Nov 29, 2026 1:25:37 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 201
+Nov 29, 2026 1:25:42 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 229
+Nov 29, 2026 1:25:42 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 230
+Nov 29, 2026 1:25:42 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 231
+Nov 29, 2026 1:25:54 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 316
+Nov 29, 2026 1:25:55 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 323
+Nov 29, 2026 1:26:01 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 372
+Nov 29, 2026 1:26:01 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 373
+2026.11.29 13:26:45 INFO  file:///D:/Data/Life/UNPAR/SEM%207/RPL/RPL-JAPRES/src/main/java/com/example/japres/portal/PortalService.java:219:13: stale bloop error:  error: illegal start of type
+<<<<<<< HEAD
+            ^
+2026.11.29 13:26:45 INFO  file:///D:/Data/Life/UNPAR/SEM%207/RPL/RPL-JAPRES/src/main/java/com/example/japres/portal/PortalService.java:219:13: stale bloop error:  error: > expected
+<<<<<<< HEAD
+            ^
+2026.11.29 13:26:45 INFO  file:///D:/Data/Life/UNPAR/SEM%207/RPL/RPL-JAPRES/src/main/java/com/example/japres/portal/PortalService.java:220:5: stale bloop error:  error: illegal start of type
+    public boolean sudahIsiFrs(String npm) {
+    ^
+2026.11.29 13:26:45 INFO  file:///D:/Data/Life/UNPAR/SEM%207/RPL/RPL-JAPRES/src/main/java/com/example/japres/portal/PortalService.java:291:8: stale bloop error:  error: illegal start of type
+=======
+       ^
+2026.11.29 13:26:45 INFO  file:///D:/Data/Life/UNPAR/SEM%207/RPL/RPL-JAPRES/src/main/java/com/example/japres/portal/PortalService.java:293:15: stale bloop error:  error: <identifier> expected
+>>>>>>> origin/springboot
+              ^
+2026.11.29 13:26:45 INFO  file:///D:/Data/Life/UNPAR/SEM%207/RPL/RPL-JAPRES/src/main/java/com/example/japres/portal/PortalService.java:293:26: stale bloop error:  error: <identifier> expected
+>>>>>>> origin/springboot
+                         ^
+Nov 29, 2026 1:26:46 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 462
+Nov 29, 2026 1:26:46 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 465
+Nov 29, 2026 1:26:46 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 468
+Nov 29, 2026 1:26:46 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 481
+2026.11.29 13:26:48 INFO  file:///D:/Data/Life/UNPAR/SEM%207/RPL/RPL-JAPRES/src/main/java/com/example/japres/portal/PortalService.java:219:13: stale bloop error:  error: illegal start of type
+<<<<<<< HEAD
+            ^
+2026.11.29 13:26:48 INFO  file:///D:/Data/Life/UNPAR/SEM%207/RPL/RPL-JAPRES/src/main/java/com/example/japres/portal/PortalService.java:219:13: stale bloop error:  error: > expected
+<<<<<<< HEAD
+            ^
+2026.11.29 13:26:48 INFO  file:///D:/Data/Life/UNPAR/SEM%207/RPL/RPL-JAPRES/src/main/java/com/example/japres/portal/PortalService.java:220:5: stale bloop error:  error: illegal start of type
+    public boolean sudahIsiFrs(String npm) {
+    ^
+2026.11.29 13:26:48 INFO  file:///D:/Data/Life/UNPAR/SEM%207/RPL/RPL-JAPRES/src/main/java/com/example/japres/portal/PortalService.java:291:8: stale bloop error:  error: illegal start of type
+=======
+       ^
+2026.11.29 13:26:48 INFO  file:///D:/Data/Life/UNPAR/SEM%207/RPL/RPL-JAPRES/src/main/java/com/example/japres/portal/PortalService.java:293:15: stale bloop error:  error: <identifier> expected
+>>>>>>> origin/springboot
+              ^
+2026.11.29 13:26:48 INFO  file:///D:/Data/Life/UNPAR/SEM%207/RPL/RPL-JAPRES/src/main/java/com/example/japres/portal/PortalService.java:293:26: stale bloop error:  error: <identifier> expected
+>>>>>>> origin/springboot
+                         ^
+2026.11.29 13:26:48 INFO  Created report: Optional[file:///D:/Data/Life/UNPAR/SEM%207/RPL/RPL-JAPRES/src/main/java/com/example/japres/portal/PortalService.java]
+2026.11.29 13:26:48 INFO  empty definition using pc, found symbol in pc:  (full report at: "D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\.metals\.reports\metals-full\2026-11-29\r_empty-definition_(japres)_13-26-48-622.md")
+Nov 29, 2026 1:26:50 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 507
+Nov 29, 2026 1:26:51 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 515
+2026.11.29 13:26:51 INFO  file:///D:/Data/Life/UNPAR/SEM%207/RPL/RPL-JAPRES/src/main/java/com/example/japres/portal/PortalService.java:219:13: stale bloop error:  error: illegal start of type
+<<<<<<< HEAD
+            ^
+2026.11.29 13:26:51 INFO  file:///D:/Data/Life/UNPAR/SEM%207/RPL/RPL-JAPRES/src/main/java/com/example/japres/portal/PortalService.java:219:13: stale bloop error:  error: > expected
+<<<<<<< HEAD
+            ^
+2026.11.29 13:26:51 INFO  file:///D:/Data/Life/UNPAR/SEM%207/RPL/RPL-JAPRES/src/main/java/com/example/japres/portal/PortalService.java:220:5: stale bloop error:  error: illegal start of type
+    public boolean sudahIsiFrs(String npm) {
+    ^
+2026.11.29 13:26:51 INFO  file:///D:/Data/Life/UNPAR/SEM%207/RPL/RPL-JAPRES/src/main/java/com/example/japres/portal/PortalService.java:291:8: stale bloop error:  error: illegal start of type
+=======
+       ^
+2026.11.29 13:26:51 INFO  file:///D:/Data/Life/UNPAR/SEM%207/RPL/RPL-JAPRES/src/main/java/com/example/japres/portal/PortalService.java:293:15: stale bloop error:  error: <identifier> expected
+>>>>>>> origin/springboot
+              ^
+2026.11.29 13:26:51 INFO  file:///D:/Data/Life/UNPAR/SEM%207/RPL/RPL-JAPRES/src/main/java/com/example/japres/portal/PortalService.java:293:26: stale bloop error:  error: <identifier> expected
+>>>>>>> origin/springboot
+                         ^
+2026.11.29 13:26:51 INFO  file:///D:/Data/Life/UNPAR/SEM%207/RPL/RPL-JAPRES/src/main/java/com/example/japres/portal/PortalService.java:219:13: stale bloop error:  error: illegal start of type
+<<<<<<< HEAD
+            ^
+2026.11.29 13:26:51 INFO  file:///D:/Data/Life/UNPAR/SEM%207/RPL/RPL-JAPRES/src/main/java/com/example/japres/portal/PortalService.java:219:13: stale bloop error:  error: > expected
+<<<<<<< HEAD
+            ^
+2026.11.29 13:26:51 INFO  file:///D:/Data/Life/UNPAR/SEM%207/RPL/RPL-JAPRES/src/main/java/com/example/japres/portal/PortalService.java:220:5: stale bloop error:  error: illegal start of type
+    public boolean sudahIsiFrs(String npm) {
+    ^
+2026.11.29 13:26:51 INFO  file:///D:/Data/Life/UNPAR/SEM%207/RPL/RPL-JAPRES/src/main/java/com/example/japres/portal/PortalService.java:291:8: stale bloop error:  error: illegal start of type
+=======
+       ^
+2026.11.29 13:26:51 INFO  file:///D:/Data/Life/UNPAR/SEM%207/RPL/RPL-JAPRES/src/main/java/com/example/japres/portal/PortalService.java:293:15: stale bloop error:  error: <identifier> expected
+>>>>>>> origin/springboot
+              ^
+2026.11.29 13:26:51 INFO  file:///D:/Data/Life/UNPAR/SEM%207/RPL/RPL-JAPRES/src/main/java/com/example/japres/portal/PortalService.java:293:26: stale bloop error:  error: <identifier> expected
+>>>>>>> origin/springboot
+                         ^
+Nov 29, 2026 1:27:00 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 543
+2026.11.29 13:27:00 INFO  file:///D:/Data/Life/UNPAR/SEM%207/RPL/RPL-JAPRES/src/main/java/com/example/japres/portal/PortalService.java:219:13: stale bloop error:  error: illegal start of type
+<<<<<<< HEAD
+            ^
+2026.11.29 13:27:00 INFO  file:///D:/Data/Life/UNPAR/SEM%207/RPL/RPL-JAPRES/src/main/java/com/example/japres/portal/PortalService.java:219:13: stale bloop error:  error: > expected
+<<<<<<< HEAD
+            ^
+2026.11.29 13:27:00 INFO  file:///D:/Data/Life/UNPAR/SEM%207/RPL/RPL-JAPRES/src/main/java/com/example/japres/portal/PortalService.java:220:5: stale bloop error:  error: illegal start of type
+    public boolean sudahIsiFrs(String npm) {
+    ^
+2026.11.29 13:27:00 INFO  file:///D:/Data/Life/UNPAR/SEM%207/RPL/RPL-JAPRES/src/main/java/com/example/japres/portal/PortalService.java:291:8: stale bloop error:  error: illegal start of type
+=======
+       ^
+2026.11.29 13:27:00 INFO  file:///D:/Data/Life/UNPAR/SEM%207/RPL/RPL-JAPRES/src/main/java/com/example/japres/portal/PortalService.java:293:15: stale bloop error:  error: <identifier> expected
+>>>>>>> origin/springboot
+              ^
+2026.11.29 13:27:00 INFO  file:///D:/Data/Life/UNPAR/SEM%207/RPL/RPL-JAPRES/src/main/java/com/example/japres/portal/PortalService.java:293:26: stale bloop error:  error: <identifier> expected
+>>>>>>> origin/springboot
+                         ^
+2026.11.29 13:27:00 INFO  file:///D:/Data/Life/UNPAR/SEM%207/RPL/RPL-JAPRES/src/main/java/com/example/japres/portal/PortalService.java:219:13: stale bloop error:  error: illegal start of type
+<<<<<<< HEAD
+            ^
+2026.11.29 13:27:00 INFO  file:///D:/Data/Life/UNPAR/SEM%207/RPL/RPL-JAPRES/src/main/java/com/example/japres/portal/PortalService.java:219:13: stale bloop error:  error: > expected
+<<<<<<< HEAD
+            ^
+2026.11.29 13:27:00 INFO  file:///D:/Data/Life/UNPAR/SEM%207/RPL/RPL-JAPRES/src/main/java/com/example/japres/portal/PortalService.java:220:5: stale bloop error:  error: illegal start of type
+    public boolean sudahIsiFrs(String npm) {
+    ^
+2026.11.29 13:27:00 INFO  file:///D:/Data/Life/UNPAR/SEM%207/RPL/RPL-JAPRES/src/main/java/com/example/japres/portal/PortalService.java:291:8: stale bloop error:  error: illegal start of type
+=======
+       ^
+2026.11.29 13:27:00 INFO  file:///D:/Data/Life/UNPAR/SEM%207/RPL/RPL-JAPRES/src/main/java/com/example/japres/portal/PortalService.java:293:15: stale bloop error:  error: <identifier> expected
+>>>>>>> origin/springboot
+              ^
+2026.11.29 13:27:00 INFO  file:///D:/Data/Life/UNPAR/SEM%207/RPL/RPL-JAPRES/src/main/java/com/example/japres/portal/PortalService.java:293:26: stale bloop error:  error: <identifier> expected
+>>>>>>> origin/springboot
+                         ^
+2026.11.29 13:27:06 INFO  file:///D:/Data/Life/UNPAR/SEM%207/RPL/RPL-JAPRES/src/main/java/com/example/japres/portal/PortalService.java:219:13: stale bloop error:  error: illegal start of type
+<<<<<<< HEAD
+            ^
+2026.11.29 13:27:06 INFO  file:///D:/Data/Life/UNPAR/SEM%207/RPL/RPL-JAPRES/src/main/java/com/example/japres/portal/PortalService.java:219:13: stale bloop error:  error: > expected
+<<<<<<< HEAD
+            ^
+2026.11.29 13:27:06 INFO  file:///D:/Data/Life/UNPAR/SEM%207/RPL/RPL-JAPRES/src/main/java/com/example/japres/portal/PortalService.java:220:5: stale bloop error:  error: illegal start of type
+    public boolean sudahIsiFrs(String npm) {
+    ^
+2026.11.29 13:27:06 INFO  file:///D:/Data/Life/UNPAR/SEM%207/RPL/RPL-JAPRES/src/main/java/com/example/japres/portal/PortalService.java:291:8: stale bloop error:  error: illegal start of type
+=======
+       ^
+2026.11.29 13:27:06 INFO  file:///D:/Data/Life/UNPAR/SEM%207/RPL/RPL-JAPRES/src/main/java/com/example/japres/portal/PortalService.java:293:15: stale bloop error:  error: <identifier> expected
+>>>>>>> origin/springboot
+              ^
+2026.11.29 13:27:06 INFO  file:///D:/Data/Life/UNPAR/SEM%207/RPL/RPL-JAPRES/src/main/java/com/example/japres/portal/PortalService.java:293:26: stale bloop error:  error: <identifier> expected
+>>>>>>> origin/springboot
+                         ^
+2026.11.29 13:27:11 INFO  file:///D:/Data/Life/UNPAR/SEM%207/RPL/RPL-JAPRES/src/main/java/com/example/japres/portal/PortalService.java:219:13: stale bloop error:  error: illegal start of type
+<<<<<<< HEAD
+            ^
+2026.11.29 13:27:11 INFO  file:///D:/Data/Life/UNPAR/SEM%207/RPL/RPL-JAPRES/src/main/java/com/example/japres/portal/PortalService.java:219:13: stale bloop error:  error: > expected
+<<<<<<< HEAD
+            ^
+2026.11.29 13:27:11 INFO  file:///D:/Data/Life/UNPAR/SEM%207/RPL/RPL-JAPRES/src/main/java/com/example/japres/portal/PortalService.java:220:5: stale bloop error:  error: illegal start of type
+    public boolean sudahIsiFrs(String npm) {
+    ^
+2026.11.29 13:27:11 INFO  file:///D:/Data/Life/UNPAR/SEM%207/RPL/RPL-JAPRES/src/main/java/com/example/japres/portal/PortalService.java:291:8: stale bloop error:  error: illegal start of type
+=======
+       ^
+2026.11.29 13:27:11 INFO  file:///D:/Data/Life/UNPAR/SEM%207/RPL/RPL-JAPRES/src/main/java/com/example/japres/portal/PortalService.java:293:15: stale bloop error:  error: <identifier> expected
+>>>>>>> origin/springboot
+              ^
+2026.11.29 13:27:11 INFO  file:///D:/Data/Life/UNPAR/SEM%207/RPL/RPL-JAPRES/src/main/java/com/example/japres/portal/PortalService.java:293:26: stale bloop error:  error: <identifier> expected
+>>>>>>> origin/springboot
+                         ^
+2026.11.29 13:27:11 INFO  file:///D:/Data/Life/UNPAR/SEM%207/RPL/RPL-JAPRES/src/main/java/com/example/japres/portal/PortalService.java:219:13: stale bloop error:  error: illegal start of type
+<<<<<<< HEAD
+            ^
+2026.11.29 13:27:11 INFO  file:///D:/Data/Life/UNPAR/SEM%207/RPL/RPL-JAPRES/src/main/java/com/example/japres/portal/PortalService.java:219:13: stale bloop error:  error: > expected
+<<<<<<< HEAD
+            ^
+2026.11.29 13:27:11 INFO  file:///D:/Data/Life/UNPAR/SEM%207/RPL/RPL-JAPRES/src/main/java/com/example/japres/portal/PortalService.java:220:5: stale bloop error:  error: illegal start of type
+    public boolean sudahIsiFrs(String npm) {
+    ^
+2026.11.29 13:27:11 INFO  file:///D:/Data/Life/UNPAR/SEM%207/RPL/RPL-JAPRES/src/main/java/com/example/japres/portal/PortalService.java:291:8: stale bloop error:  error: illegal start of type
+=======
+       ^
+2026.11.29 13:27:11 INFO  file:///D:/Data/Life/UNPAR/SEM%207/RPL/RPL-JAPRES/src/main/java/com/example/japres/portal/PortalService.java:293:15: stale bloop error:  error: <identifier> expected
+>>>>>>> origin/springboot
+              ^
+2026.11.29 13:27:11 INFO  file:///D:/Data/Life/UNPAR/SEM%207/RPL/RPL-JAPRES/src/main/java/com/example/japres/portal/PortalService.java:293:26: stale bloop error:  error: <identifier> expected
+>>>>>>> origin/springboot
+                         ^
+Nov 29, 2026 1:27:25 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 613
+Nov 29, 2026 1:27:29 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 620
+Nov 29, 2026 1:30:44 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 632
+Nov 29, 2026 1:30:49 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 644
+Nov 29, 2026 1:30:51 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 647
+Nov 29, 2026 1:30:52 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 648
+Nov 29, 2026 1:30:52 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 649
+Nov 29, 2026 1:32:27 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 731
+Nov 29, 2026 1:32:27 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 732
+Nov 29, 2026 1:32:28 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 735
+Nov 29, 2026 1:32:28 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 733
+Nov 29, 2026 1:32:28 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 737
+Nov 29, 2026 1:32:31 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 742
+Nov 29, 2026 1:32:31 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 741
+Nov 29, 2026 1:32:31 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 745
+Nov 29, 2026 1:32:31 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 738
+Nov 29, 2026 1:32:31 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 750
+Nov 29, 2026 1:32:31 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 748
+Nov 29, 2026 1:32:31 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 749
+Nov 29, 2026 1:32:31 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 754
+Nov 29, 2026 1:32:31 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 740
+Nov 29, 2026 1:32:31 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 753
+Nov 29, 2026 1:32:31 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 756
+Nov 29, 2026 1:32:31 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 744
+Nov 29, 2026 1:32:31 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 761
+2026.11.29 13:32:32 INFO  compiling japres (14 java sources)
+2026.11.29 13:32:33 INFO  file:///D:/Data/Life/UNPAR/SEM%207/RPL/RPL-JAPRES/src/main/java/com/example/japres/portal/PortalService.java:219:13: stale bloop error:  error: illegal start of type
+<<<<<<< HEAD
+            ^
+2026.11.29 13:32:33 WARN  javac exited with exit code 1
+2026.11.29 13:32:33 INFO  file:///D:/Data/Life/UNPAR/SEM%207/RPL/RPL-JAPRES/src/main/java/com/example/japres/portal/PortalService.java:219:13: stale bloop error:  error: illegal start of type
+<<<<<<< HEAD
+            ^
+2026.11.29 13:32:33 INFO  file:///D:/Data/Life/UNPAR/SEM%207/RPL/RPL-JAPRES/src/main/java/com/example/japres/portal/PortalService.java:219:13: stale bloop error:  error: > expected
+<<<<<<< HEAD
+            ^
+2026.11.29 13:32:33 INFO  file:///D:/Data/Life/UNPAR/SEM%207/RPL/RPL-JAPRES/src/main/java/com/example/japres/portal/PortalService.java:220:5: stale bloop error:  error: illegal start of type
+    public boolean sudahIsiFrs(String npm) {
+    ^
+2026.11.29 13:32:33 INFO  file:///D:/Data/Life/UNPAR/SEM%207/RPL/RPL-JAPRES/src/main/java/com/example/japres/portal/PortalService.java:291:8: stale bloop error:  error: illegal start of type
+=======
+       ^
+2026.11.29 13:32:33 INFO  file:///D:/Data/Life/UNPAR/SEM%207/RPL/RPL-JAPRES/src/main/java/com/example/japres/portal/PortalService.java:293:15: stale bloop error:  error: <identifier> expected
+>>>>>>> origin/springboot
+              ^
+2026.11.29 13:32:33 INFO  file:///D:/Data/Life/UNPAR/SEM%207/RPL/RPL-JAPRES/src/main/java/com/example/japres/portal/PortalService.java:293:26: stale bloop error:  error: <identifier> expected
+>>>>>>> origin/springboot
+                         ^
+2026.11.29 13:32:33 INFO  time: compiled japres in 1.05s
+Nov 29, 2026 1:32:56 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 774
+Nov 29, 2026 1:33:43 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 781
+Nov 29, 2026 1:33:45 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 783
+Nov 29, 2026 1:33:45 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 785
+Nov 29, 2026 1:33:54 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 795
+2026.11.29 13:34:11 INFO  compiling japres (14 java sources)
+2026.11.29 13:34:12 INFO  file:///D:/Data/Life/UNPAR/SEM%207/RPL/RPL-JAPRES/src/main/java/com/example/japres/portal/PortalService.java:219:13: stale bloop error:  error: illegal start of type
+<<<<<<< HEAD
+            ^
+2026.11.29 13:34:12 WARN  javac exited with exit code 1
+2026.11.29 13:34:12 INFO  file:///D:/Data/Life/UNPAR/SEM%207/RPL/RPL-JAPRES/src/main/java/com/example/japres/portal/PortalService.java:219:13: stale bloop error:  error: illegal start of type
+<<<<<<< HEAD
+            ^
+2026.11.29 13:34:12 INFO  file:///D:/Data/Life/UNPAR/SEM%207/RPL/RPL-JAPRES/src/main/java/com/example/japres/portal/PortalService.java:219:13: stale bloop error:  error: > expected
+<<<<<<< HEAD
+            ^
+2026.11.29 13:34:12 INFO  file:///D:/Data/Life/UNPAR/SEM%207/RPL/RPL-JAPRES/src/main/java/com/example/japres/portal/PortalService.java:220:5: stale bloop error:  error: illegal start of type
+    public boolean sudahIsiFrs(String npm) {
+    ^
+2026.11.29 13:34:12 INFO  file:///D:/Data/Life/UNPAR/SEM%207/RPL/RPL-JAPRES/src/main/java/com/example/japres/portal/PortalService.java:291:8: stale bloop error:  error: illegal start of type
+=======
+       ^
+2026.11.29 13:34:12 INFO  file:///D:/Data/Life/UNPAR/SEM%207/RPL/RPL-JAPRES/src/main/java/com/example/japres/portal/PortalService.java:293:15: stale bloop error:  error: <identifier> expected
+>>>>>>> origin/springboot
+              ^
+2026.11.29 13:34:12 INFO  file:///D:/Data/Life/UNPAR/SEM%207/RPL/RPL-JAPRES/src/main/java/com/example/japres/portal/PortalService.java:293:26: stale bloop error:  error: <identifier> expected
+>>>>>>> origin/springboot
+                         ^
+2026.11.29 13:34:12 INFO  time: compiled japres in 1.02s
+Nov 29, 2026 1:34:13 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 821
+Nov 29, 2026 1:35:15 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 827
+Nov 29, 2026 1:36:05 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 893
+2026.11.29 13:36:05 INFO  compiling japres (14 java sources)
+Nov 29, 2026 1:36:06 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 907
+Nov 29, 2026 1:36:06 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 909
+2026.11.29 13:36:14 WARN  javac exited with exit code 1
+2026.11.29 13:36:14 INFO  time: compiled japres in 9.57s
+2026.11.29 13:38:49 INFO  Shutting down server
+2026.11.29 13:38:49 INFO  Memory monitor stopped
+2026.11.29 13:38:49 INFO  shutting down Metals
+2026.11.29 13:38:49 INFO  Shut down connection with build server.
+2026.11.29 13:38:51 INFO  Exiting server
+2026.11.29 13:39:26 INFO  Started: Metals version 1.6.9 in folders 'D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES' for client Visual Studio Code 1.148.0.
+2026.11.29 13:39:33 INFO  Memory monitor started
+2026.11.29 13:39:44 WARN  Using H2 2.5.250 which is newer than the version Flyway has been verified with. The latest verified version of H2 is 2.3.232.
+2026.11.29 13:39:47 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.29 13:39:50 INFO  Attempting to connect to the build server...
+2026.11.29 13:39:51 INFO  Found a Bloop server running
+2026.11.29 13:39:52 INFO  Tracing is disabled for protocol BSP. To enable tracing of incoming and outgoing JSON messages, create an empty file at D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\.metals\bsp.trace.json or C:\Users\Vilya\AppData\Local\scalameta\metals\cache\bsp.trace.json
+2026.11.29 13:39:53 INFO  time: Connected to build server in 3.42s
+2026.11.29 13:39:53 INFO  Connected to Build server: Bloop v2.1.2
+2026.11.29 13:39:54 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+Nov 29, 2026 1:39:55 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 2
+2026.11.29 13:39:55 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.29 13:39:55 INFO  time: Imported build in 0.43s
+Nov 29, 2026 1:39:56 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 3
+2026.11.29 13:40:22 WARN  Using H2 2.5.250 which is newer than the version Flyway has been verified with. The latest verified version of H2 is 2.3.232.
+2026.11.29 13:40:25 INFO  time: indexed workspace in 30s
+2026.11.29 13:40:26 INFO  compiling japres (14 java sources)
+2026.11.29 13:40:29 WARN  javac exited with exit code 1
+2026.11.29 13:40:29 INFO  time: compiled japres in 3.97s
+2026.11.29 14:10:06 INFO  compiling japres (14 java sources)
+2026.11.29 14:10:09 WARN  javac exited with exit code 1
+2026.11.29 14:10:09 INFO  time: compiled japres in 2.97s
+2026.11.29 14:10:45 INFO  Shutting down server
+2026.11.29 14:10:45 INFO  Memory monitor stopped
+2026.11.29 14:10:45 INFO  shutting down Metals
+2026.11.29 14:10:45 INFO  Shut down connection with build server.
+2026.11.29 14:10:45 INFO  Exiting server
