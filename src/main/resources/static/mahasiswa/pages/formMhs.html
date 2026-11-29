@@ -4,9 +4,18 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Form Pemilihan Kelas Mahasiswa</title>
+        <script src="../js/api.js" defer></script>
         <link rel="stylesheet" href="../css/formMhs.css">
         <script src="../js/formMhs.js" defer></script>
     </head>
+
+    <!-- popup pesan -->
+    <div class="popupLatar" id="popup">
+        <div class="popupKotak">
+            <p id="popupTeks"></p>
+            <button type="button" class="submitButton" id="popupTombol">OK</button>
+        </div>
+    </div>
 
     <body>
         <div class="container">
@@ -17,7 +26,7 @@
                 </div>
 
                 <div class="namaUser">
-                    Selamat datang, <span id="namaUser">Vivian Kimora</span>
+                    Selamat datang, <span id="namaUser">...</span>
                 </div>
             </header>
 
@@ -25,182 +34,8 @@
                 <h1 class="judulHalaman">Pilih Kelas Perkuliahan Semester Ini</h1>
 
                 <div class="konten">
-                    <div class="daftarMatkul">
-                        <section class="bagianMatkul">
-                            <h2 class="judulBagian">
-                                <span class="nomor">01</span>
-                                Mata Kuliah Wajib
-                            </h2>
-
-                            <div class="matkul">
-                                <div class="infoMatkul">
-                                    <span class="kodeMatkul">AIF233105</span>
-                                    <span class="sksMatkul">4 SKS</span>
-                                </div>
-
-                                <div class="namaMatkul" onclick="bukaKelas(this)">
-                                    <p>Artificial Intelligence</p>
-                                </div>
-
-                                 <div class="pilihanKelas">
-                                    <p onclick="pilihKelas(this)">Kelas A</p>
-                                    <p onclick="pilihKelas(this)">Kelas B</p>
-                                    <p onclick="pilihKelas(this)">Kelas C</p>
-                                </div>   
-                            </div>
-
-                            <div class="matkul">
-                                <div class="infoMatkul">
-                                    <span class="kodeMatkul">AIF233201</span>
-                                    <span class="sksMatkul">3 SKS</span>
-                                </div>
-
-                                <div class="namaMatkul" onclick="bukaKelas(this)">
-                                    <p>Pemograman Berbasis Web</p>
-                                </div>
-
-                                 <div class="pilihanKelas">
-                                    <p onclick="pilihKelas(this)">Kelas A</p>
-                                    <p onclick="pilihKelas(this)">Kelas B</p>
-                                </div>
-                            </div>
-
-                            <div class="matkul">
-                                <div class="infoMatkul">
-                                    <span class="kodeMatkul">AIF233301</span>
-                                    <span class="sksMatkul">2 SKS</span>
-                                </div>
-
-                                <div class="namaMatkul" onclick="bukaKelas(this)">
-                                    <p>Manajemen Proyek</p>
-                                </div>
-
-                                 <div class="pilihanKelas">
-                                    <p onclick="pilihKelas(this)">Kelas A</p>
-                                    <p onclick="pilihKelas(this)">Kelas B</p>
-                                </div>
-                            </div>
-
-                            <div class="matkul">
-                                <div class="infoMatkul">
-                                    <span class="kodeMatkul">AIF233101</span>
-                                    <span class="sksMatkul">4 SKS</span>
-                                </div>
-
-                                <div class="namaMatkul" onclick="bukaKelas(this)">
-                                    <p>Rekayasa Perangkat Lunak</p>
-                                </div>
-
-                                 <div class="pilihanKelas">
-                                    <p onclick="pilihKelas(this)">Kelas A</p>
-                                    <p onclick="pilihKelas(this)">Kelas B</p>
-                                    <p onclick="pilihKelas(this)">Kelas C</p>
-                                </div>
-                            </div>
-
-                            <div class="matkul">
-                                <div class="infoMatkul">
-                                    <span class="kodeMatkul">AIF233107</span>
-                                    <span class="sksMatkul">2 SKS</span>
-                                </div>
-
-                                <div class="namaMatkul" onclick="bukaKelas(this)">
-                                    <p>Desain Antarmuka Grafis</p>
-                                </div>
-
-                                 <div class="pilihanKelas">
-                                    <p onclick="pilihKelas(this)">Kelas A</p>
-                                    <p onclick="pilihKelas(this)">Kelas B</p>
-                                    <p onclick="pilihKelas(this)">Kelas C</p>
-                                </div>
-                            </div>
-                        </section>
-
-                        <section class="bagianMatkul">
-                            <h2 class="judulBagian">
-                                <span class="nomor">02</span>
-                                Mata Kuliah Pilihan
-                            </h2>
-
-                            <div class="matkul">
-                                <div class="infoMatkul">
-                                    <span class="kodeMatkul">AIF233405</span>
-                                    <span class="sksMatkul">3 SKS</span>
-                                </div>
-
-                                <div class="namaMatkul" onclick="bukaKelas(this)">
-                                    <p>Sertifikasi Dasar Google Cloud Computing</p>
-                                </div>
-
-                                 <div class="pilihanKelas">
-                                    <p onclick="pilihKelas(this)">Kelas A</p>
-                                    <p onclick="pilihKelas(this)">Kelas B</p>
-                                </div>   
-                            </div>
-
-                            <div class="matkul">
-                                <div class="infoMatkul">
-                                    <span class="kodeMatkul">AIF233401</span>
-                                    <span class="sksMatkul">3 SKS</span>
-                                </div>
-
-                                <div class="namaMatkul" onclick="bukaKelas(this)">
-                                    <p>Pemograman Python untuk Data Science</p>
-                                </div>
-
-                                 <div class="pilihanKelas">
-                                    <p onclick="pilihKelas(this)">Kelas A</p>
-                                    <p onclick="pilihKelas(this)">Kelas B</p>
-                                </div>   
-                            </div>
-                        </section>
-
-                        <section class="bagianMatkul">
-                            <h2 class="judulBagian">
-                                <span class="nomor">03</span>
-                                Mata Kuliah Umum
-                            </h2>
-
-                            <div class="matkul">
-                                <div class="infoMatkul">
-                                    <span class="kodeMatkul">MKU230120</span>
-                                    <span class="sksMatkul">2 SKS</span>
-                                </div>
-
-                                <div class="namaMatkul" onclick="bukaKelas(this)">
-                                    <p>Bahasa Indonesia</p>
-                                </div>
-
-                                 <div class="pilihanKelas">
-                                    <p onclick="pilihKelas(this)">Kelas A</p>
-                                    <p onclick="pilihKelas(this)">Kelas B</p>
-                                    <p onclick="pilihKelas(this)">Kelas C</p>
-                                    <p onclick="pilihKelas(this)">Kelas D</p>
-                                    <p onclick="pilihKelas(this)">Kelas E</p>
-                                    <p onclick="pilihKelas(this)">Kelas F</p>
-                                </div>   
-                            </div>
-
-                            <div class="matkul">
-                                <div class="infoMatkul">
-                                    <span class="kodeMatkul">MKU230130</span>
-                                    <span class="sksMatkul">2 SKS</span>
-                                </div>
-
-                                <div class="namaMatkul" onclick="bukaKelas(this)">
-                                    <p>Logika</p>
-                                </div>
-
-                                 <div class="pilihanKelas">
-                                    <p onclick="pilihKelas(this)">Kelas A</p>
-                                    <p onclick="pilihKelas(this)">Kelas B</p>
-                                    <p onclick="pilihKelas(this)">Kelas C</p>
-                                    <p onclick="pilihKelas(this)">Kelas D</p>
-                                    <p onclick="pilihKelas(this)">Kelas E</p>
-                                    <p onclick="pilihKelas(this)">Kelas F</p>   
-                                </div>   
-                            </div>
-                        </section>
+                    <div class="daftarMatkul" id="daftarMatkul">
+                        <p>Memuat mata kuliah...</p>       
                     </div>
 
                     <div class="ringkasan">

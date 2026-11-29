@@ -1,0 +1,876 @@
+2026.11.28 21:11:25 INFO  Started: Metals version 1.6.9 in folders 'D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES' for client Visual Studio Code 1.148.0.
+2026.11.28 21:11:25 INFO  Memory monitor started
+2026.11.28 21:11:28 WARN  Using H2 2.5.250 which is newer than the version Flyway has been verified with. The latest verified version of H2 is 2.3.232.
+Nov 28, 2026 9:22:10 PM org.eclipse.lsp4j.jsonrpc.services.GenericEndpoint notify
+INFO: Unsupported notification method: $/setTrace
+2026.11.28 21:35:29 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 21:35:31 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+Nov 28, 2026 9:35:31 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 2
+2026.11.28 21:35:31 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 21:35:31 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+Nov 28, 2026 9:35:31 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 6
+2026.11.28 21:35:41 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 21:35:41 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 21:35:42 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 21:35:42 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 21:35:51 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+Nov 28, 2026 9:35:51 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 21
+2026.11.28 21:35:51 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 21:35:51 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 21:35:52 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 21:35:52 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 21:35:53 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 21:35:53 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 21:35:53 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 21:35:54 WARN  no build target for: D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java
+2026.11.28 21:35:54 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 21:35:54 WARN  Running javac-semanticdb failed for file:///D:/Data/Life/UNPAR/SEM%207/RPL/RPL-JAPRES/src/main/java/com/example/japres/portal/PortalService.java. Output:
+
+2026.11.28 21:36:43 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.28 21:36:43 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.28 21:36:43 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+Nov 28, 2026 9:36:44 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 48
+2026.11.28 21:36:43 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.28 21:36:43 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.28 21:36:46 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.28 21:36:49 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.28 21:37:02 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.28 21:37:04 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.28 21:37:06 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.28 21:37:07 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.28 21:37:09 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.28 21:37:09 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.28 21:37:09 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.28 21:37:09 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.28 21:37:09 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.28 21:37:10 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.28 21:37:09 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.28 21:37:11 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.28 21:37:11 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.28 21:37:11 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.28 21:37:12 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.28 21:37:12 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.28 21:37:12 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.28 21:37:12 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.28 21:37:12 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.28 21:37:13 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.28 21:37:13 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.28 21:37:13 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.28 21:37:15 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.28 21:37:15 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.28 21:47:52 WARN  no build target for: D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java
+2026.11.28 21:47:52 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.28 21:47:52 WARN  Running javac-semanticdb failed for file:///D:/Data/Life/UNPAR/SEM%207/RPL/RPL-JAPRES/src/main/java/com/example/japres/portal/PortalController.java. Output:
+
+2026.11.28 21:47:57 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 21:47:57 WARN  no build target for: D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java
+2026.11.28 21:47:57 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:07:00 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalModels.java. Using fallback presentation compiler.
+2026.11.28 22:07:00 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalModels.java. Using fallback presentation compiler.
+2026.11.28 22:07:00 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalModels.java. Using fallback presentation compiler.
+2026.11.28 22:07:04 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalModels.java. Using fallback presentation compiler.
+2026.11.28 22:07:23 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalModels.java. Using fallback presentation compiler.
+2026.11.28 22:07:25 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalModels.java. Using fallback presentation compiler.
+2026.11.28 22:07:31 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalModels.java. Using fallback presentation compiler.
+2026.11.28 22:07:31 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalModels.java. Using fallback presentation compiler.
+2026.11.28 22:07:31 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalModels.java. Using fallback presentation compiler.
+2026.11.28 22:07:32 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalModels.java. Using fallback presentation compiler.
+2026.11.28 22:07:32 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalModels.java. Using fallback presentation compiler.
+2026.11.28 22:07:32 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalModels.java. Using fallback presentation compiler.
+2026.11.28 22:07:33 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalModels.java. Using fallback presentation compiler.
+2026.11.28 22:07:32 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalModels.java. Using fallback presentation compiler.
+2026.11.28 22:07:35 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalModels.java. Using fallback presentation compiler.
+2026.11.28 22:07:35 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalModels.java. Using fallback presentation compiler.
+2026.11.28 22:07:35 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalModels.java. Using fallback presentation compiler.
+2026.11.28 22:07:36 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalModels.java. Using fallback presentation compiler.
+2026.11.28 22:07:36 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalModels.java. Using fallback presentation compiler.
+2026.11.28 22:07:36 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalModels.java. Using fallback presentation compiler.
+2026.11.28 22:07:38 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalModels.java. Using fallback presentation compiler.
+2026.11.28 22:07:38 WARN  no build target for: D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalModels.java
+2026.11.28 22:07:38 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalModels.java. Using fallback presentation compiler.
+2026.11.28 22:07:38 WARN  Running javac-semanticdb failed for file:///D:/Data/Life/UNPAR/SEM%207/RPL/RPL-JAPRES/src/main/java/com/example/japres/portal/PortalModels.java. Output:
+
+2026.11.28 22:07:38 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalModels.java. Using fallback presentation compiler.
+2026.11.28 22:07:39 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalModels.java. Using fallback presentation compiler.
+2026.11.28 22:07:52 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalModels.java. Using fallback presentation compiler.
+2026.11.28 22:07:52 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalModels.java. Using fallback presentation compiler.
+2026.11.28 22:07:52 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalModels.java. Using fallback presentation compiler.
+2026.11.28 22:07:53 WARN  no build target for: D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalModels.java
+2026.11.28 22:07:53 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalModels.java. Using fallback presentation compiler.
+2026.11.28 22:07:58 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:07:58 WARN  no build target for: D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java
+2026.11.28 22:07:58 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:08:43 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:08:51 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:08:57 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:08:57 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:08:57 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:08:58 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:08:58 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:08:58 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:08:59 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:08:59 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:08:59 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:08:59 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:01 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:01 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:01 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:01 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:02 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:02 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:02 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:04 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:04 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:04 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:05 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:06 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:06 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:06 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:07 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:08 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:08 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:08 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:08 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:08 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:09 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:11 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:11 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:11 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:13 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:13 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:13 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:13 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:13 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:14 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:14 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:14 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+Nov 28, 2026 10:09:14 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 324
+2026.11.28 22:09:17 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:18 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:17 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:17 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:18 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:18 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:18 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:18 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:18 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:19 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:18 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:18 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:19 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:18 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:19 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:19 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:19 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:19 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:20 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:19 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:19 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:19 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:20 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:19 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:19 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:20 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:21 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:21 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:21 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:21 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:21 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:21 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:21 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:21 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:21 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:21 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:21 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:22 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:22 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:21 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:22 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:22 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:22 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:22 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:23 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:23 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:23 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:23 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:23 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:23 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:23 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:23 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:24 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:24 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:24 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:25 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:24 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:25 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:25 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:25 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:25 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:25 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:26 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:25 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:25 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:25 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:26 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:26 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:26 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:26 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:26 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:26 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:26 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:26 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:26 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:26 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:27 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:26 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:27 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:27 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:27 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:27 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:27 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:28 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:27 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:28 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:28 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:29 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:28 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:28 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:28 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:28 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:29 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:28 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:30 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:30 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:30 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:30 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:30 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:30 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:31 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:31 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:31 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:31 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:31 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:31 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:31 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:31 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:31 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:32 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:32 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:32 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:32 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:32 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:33 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:32 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:32 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:32 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:33 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:33 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:33 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:33 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:33 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:33 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:33 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:33 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:34 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:33 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:33 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:34 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:33 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:34 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:34 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:34 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:34 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:34 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:34 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:34 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:35 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:35 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:35 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:36 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:37 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:37 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:37 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:43 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:43 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:43 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:43 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:43 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:43 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:43 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:43 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:48 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:48 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:49 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:48 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:49 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:48 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:48 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:49 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:49 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:49 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:49 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:49 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:49 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:49 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:50 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:49 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:51 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:51 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:52 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:52 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:52 WARN  no build target for: D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java
+2026.11.28 22:09:52 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:52 WARN  Running javac-semanticdb failed for file:///D:/Data/Life/UNPAR/SEM%207/RPL/RPL-JAPRES/src/main/java/com/example/japres/portal/PortalService.java. Output:
+
+2026.11.28 22:09:53 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:53 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:53 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:53 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:55 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:55 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:55 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:58 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:09:58 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:10:20 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:10:20 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:10:20 WARN  no build target for: D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java
+2026.11.28 22:10:20 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:10:20 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:10:21 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:10:21 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:10:21 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalModels.java. Using fallback presentation compiler.
+2026.11.28 22:10:22 WARN  no build target for: D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalModels.java
+2026.11.28 22:10:21 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalModels.java. Using fallback presentation compiler.
+2026.11.28 22:10:22 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalModels.java. Using fallback presentation compiler.
+2026.11.28 22:10:21 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalModels.java. Using fallback presentation compiler.
+2026.11.28 22:10:25 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:10:25 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:10:25 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:10:25 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:10:25 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:10:25 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:10:27 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:10:27 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:10:28 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:10:28 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:10:28 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:10:29 WARN  no build target for: D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java
+2026.11.28 22:10:29 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:10:29 WARN  Running javac-semanticdb failed for file:///D:/Data/Life/UNPAR/SEM%207/RPL/RPL-JAPRES/src/main/java/com/example/japres/portal/PortalService.java. Output:
+
+2026.11.28 22:10:30 WARN  no build target for: D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java
+2026.11.28 22:10:29 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:10:30 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:10:31 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:10:34 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:10:34 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:10:34 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:10:38 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.28 22:10:38 WARN  no build target for: D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java
+2026.11.28 22:10:38 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.28 22:10:59 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.28 22:11:00 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.28 22:11:03 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.28 22:11:03 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.28 22:11:03 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.28 22:11:03 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.28 22:11:04 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.28 22:11:03 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.28 22:11:04 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.28 22:11:04 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.28 22:11:04 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.28 22:11:05 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.28 22:11:05 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.28 22:11:06 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.28 22:11:06 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.28 22:11:06 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.28 22:11:06 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.28 22:11:07 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.28 22:11:08 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.28 22:11:08 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.28 22:11:09 WARN  no build target for: D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java
+2026.11.28 22:11:09 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.28 22:11:09 WARN  Running javac-semanticdb failed for file:///D:/Data/Life/UNPAR/SEM%207/RPL/RPL-JAPRES/src/main/java/com/example/japres/portal/PortalController.java. Output:
+
+2026.11.28 22:11:51 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.28 22:11:55 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:11:55 WARN  no build target for: D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java
+2026.11.28 22:11:55 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:11:55 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+Nov 28, 2026 10:11:55 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 740
+2026.11.28 22:11:55 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:11:55 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:11:55 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:13:35 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:13:37 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:13:39 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:13:46 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:13:53 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:13:53 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:13:53 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:13:57 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:13:57 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:13:58 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:14:24 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:14:24 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:14:24 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:14:25 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:14:25 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:14:26 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:14:25 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:14:26 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:14:27 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:14:27 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:14:27 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:14:27 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:14:29 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:14:29 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:14:29 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:14:29 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:14:30 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:14:30 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:14:30 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:14:30 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:14:30 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:14:30 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:14:31 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:14:31 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:14:30 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:14:31 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:14:32 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:14:32 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:14:32 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:14:32 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:14:32 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:14:34 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:14:36 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:14:48 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:15:51 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:15:51 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:15:54 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:15:54 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:16:05 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:16:05 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:16:05 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:16:07 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:16:07 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:16:08 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:16:08 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:16:08 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:16:08 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:16:08 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:16:09 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:16:09 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:16:12 WARN  Running javac-semanticdb failed for file:///D:/Data/Life/UNPAR/SEM%207/RPL/RPL-JAPRES/src/main/java/com/example/japres/portal/PortalService.java. Output:
+
+2026.11.28 22:16:12 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:16:12 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:16:12 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:16:12 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:16:12 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:16:12 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:16:12 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:16:12 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:16:13 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:16:43 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:16:45 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:16:45 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:16:45 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:17:15 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:17:16 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:18:35 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:18:35 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:18:35 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:43:56 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:43:56 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:43:57 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:43:57 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:43:57 WARN  Running javac-semanticdb failed for file:///D:/Data/Life/UNPAR/SEM%207/RPL/RPL-JAPRES/src/main/java/com/example/japres/portal/PortalService.java. Output:
+
+2026.11.28 22:43:58 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:43:59 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:44:00 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:44:04 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:44:04 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:44:04 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:44:04 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:44:05 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:44:05 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:44:14 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:44:16 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:44:16 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:44:16 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:44:16 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:44:16 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:44:16 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:44:17 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:44:17 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:44:17 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:44:26 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:44:46 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:44:50 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.28 22:44:50 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+Nov 28, 2026 10:45:00 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 1315
+2026.11.29 02:25:24 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:25:27 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:25:27 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:25:27 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:25:29 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:25:40 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:25:42 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:25:42 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:25:43 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:25:43 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:26:20 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:26:27 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:26:36 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:26:36 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:26:39 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:26:39 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:26:39 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:26:40 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:26:44 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:26:54 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:26:54 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:26:56 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:26:56 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:26:56 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:26:56 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:26:57 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:26:58 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:27:00 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:27:00 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:27:01 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:27:01 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:27:01 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:27:01 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:27:04 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:27:04 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:27:06 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:27:09 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:27:09 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:27:13 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:27:14 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:27:17 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:27:17 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+Nov 29, 2026 2:27:17 AM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 1491
+2026.11.29 02:27:25 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:27:25 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:27:25 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:27:26 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:27:26 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:27:27 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:27:27 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:27:27 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:27:29 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:27:30 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:27:30 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:27:31 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:27:31 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:27:33 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:27:34 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:27:35 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:27:35 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:27:35 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:27:35 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:27:49 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:27:50 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:27:50 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:27:57 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:27:58 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:27:58 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:28:00 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:28:00 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:28:00 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:28:00 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:28:01 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:28:01 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:28:01 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:28:01 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:28:02 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:28:03 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:28:03 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:28:03 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:28:03 WARN  no build target for: D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java
+2026.11.29 02:28:03 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:28:04 WARN  Running javac-semanticdb failed for file:///D:/Data/Life/UNPAR/SEM%207/RPL/RPL-JAPRES/src/main/java/com/example/japres/portal/PortalService.java. Output:
+
+2026.11.29 02:28:12 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:28:14 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:28:16 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:28:16 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:28:16 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:28:27 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:28:27 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:28:27 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:28:33 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:28:40 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:34:44 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:34:44 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:34:44 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:34:44 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:34:45 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+Nov 29, 2026 2:34:45 AM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 1665
+2026.11.29 02:34:44 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:34:44 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:34:46 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:34:46 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:34:46 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:34:46 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:34:46 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:34:46 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:34:47 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:34:47 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:34:47 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+Nov 29, 2026 2:34:47 AM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 1684
+2026.11.29 02:34:47 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:34:47 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:34:47 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:34:47 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:34:47 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:34:47 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+Nov 29, 2026 2:34:48 AM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 1691
+2026.11.29 02:34:47 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 02:34:48 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 11:57:33 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalModels.java. Using fallback presentation compiler.
+2026.11.29 11:57:33 WARN  no build target for: D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalModels.java
+2026.11.29 11:57:33 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalModels.java. Using fallback presentation compiler.
+2026.11.29 11:57:33 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalModels.java. Using fallback presentation compiler.
+2026.11.29 11:57:33 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalModels.java. Using fallback presentation compiler.
+2026.11.29 11:57:34 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalModels.java. Using fallback presentation compiler.
+2026.11.29 11:57:35 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalModels.java. Using fallback presentation compiler.
+2026.11.29 11:57:35 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 11:57:36 WARN  no build target for: D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java
+Nov 29, 2026 11:57:36 AM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 1709
+2026.11.29 11:57:36 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 11:57:36 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 11:57:37 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 11:57:37 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 11:57:38 WARN  no build target for: D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java
+2026.11.29 11:57:39 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 11:57:43 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.29 12:02:08 INFO  Shutting down server
+2026.11.29 12:02:08 INFO  Memory monitor stopped
+2026.11.29 12:02:08 INFO  shutting down Metals
+2026.11.29 12:02:08 INFO  Exiting server
+2026.11.29 12:41:20 INFO  Tracing is disabled for protocol LSP. To enable tracing of incoming and outgoing JSON messages, create an empty file at d:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\.metals\lsp.trace.json or C:\Users\Vilya\AppData\Local\scalameta\metals\cache\lsp.trace.json
+2026.11.29 12:41:23 INFO  logging to files D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\.metals\metals.log
+2026.11.29 12:41:23 INFO  Started: Metals version 1.6.9 in folders 'D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES' for client Visual Studio Code 1.148.0.
+2026.11.29 12:41:23 INFO  Memory monitor started
+2026.11.29 12:41:25 WARN  Using H2 2.5.250 which is newer than the version Flyway has been verified with. The latest verified version of H2 is 2.3.232.
+2026.11.29 12:41:25 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.29 12:41:26 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.29 12:41:28 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.29 12:41:28 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.29 12:41:35 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.29 12:41:35 INFO  running 'D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\gradlew.bat --stacktrace --console=plain --init-script C:\Users\Vilya\AppData\Local\Temp\metals11033375531278724532\init-script.gradle bloopInstall'
+2026.11.29 12:41:40 INFO  user cancelled gradle bloopInstall
+2026.11.29 12:41:40 WARN  no build target for: D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java
+2026.11.29 12:41:40 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.29 12:41:40 WARN  Running javac-semanticdb failed for file:///D:/Data/Life/UNPAR/SEM%207/RPL/RPL-JAPRES/src/main/java/com/example/japres/portal/PortalController.java. Output:
+
+2026.11.29 12:41:43 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.29 12:41:43 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.29 12:41:48 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.29 12:41:48 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.29 12:41:49 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.29 12:41:49 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.29 12:41:49 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.29 12:41:53 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.29 12:42:13 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.29 12:42:13 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.29 12:42:14 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.29 12:42:14 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.29 12:42:15 WARN  Running javac-semanticdb failed for file:///D:/Data/Life/UNPAR/SEM%207/RPL/RPL-JAPRES/src/main/java/com/example/japres/portal/PortalController.java. Output:
+
+2026.11.29 12:42:14 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.29 12:42:15 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+Nov 29, 2026 12:42:16 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 36
+2026.11.29 12:42:15 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.29 12:42:16 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.29 12:42:16 WARN  Running javac-semanticdb failed for file:///D:/Data/Life/UNPAR/SEM%207/RPL/RPL-JAPRES/src/main/java/com/example/japres/portal/PortalController.java. Output:
+
+2026.11.29 12:42:15 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.29 12:42:17 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.29 12:42:17 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.29 12:42:17 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.29 12:42:18 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+Nov 29, 2026 12:42:18 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 47
+2026.11.29 12:42:18 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.29 12:42:18 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+Nov 29, 2026 12:42:19 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 50
+2026.11.29 12:42:18 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.29 12:42:19 WARN  Running javac-semanticdb failed for file:///D:/Data/Life/UNPAR/SEM%207/RPL/RPL-JAPRES/src/main/java/com/example/japres/portal/PortalController.java. Output:
+
+2026.11.29 12:42:20 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+Nov 29, 2026 12:42:21 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 55
+2026.11.29 12:42:21 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.29 12:42:20 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.29 12:42:20 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.29 12:42:23 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.29 12:42:23 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.29 12:42:27 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.29 12:42:45 WARN  no build target for: D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java
+2026.11.29 12:42:45 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 12:42:46 WARN  Running javac-semanticdb failed for file:///D:/Data/Life/UNPAR/SEM%207/RPL/RPL-JAPRES/src/main/java/com/example/japres/portal/PortalService.java. Output:
+
+Nov 29, 2026 12:42:46 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 80
+2026.11.29 12:42:46 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 12:42:46 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 12:42:46 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+Nov 29, 2026 12:42:47 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 84
+Nov 29, 2026 12:42:47 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 83
+2026.11.29 12:42:48 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 12:42:50 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 12:42:50 INFO  > Task :configureBloopInstall
+2026.11.29 12:42:50 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 12:42:52 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+Nov 29, 2026 12:42:52 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 113
+2026.11.29 12:42:52 INFO  time: ran 'gradle bloopInstall' in 1m17s
+2026.11.29 12:42:53 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 12:42:53 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 12:42:54 WARN  Running javac-semanticdb failed for file:///D:/Data/Life/UNPAR/SEM%207/RPL/RPL-JAPRES/src/main/java/com/example/japres/portal/PortalService.java. Output:
+
+2026.11.29 12:42:54 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 12:42:55 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 12:42:55 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 12:42:55 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 12:42:55 WARN  Running javac-semanticdb failed for file:///D:/Data/Life/UNPAR/SEM%207/RPL/RPL-JAPRES/src/main/java/com/example/japres/portal/PortalService.java. Output:
+
+2026.11.29 12:42:55 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 12:42:55 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 12:42:56 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 12:42:56 INFO  Created report: Optional[file:///D:/Data/Life/UNPAR/SEM%207/RPL/RPL-JAPRES/src/main/java/com/example/japres/portal/PortalService.java]
+2026.11.29 12:42:56 INFO  empty definition using pc, found symbol in pc: java/util/HashSet# (full report at: "D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\.metals\.reports\metals-full\2026-11-29\r_empty-definition_12-42-56-418.md")
+2026.11.29 12:42:56 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 12:42:56 WARN  no build target for: D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java
+2026.11.29 12:42:56 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 12:42:56 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 12:42:57 INFO  empty definition using pc, found symbol in pc: java/util/HashSet# (full report at: "D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\.metals\.reports\metals-full\2026-11-29\r_empty-definition_12-42-56-418.md")
+2026.11.29 12:42:58 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 12:42:58 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.29 12:42:58 WARN  no build target for: D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java
+2026.11.29 12:42:58 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.29 12:42:58 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+Nov 29, 2026 12:42:59 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 147
+2026.11.29 12:42:59 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.29 12:43:00 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.29 12:43:00 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+Nov 29, 2026 12:43:00 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 155
+2026.11.29 12:43:00 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.29 12:43:00 WARN  no build target for: D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java
+2026.11.29 12:43:00 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.29 12:43:01 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 12:43:01 WARN  no build target for: D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java
+2026.11.29 12:43:01 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+Nov 29, 2026 12:43:01 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 160
+2026.11.29 12:43:01 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 12:43:01 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 12:43:01 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 12:43:02 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 12:43:02 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 12:43:04 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 12:43:09 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 12:43:09 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 12:43:10 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 12:43:10 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 12:43:10 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 12:43:12 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 12:43:12 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 12:43:12 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 12:43:12 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 12:43:12 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 12:43:13 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 12:43:13 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 12:43:13 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 12:43:13 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 12:43:13 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 12:43:13 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 12:43:16 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 12:43:17 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 12:43:19 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 12:43:20 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 12:43:20 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 12:43:20 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 12:43:21 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 12:43:21 WARN  Running javac-semanticdb failed for file:///D:/Data/Life/UNPAR/SEM%207/RPL/RPL-JAPRES/src/main/java/com/example/japres/portal/PortalService.java. Output:
+
+2026.11.29 12:43:20 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 12:43:21 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 12:43:21 WARN  Running javac-semanticdb failed for file:///D:/Data/Life/UNPAR/SEM%207/RPL/RPL-JAPRES/src/main/java/com/example/japres/portal/PortalService.java. Output:
+
+2026.11.29 12:43:22 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 12:43:22 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 12:43:21 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 12:43:22 WARN  Running javac-semanticdb failed for file:///D:/Data/Life/UNPAR/SEM%207/RPL/RPL-JAPRES/src/main/java/com/example/japres/portal/PortalService.java. Output:
+
+2026.11.29 12:43:24 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 12:43:24 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 12:43:25 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 12:43:25 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 12:43:25 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 12:43:26 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 12:43:26 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 12:43:26 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 12:43:29 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 12:43:29 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 12:43:29 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 12:43:30 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 12:43:30 WARN  Running javac-semanticdb failed for file:///D:/Data/Life/UNPAR/SEM%207/RPL/RPL-JAPRES/src/main/java/com/example/japres/portal/PortalService.java. Output:
+
+2026.11.29 12:43:30 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 12:43:30 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 12:43:30 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 12:43:32 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 12:43:43 WARN  no build target for: D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java
+2026.11.29 12:43:43 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 12:47:18 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.29 12:47:18 WARN  no build target for: D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java
+2026.11.29 12:47:18 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.29 12:47:18 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.29 12:47:18 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.29 12:47:19 WARN  no build target for: D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalModels.java
+2026.11.29 12:47:18 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalModels.java. Using fallback presentation compiler.
+2026.11.29 12:47:19 WARN  Running javac-semanticdb failed for file:///D:/Data/Life/UNPAR/SEM%207/RPL/RPL-JAPRES/src/main/java/com/example/japres/portal/PortalModels.java. Output:
+
+2026.11.29 12:47:19 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalModels.java. Using fallback presentation compiler.
+2026.11.29 12:47:19 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalModels.java. Using fallback presentation compiler.
+2026.11.29 12:47:19 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalModels.java. Using fallback presentation compiler.
+2026.11.29 12:47:20 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalModels.java. Using fallback presentation compiler.
+2026.11.29 12:47:21 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 12:47:20 WARN  no build target for: D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java
+2026.11.29 12:47:21 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 12:52:12 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalModels.java. Using fallback presentation compiler.
+2026.11.29 12:58:49 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 12:58:50 WARN  no build target for: D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java
+2026.11.29 12:58:50 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 12:58:50 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 12:58:51 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.11.29 12:58:52 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalController.java. Using fallback presentation compiler.
+2026.11.29 13:12:13 INFO  Shutting down server
+2026.11.29 13:12:13 INFO  Memory monitor stopped
+2026.11.29 13:12:13 INFO  shutting down Metals
+2026.11.29 13:12:13 INFO  Exiting server

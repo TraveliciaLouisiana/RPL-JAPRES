@@ -32,6 +32,9 @@ public class PortalController {
 
     public record BuatKelompokRequest(String kodeMk) {}
 
+    // bentuk JSON yang dikirim form: {"idKelas": ["AIF233101-A", "AIF233201-B", ...]}
+    public record SimpanFrsRequest(List<String> idKelas) {}
+
     private static String npm(HttpServletRequest request) {
         return SessionUser.wajib(request, "mahasiswa").id();
     }
@@ -39,6 +42,26 @@ public class PortalController {
     @GetMapping("/profil")
     public Profil profil(HttpServletRequest request) {
         return service.profil(npm(request));
+    }
+
+    @GetMapping("/frs/status")
+    public Map<String, Boolean> statusFrs(HttpServletRequest request) {
+        return Map.of("sudahIsi", service.sudahIsiFrs(npm(request)));
+    }
+
+    @GetMapping("/frs/pilihan")
+    public List<MataKuliahPilihan> pilihanFrs(HttpServletRequest request) {
+        npm(request);
+        return service.pilihanFrs();
+    }
+
+    // menerima daftar kelas pilihan mahasiswa, lalu menyimpannya ke database
+    @PostMapping("/frs")
+    public ResponseEntity<Void> simpanFrs(@RequestBody SimpanFrsRequest body, HttpServletRequest request) {
+        // npm(request) = NPM dari sesi login, jadi mahasiswa tidak bisa menyimpan FRS atas nama orang lain
+        service.simpanFrs(npm(request), body.idKelas());
+        // 204 = berhasil, tidak ada isi yang dikembalikan
+        return ResponseEntity.noContent().build();
     }
 
     @GetMapping("/mata-kuliah")

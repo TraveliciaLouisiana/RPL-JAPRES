@@ -1,0 +1,1779 @@
+{
+    "version": "1.4.0",
+    "project": {
+        "name": "japres",
+        "directory": "D:\\Data\\Life\\UNPAR\\SEM 7\\RPL\\RPL-JAPRES",
+        "workspaceDir": "D:\\Data\\Life\\UNPAR\\SEM 7\\RPL\\RPL-JAPRES",
+        "sources": [
+            "D:\\Data\\Life\\UNPAR\\SEM 7\\RPL\\RPL-JAPRES\\src\\main\\java"
+        ],
+        "dependencies": [
+            
+        ],
+        "classpath": [
+            "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.projectlombok\\lombok\\1.18.48\\6858f13541bab505384f07053c5a7b539bbfd3e3\\lombok-1.18.48.jar",
+            "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot-starter-jdbc\\4.2.0\\e3b70efd93aa472747793628615fa22ba68a887d\\spring-boot-starter-jdbc-4.2.0.jar",
+            "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot-starter-thymeleaf\\4.2.0\\be929aa8f84810b7d97654c31b87216423c312a3\\spring-boot-starter-thymeleaf-4.2.0.jar",
+            "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot-starter-webmvc\\4.2.0\\8a978c9362fe4e1fc49b53dff9eefb6782ca3320\\spring-boot-starter-webmvc-4.2.0.jar",
+            "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot-starter-jackson\\4.2.0\\926e1361171edcc8a1a599ebbe2e467964ce38ff\\spring-boot-starter-jackson-4.2.0.jar",
+            "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot-starter-tomcat\\4.2.0\\ed3c0c5879952648f9fc4a788494e9df45f628ae\\spring-boot-starter-tomcat-4.2.0.jar",
+            "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot-starter\\4.2.0\\c6374dd5b0dacf0ee8d96a1b87eac261e75c04f6\\spring-boot-starter-4.2.0.jar",
+            "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot-jdbc\\4.2.0\\1d5759ba5aca75587b5b2148bad2ae8e0dd7a12\\spring-boot-jdbc-4.2.0.jar",
+            "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\com.zaxxer\\HikariCP\\7.1.0\\13ac26e0d5ef25ae7f1515e59e525c500f013ccc\\HikariCP-7.1.0.jar",
+            "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot-thymeleaf\\4.2.0\\b4f9589156f9d9146bf2526fbab843181ff8ac1a\\spring-boot-thymeleaf-4.2.0.jar",
+            "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot-http-converter\\4.2.0\\4cb2c55788831ed566322500dda58546dc3cd5c\\spring-boot-http-converter-4.2.0.jar",
+            "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot-webmvc\\4.2.0\\301aa50c82653ed8b25293fb712e0debdc4dfd27\\spring-boot-webmvc-4.2.0.jar",
+            "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot-starter-logging\\4.2.0\\f118efbf2913a1c398e9ca384a1a0c3e5b7666d6\\spring-boot-starter-logging-4.2.0.jar",
+            "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot-autoconfigure\\4.2.0\\1d7325263a9b347c0aeda645bf4f99a33beeff6e\\spring-boot-autoconfigure-4.2.0.jar",
+            "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot-starter-tomcat-runtime\\4.2.0\\aa82ef84695f41f022b22349d372048da7f580e0\\spring-boot-starter-tomcat-runtime-4.2.0.jar",
+            "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\jakarta.annotation\\jakarta.annotation-api\\3.0.0\\54f928fadec906a99d558536756d171917b9d936\\jakarta.annotation-api-3.0.0.jar",
+            "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.yaml\\snakeyaml\\2.7\\47713fda569f07641538ff7f2fa9cb3ead4603e5\\snakeyaml-2.7.jar",
+            "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot-sql\\4.2.0\\5682c7055b96aea16cfc0c3ceb83d9b573058184\\spring-boot-sql-4.2.0.jar",
+            "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot-transaction\\4.2.0\\3de77d71578ea7030c229da7b1cd35260bfb880d\\spring-boot-transaction-4.2.0.jar",
+            "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot-jackson\\4.2.0\\58e1e4498310c34c1f950e1114e20aab33e00b0a\\spring-boot-jackson-4.2.0.jar",
+            "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot-servlet\\4.2.0\\f826d01a01e44aca831a1f685028eff3459b8334\\spring-boot-servlet-4.2.0.jar",
+            "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot-persistence\\4.2.0\\ff39eb86613aa61a3070b444d87d9c16aa94abb9\\spring-boot-persistence-4.2.0.jar",
+            "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot-tomcat\\4.2.0\\2e58121379b89f5da72be99ea2b4e3614472eaf1\\spring-boot-tomcat-4.2.0.jar",
+            "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot-web-server\\4.2.0\\92b1010456653644bdbb018b44413c77138a9b8e\\spring-boot-web-server-4.2.0.jar",
+            "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot\\4.2.0\\9bc4b841308565a687751e36b5fa438bf308e5a5\\spring-boot-4.2.0.jar",
+            "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework\\spring-jdbc\\7.1.0\\a8502b026866b690bdd2951a8dbeca4c4352ed66\\spring-jdbc-7.1.0.jar",
+            "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.thymeleaf\\thymeleaf-spring6\\3.1.7.RELEASE\\690ddff66ac54067002dbf72dd93b1c05cd4d83\\thymeleaf-spring6-3.1.7.RELEASE.jar",
+            "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\ch.qos.logback\\logback-classic\\1.6.6\\f15ab9bd8e49bc9ee3a0a8f12396721b5c064a40\\logback-classic-1.6.6.jar",
+            "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.apache.logging.log4j\\log4j-to-slf4j\\2.26.1\\a5100727b898c513fda177a4f388299a5fe5955f\\log4j-to-slf4j-2.26.1.jar",
+            "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.slf4j\\jul-to-slf4j\\2.0.20\\f227b76739ea6a0e014478659d72bdc455fd7fd2\\jul-to-slf4j-2.0.20.jar",
+            "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.thymeleaf\\thymeleaf\\3.1.7.RELEASE\\ebfcf4dd941a02e95aeb6e2db1aec663ef24d4a1\\thymeleaf-3.1.7.RELEASE.jar",
+            "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.slf4j\\slf4j-api\\2.0.20\\7fea9d92ba67e9b3c8f03515fb202b86a1fe44f6\\slf4j-api-2.0.20.jar",
+            "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework\\spring-webmvc\\7.1.0\\6f584dd555224de27cfbdd9f00b9a13c428081d9\\spring-webmvc-7.1.0.jar",
+            "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework\\spring-web\\7.1.0\\716a572fdd31ec77ca8cf273cd4d72606f88fe16\\spring-web-7.1.0.jar",
+            "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework\\spring-context\\7.1.0\\c9fd44e5ecf760e26624e06f5b9cfe7a81fc8eee\\spring-context-7.1.0.jar",
+            "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework\\spring-tx\\7.1.0\\f73e0f6d6e6c7296de01939c002f8214e837cb91\\spring-tx-7.1.0.jar",
+            "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework\\spring-aop\\7.1.0\\a582ee9ecba09a0cda76f2ab71de8ea0f70614a8\\spring-aop-7.1.0.jar",
+            "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework\\spring-beans\\7.1.0\\ebb6c6f0bc3f4e0284ffd6742a19a2763fcfc354\\spring-beans-7.1.0.jar",
+            "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework\\spring-expression\\7.1.0\\761bfe8c794fed99970d2f5b2d0d126e07ce4147\\spring-expression-7.1.0.jar",
+            "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework\\spring-core\\7.1.0\\6afb11683c0a61d7ab6320e9e5cedcd37a9d5735\\spring-core-7.1.0.jar",
+            "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\io.micrometer\\micrometer-observation\\1.18.0\\4931c0535b7c5b4da3f6f07ffb8bae52b2146cf6\\micrometer-observation-1.18.0.jar",
+            "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\tools.jackson.core\\jackson-core\\3.1.8\\7d15ed4f722805d4d1413b9537b2f86ab76178a9\\jackson-core-3.1.8.jar",
+            "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\tools.jackson.core\\jackson-databind\\3.1.8\\57f38eece00f227b26916130502ec4082c1b87a5\\jackson-databind-3.1.8.jar",
+            "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.apache.tomcat.embed\\tomcat-embed-websocket\\11.0.27\\f94e1b5ad075e0a8d47aa8fe9c9d8d842eb1d67e\\tomcat-embed-websocket-11.0.27.jar",
+            "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.apache.tomcat.embed\\tomcat-embed-core\\11.0.27\\30cc98777f843d290bbca645f15c54864cc64491\\tomcat-embed-core-11.0.27.jar",
+            "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.apache.tomcat.embed\\tomcat-embed-el\\11.0.27\\349ae4673953057dc8d0f51f17e5cf7088cca660\\tomcat-embed-el-11.0.27.jar",
+            "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\ch.qos.logback\\logback-core\\1.6.6\\c0e91a311875ae18be99cc74c2a0218d15391184\\logback-core-1.6.6.jar",
+            "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.apache.logging.log4j\\log4j-api\\2.26.1\\b9864ed8d0c01f65f3b0bf70f1447e5cc1b49c24\\log4j-api-2.26.1.jar",
+            "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\io.micrometer\\micrometer-commons\\1.18.0\\bbc61093f157420ad19075123cd1cf32ddae1bc5\\micrometer-commons-1.18.0.jar",
+            "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.jspecify\\jspecify\\1.0.1\\3d60fd98eb8ade73004f4195c37b6317e02cf3d7\\jspecify-1.0.1.jar",
+            "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\biz.aQute.bnd\\biz.aQute.bnd.annotation\\7.1.0\\2f2be18c936d08cf46ea6cfa0043f34afdf38705\\biz.aQute.bnd.annotation-7.1.0.jar",
+            "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\com.google.errorprone\\error_prone_annotations\\2.38.0\\fc0ae991433e8590ba51cd558421478318a74c8c\\error_prone_annotations-2.38.0.jar",
+            "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.osgi\\org.osgi.annotation.bundle\\2.0.0\\f5c2cd6e670c3c5d440d3003efd5ef2ead5c68eb\\org.osgi.annotation.bundle-2.0.0.jar",
+            "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.osgi\\org.osgi.annotation.versioning\\1.1.2\\dc3cd4ec96c0b3c5459fe00694bd73a816ecf93e\\org.osgi.annotation.versioning-1.1.2.jar",
+            "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\commons-logging\\commons-logging\\1.4.0\\e8f6313365dfa0580e49c58837afc8caa9b4ce05\\commons-logging-1.4.0.jar",
+            "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.attoparser\\attoparser\\2.0.10.RELEASE\\acf77e51742a6e15f89fb511322f42041565e6f4\\attoparser-2.0.10.RELEASE.jar",
+            "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.unbescape\\unbescape\\1.1.8.RELEASE\\24ff8ddd9eabd20d15f753f01bc0a44458db85c0\\unbescape-1.1.8.RELEASE.jar",
+            "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\com.fasterxml.jackson.core\\jackson-annotations\\2.21\\b1bc1868bf02dc0bd6c7836257a036a331005309\\jackson-annotations-2.21.jar",
+            "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.osgi\\org.osgi.resource\\1.0.0\\343c88949132984b3f2d4175a72c40b77dc65619\\org.osgi.resource-1.0.0.jar",
+            "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.osgi\\org.osgi.service.serviceloader\\1.0.0\\3728ff37909c6a3c1870b3e851342d9f2bd3cc63\\org.osgi.service.serviceloader-1.0.0.jar"
+        ],
+        "out": "D:\\Data\\Life\\UNPAR\\SEM 7\\RPL\\RPL-JAPRES\\.bloop\\japres\\build",
+        "classesDir": "D:\\Data\\Life\\UNPAR\\SEM 7\\RPL\\RPL-JAPRES\\.bloop\\japres\\build\\classes",
+        "resources": [
+            "D:\\Data\\Life\\UNPAR\\SEM 7\\RPL\\RPL-JAPRES\\src\\main\\resources"
+        ],
+        "java": {
+            "options": [
+                "-target",
+                "21",
+                "-source",
+                "21",
+                "-encoding",
+                "UTF-8",
+                "-h",
+                "D:\\Data\\Life\\UNPAR\\SEM 7\\RPL\\RPL-JAPRES\\build\\generated\\sources\\headers\\java\\main",
+                "-g",
+                "-sourcepath",
+                "",
+                "-processorpath",
+                "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.projectlombok\\lombok\\1.18.48\\6858f13541bab505384f07053c5a7b539bbfd3e3\\lombok-1.18.48.jar",
+                "-s",
+                "D:\\Data\\Life\\UNPAR\\SEM 7\\RPL\\RPL-JAPRES\\build\\generated\\sources\\annotationProcessor\\java\\main",
+                "-XDuseUnsharedTable=true",
+                "-parameters"
+            ]
+        },
+        "platform": {
+            "name": "jvm",
+            "config": {
+                "home": "C:\\Users\\Vilya\\AppData\\Local\\Programs\\Eclipse Adoptium\\jdk-21.0.13.9-hotspot",
+                "options": [
+                    
+                ]
+            },
+            "mainClass": [
+                
+            ],
+            "classpath": [
+                "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot-devtools\\4.2.0\\c3caec96e618313209e40fb454371f36e9ad7b1a\\spring-boot-devtools-4.2.0.jar",
+                "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot-starter-jdbc\\4.2.0\\e3b70efd93aa472747793628615fa22ba68a887d\\spring-boot-starter-jdbc-4.2.0.jar",
+                "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot-starter-thymeleaf\\4.2.0\\be929aa8f84810b7d97654c31b87216423c312a3\\spring-boot-starter-thymeleaf-4.2.0.jar",
+                "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot-starter-webmvc\\4.2.0\\8a978c9362fe4e1fc49b53dff9eefb6782ca3320\\spring-boot-starter-webmvc-4.2.0.jar",
+                "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.postgresql\\postgresql\\42.7.14\\e7c94ce80cb1dd9875ff44ffe6a40a8aaa3eefd\\postgresql-42.7.14.jar",
+                "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot-starter-jackson\\4.2.0\\926e1361171edcc8a1a599ebbe2e467964ce38ff\\spring-boot-starter-jackson-4.2.0.jar",
+                "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot-starter-tomcat\\4.2.0\\ed3c0c5879952648f9fc4a788494e9df45f628ae\\spring-boot-starter-tomcat-4.2.0.jar",
+                "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot-starter\\4.2.0\\c6374dd5b0dacf0ee8d96a1b87eac261e75c04f6\\spring-boot-starter-4.2.0.jar",
+                "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot-autoconfigure\\4.2.0\\1d7325263a9b347c0aeda645bf4f99a33beeff6e\\spring-boot-autoconfigure-4.2.0.jar",
+                "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot-jdbc\\4.2.0\\1d5759ba5aca75587b5b2148bad2ae8e0dd7a12\\spring-boot-jdbc-4.2.0.jar",
+                "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot-thymeleaf\\4.2.0\\b4f9589156f9d9146bf2526fbab843181ff8ac1a\\spring-boot-thymeleaf-4.2.0.jar",
+                "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot-webmvc\\4.2.0\\301aa50c82653ed8b25293fb712e0debdc4dfd27\\spring-boot-webmvc-4.2.0.jar",
+                "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot-http-converter\\4.2.0\\4cb2c55788831ed566322500dda58546dc3cd5c\\spring-boot-http-converter-4.2.0.jar",
+                "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot-sql\\4.2.0\\5682c7055b96aea16cfc0c3ceb83d9b573058184\\spring-boot-sql-4.2.0.jar",
+                "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot-transaction\\4.2.0\\3de77d71578ea7030c229da7b1cd35260bfb880d\\spring-boot-transaction-4.2.0.jar",
+                "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot-jackson\\4.2.0\\58e1e4498310c34c1f950e1114e20aab33e00b0a\\spring-boot-jackson-4.2.0.jar",
+                "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot-servlet\\4.2.0\\f826d01a01e44aca831a1f685028eff3459b8334\\spring-boot-servlet-4.2.0.jar",
+                "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot-persistence\\4.2.0\\ff39eb86613aa61a3070b444d87d9c16aa94abb9\\spring-boot-persistence-4.2.0.jar",
+                "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot-starter-tomcat-runtime\\4.2.0\\aa82ef84695f41f022b22349d372048da7f580e0\\spring-boot-starter-tomcat-runtime-4.2.0.jar",
+                "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot-tomcat\\4.2.0\\2e58121379b89f5da72be99ea2b4e3614472eaf1\\spring-boot-tomcat-4.2.0.jar",
+                "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot-web-server\\4.2.0\\92b1010456653644bdbb018b44413c77138a9b8e\\spring-boot-web-server-4.2.0.jar",
+                "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot\\4.2.0\\9bc4b841308565a687751e36b5fa438bf308e5a5\\spring-boot-4.2.0.jar",
+                "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\com.zaxxer\\HikariCP\\7.1.0\\13ac26e0d5ef25ae7f1515e59e525c500f013ccc\\HikariCP-7.1.0.jar",
+                "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.checkerframework\\checker-qual\\3.55.1\\3d40699936a66b2d4c1f759f2f1a0446c8cf64fc\\checker-qual-3.55.1.jar",
+                "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework\\spring-webmvc\\7.1.0\\6f584dd555224de27cfbdd9f00b9a13c428081d9\\spring-webmvc-7.1.0.jar",
+                "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework\\spring-context\\7.1.0\\c9fd44e5ecf760e26624e06f5b9cfe7a81fc8eee\\spring-context-7.1.0.jar",
+                "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework\\spring-jdbc\\7.1.0\\a8502b026866b690bdd2951a8dbeca4c4352ed66\\spring-jdbc-7.1.0.jar",
+                "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework\\spring-web\\7.1.0\\716a572fdd31ec77ca8cf273cd4d72606f88fe16\\spring-web-7.1.0.jar",
+                "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework\\spring-aop\\7.1.0\\a582ee9ecba09a0cda76f2ab71de8ea0f70614a8\\spring-aop-7.1.0.jar",
+                "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework\\spring-tx\\7.1.0\\f73e0f6d6e6c7296de01939c002f8214e837cb91\\spring-tx-7.1.0.jar",
+                "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework\\spring-beans\\7.1.0\\ebb6c6f0bc3f4e0284ffd6742a19a2763fcfc354\\spring-beans-7.1.0.jar",
+                "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework\\spring-expression\\7.1.0\\761bfe8c794fed99970d2f5b2d0d126e07ce4147\\spring-expression-7.1.0.jar",
+                "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework\\spring-core\\7.1.0\\6afb11683c0a61d7ab6320e9e5cedcd37a9d5735\\spring-core-7.1.0.jar",
+                "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot-starter-logging\\4.2.0\\f118efbf2913a1c398e9ca384a1a0c3e5b7666d6\\spring-boot-starter-logging-4.2.0.jar",
+                "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\jakarta.annotation\\jakarta.annotation-api\\3.0.0\\54f928fadec906a99d558536756d171917b9d936\\jakarta.annotation-api-3.0.0.jar",
+                "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.yaml\\snakeyaml\\2.7\\47713fda569f07641538ff7f2fa9cb3ead4603e5\\snakeyaml-2.7.jar",
+                "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.thymeleaf\\thymeleaf-spring6\\3.1.7.RELEASE\\690ddff66ac54067002dbf72dd93b1c05cd4d83\\thymeleaf-spring6-3.1.7.RELEASE.jar",
+                "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\ch.qos.logback\\logback-classic\\1.6.6\\f15ab9bd8e49bc9ee3a0a8f12396721b5c064a40\\logback-classic-1.6.6.jar",
+                "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.apache.logging.log4j\\log4j-to-slf4j\\2.26.1\\a5100727b898c513fda177a4f388299a5fe5955f\\log4j-to-slf4j-2.26.1.jar",
+                "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.slf4j\\jul-to-slf4j\\2.0.20\\f227b76739ea6a0e014478659d72bdc455fd7fd2\\jul-to-slf4j-2.0.20.jar",
+                "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.thymeleaf\\thymeleaf\\3.1.7.RELEASE\\ebfcf4dd941a02e95aeb6e2db1aec663ef24d4a1\\thymeleaf-3.1.7.RELEASE.jar",
+                "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.slf4j\\slf4j-api\\2.0.20\\7fea9d92ba67e9b3c8f03515fb202b86a1fe44f6\\slf4j-api-2.0.20.jar",
+                "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\commons-logging\\commons-logging\\1.4.0\\e8f6313365dfa0580e49c58837afc8caa9b4ce05\\commons-logging-1.4.0.jar",
+                "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\io.micrometer\\micrometer-observation\\1.18.0\\4931c0535b7c5b4da3f6f07ffb8bae52b2146cf6\\micrometer-observation-1.18.0.jar",
+                "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\io.micrometer\\micrometer-commons\\1.18.0\\bbc61093f157420ad19075123cd1cf32ddae1bc5\\micrometer-commons-1.18.0.jar",
+                "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.jspecify\\jspecify\\1.0.1\\3d60fd98eb8ade73004f4195c37b6317e02cf3d7\\jspecify-1.0.1.jar",
+                "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\tools.jackson.core\\jackson-core\\3.1.8\\7d15ed4f722805d4d1413b9537b2f86ab76178a9\\jackson-core-3.1.8.jar",
+                "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\tools.jackson.core\\jackson-databind\\3.1.8\\57f38eece00f227b26916130502ec4082c1b87a5\\jackson-databind-3.1.8.jar",
+                "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.apache.tomcat.embed\\tomcat-embed-websocket\\11.0.27\\f94e1b5ad075e0a8d47aa8fe9c9d8d842eb1d67e\\tomcat-embed-websocket-11.0.27.jar",
+                "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.apache.tomcat.embed\\tomcat-embed-core\\11.0.27\\30cc98777f843d290bbca645f15c54864cc64491\\tomcat-embed-core-11.0.27.jar",
+                "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.apache.tomcat.embed\\tomcat-embed-el\\11.0.27\\349ae4673953057dc8d0f51f17e5cf7088cca660\\tomcat-embed-el-11.0.27.jar",
+                "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\ch.qos.logback\\logback-core\\1.6.6\\c0e91a311875ae18be99cc74c2a0218d15391184\\logback-core-1.6.6.jar",
+                "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.apache.logging.log4j\\log4j-api\\2.26.1\\b9864ed8d0c01f65f3b0bf70f1447e5cc1b49c24\\log4j-api-2.26.1.jar",
+                "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.attoparser\\attoparser\\2.0.10.RELEASE\\acf77e51742a6e15f89fb511322f42041565e6f4\\attoparser-2.0.10.RELEASE.jar",
+                "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.unbescape\\unbescape\\1.1.8.RELEASE\\24ff8ddd9eabd20d15f753f01bc0a44458db85c0\\unbescape-1.1.8.RELEASE.jar",
+                "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\com.fasterxml.jackson.core\\jackson-annotations\\2.21\\b1bc1868bf02dc0bd6c7836257a036a331005309\\jackson-annotations-2.21.jar"
+            ]
+        },
+        "resolution": {
+            "modules": [
+                {
+                    "organization": "org.junit.platform",
+                    "name": "junit-platform-engine",
+                    "version": "6.1.3",
+                    "artifacts": [
+                        {
+                            "name": "junit-platform-engine",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.junit.platform\\junit-platform-engine\\6.1.3\\cf9b02d898d4f0e09a9f143ce2a0b88ebfa49b7d\\junit-platform-engine-6.1.3-sources.jar"
+                        },
+                        {
+                            "name": "junit-platform-engine",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.junit.platform\\junit-platform-engine\\6.1.3\\e48a6061b576ebe36eac3b518dc917c23d119a91\\junit-platform-engine-6.1.3.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "org.springframework.boot",
+                    "name": "spring-boot-starter-logging",
+                    "version": "4.2.0",
+                    "artifacts": [
+                        {
+                            "name": "spring-boot-starter-logging",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot-starter-logging\\4.2.0\\f118efbf2913a1c398e9ca384a1a0c3e5b7666d6\\spring-boot-starter-logging-4.2.0-sources.jar"
+                        },
+                        {
+                            "name": "spring-boot-starter-logging",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot-starter-logging\\4.2.0\\f118efbf2913a1c398e9ca384a1a0c3e5b7666d6\\spring-boot-starter-logging-4.2.0.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "org.opentest4j",
+                    "name": "opentest4j",
+                    "version": "1.3.0",
+                    "artifacts": [
+                        {
+                            "name": "opentest4j",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.opentest4j\\opentest4j\\1.3.0\\152ea56b3a72f655d4fd677fc0ef2596c3dd5e6e\\opentest4j-1.3.0.jar"
+                        },
+                        {
+                            "name": "opentest4j",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.opentest4j\\opentest4j\\1.3.0\\afb8ff23cffb021c56f333953aebfe6e8818568e\\opentest4j-1.3.0-sources.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "org.springframework.boot",
+                    "name": "spring-boot-jackson",
+                    "version": "4.2.0",
+                    "artifacts": [
+                        {
+                            "name": "spring-boot-jackson",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot-jackson\\4.2.0\\58e1e4498310c34c1f950e1114e20aab33e00b0a\\spring-boot-jackson-4.2.0.jar"
+                        },
+                        {
+                            "name": "spring-boot-jackson",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot-jackson\\4.2.0\\2619fe71bbf2a2b41cc3f0e874c1e3d91ec515d9\\spring-boot-jackson-4.2.0-sources.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "org.apache.logging.log4j",
+                    "name": "log4j-to-slf4j",
+                    "version": "2.26.1",
+                    "artifacts": [
+                        {
+                            "name": "log4j-to-slf4j",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.apache.logging.log4j\\log4j-to-slf4j\\2.26.1\\a5100727b898c513fda177a4f388299a5fe5955f\\log4j-to-slf4j-2.26.1.jar"
+                        },
+                        {
+                            "name": "log4j-to-slf4j",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.apache.logging.log4j\\log4j-to-slf4j\\2.26.1\\b25ff6c40f6d3c3e905dfab6be6e08e50a3a8aff\\log4j-to-slf4j-2.26.1-sources.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "net.bytebuddy",
+                    "name": "byte-buddy-agent",
+                    "version": "1.18.17",
+                    "artifacts": [
+                        {
+                            "name": "byte-buddy-agent",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\net.bytebuddy\\byte-buddy-agent\\1.18.17\\a0e86fda8a3d67cfc2d4a6f2efbca863d3908eb0\\byte-buddy-agent-1.18.17-sources.jar"
+                        },
+                        {
+                            "name": "byte-buddy-agent",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\net.bytebuddy\\byte-buddy-agent\\1.18.17\\16c2b8827ef3d3bd0009885203ab81498b04b0a8\\byte-buddy-agent-1.18.17.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "com.vaadin.external.google",
+                    "name": "android-json",
+                    "version": "0.0.20131108.vaadin1",
+                    "artifacts": [
+                        {
+                            "name": "android-json",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\com.vaadin.external.google\\android-json\\0.0.20131108.vaadin1\\fa26d351fe62a6a17f5cda1287c1c6110dec413f\\android-json-0.0.20131108.vaadin1.jar"
+                        },
+                        {
+                            "name": "android-json",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\com.vaadin.external.google\\android-json\\0.0.20131108.vaadin1\\bf42d7e47a3228513b626dd7d37ac6f072aeca4f\\android-json-0.0.20131108.vaadin1-sources.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "org.springframework.boot",
+                    "name": "spring-boot-starter-jdbc",
+                    "version": "4.2.0",
+                    "artifacts": [
+                        {
+                            "name": "spring-boot-starter-jdbc",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot-starter-jdbc\\4.2.0\\e3b70efd93aa472747793628615fa22ba68a887d\\spring-boot-starter-jdbc-4.2.0-sources.jar"
+                        },
+                        {
+                            "name": "spring-boot-starter-jdbc",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot-starter-jdbc\\4.2.0\\e3b70efd93aa472747793628615fa22ba68a887d\\spring-boot-starter-jdbc-4.2.0.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "org.springframework.boot",
+                    "name": "spring-boot-jdbc",
+                    "version": "4.2.0",
+                    "artifacts": [
+                        {
+                            "name": "spring-boot-jdbc",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot-jdbc\\4.2.0\\da8bb74b704d55757aefc2c7bc06e6e9aa4e3116\\spring-boot-jdbc-4.2.0-sources.jar"
+                        },
+                        {
+                            "name": "spring-boot-jdbc",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot-jdbc\\4.2.0\\1d5759ba5aca75587b5b2148bad2ae8e0dd7a12\\spring-boot-jdbc-4.2.0.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "org.springframework",
+                    "name": "spring-test",
+                    "version": "7.1.0",
+                    "artifacts": [
+                        {
+                            "name": "spring-test",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework\\spring-test\\7.1.0\\40932f22ca42e6c37425714d8d4a981376c10c66\\spring-test-7.1.0-sources.jar"
+                        },
+                        {
+                            "name": "spring-test",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework\\spring-test\\7.1.0\\82cf5b07885eb4f50b4fc41a7e372c8577339dc5\\spring-test-7.1.0.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "org.springframework",
+                    "name": "spring-core",
+                    "version": "7.1.0",
+                    "artifacts": [
+                        {
+                            "name": "spring-core",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework\\spring-core\\7.1.0\\6afb11683c0a61d7ab6320e9e5cedcd37a9d5735\\spring-core-7.1.0.jar"
+                        },
+                        {
+                            "name": "spring-core",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework\\spring-core\\7.1.0\\c367075ef69027bcc4ba7b1fbc022bc115f04bb\\spring-core-7.1.0-sources.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "org.objenesis",
+                    "name": "objenesis",
+                    "version": "3.3",
+                    "artifacts": [
+                        {
+                            "name": "objenesis",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.objenesis\\objenesis\\3.3\\5fef34eeee6816b0ba2170755a8a9db7744990c3\\objenesis-3.3-sources.jar"
+                        },
+                        {
+                            "name": "objenesis",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.objenesis\\objenesis\\3.3\\1049c09f1de4331e8193e579448d0916d75b7631\\objenesis-3.3.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "com.zaxxer",
+                    "name": "HikariCP",
+                    "version": "7.1.0",
+                    "artifacts": [
+                        {
+                            "name": "HikariCP",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\com.zaxxer\\HikariCP\\7.1.0\\d2f154403e7567d3958e1865014944c0b54080a\\HikariCP-7.1.0-sources.jar"
+                        },
+                        {
+                            "name": "HikariCP",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\com.zaxxer\\HikariCP\\7.1.0\\13ac26e0d5ef25ae7f1515e59e525c500f013ccc\\HikariCP-7.1.0.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "org.springframework",
+                    "name": "spring-web",
+                    "version": "7.1.0",
+                    "artifacts": [
+                        {
+                            "name": "spring-web",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework\\spring-web\\7.1.0\\45b2413b3181274a4db2727d0faf5ab729ce95b9\\spring-web-7.1.0-sources.jar"
+                        },
+                        {
+                            "name": "spring-web",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework\\spring-web\\7.1.0\\716a572fdd31ec77ca8cf273cd4d72606f88fe16\\spring-web-7.1.0.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "org.hamcrest",
+                    "name": "hamcrest",
+                    "version": "3.0",
+                    "artifacts": [
+                        {
+                            "name": "hamcrest",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.hamcrest\\hamcrest\\3.0\\9344495cae4f29f88b2e3d8927878dca65cb42bd\\hamcrest-3.0-sources.jar"
+                        },
+                        {
+                            "name": "hamcrest",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.hamcrest\\hamcrest\\3.0\\8fd9b78a8e6a6510a078a9e30e9e86a6035cfaf7\\hamcrest-3.0.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "org.osgi",
+                    "name": "org.osgi.annotation.versioning",
+                    "version": "1.1.2",
+                    "artifacts": [
+                        {
+                            "name": "org.osgi.annotation.versioning",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.osgi\\org.osgi.annotation.versioning\\1.1.2\\dc3cd4ec96c0b3c5459fe00694bd73a816ecf93e\\org.osgi.annotation.versioning-1.1.2.jar"
+                        },
+                        {
+                            "name": "org.osgi.annotation.versioning",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.osgi\\org.osgi.annotation.versioning\\1.1.2\\e6df443d6fbda19c147f7b82171007de8d62471b\\org.osgi.annotation.versioning-1.1.2-sources.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "org.attoparser",
+                    "name": "attoparser",
+                    "version": "2.0.10.RELEASE",
+                    "artifacts": [
+                        {
+                            "name": "attoparser",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.attoparser\\attoparser\\2.0.10.RELEASE\\31b6571246065d67470d70626e57a54f788242b9\\attoparser-2.0.10.RELEASE-sources.jar"
+                        },
+                        {
+                            "name": "attoparser",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.attoparser\\attoparser\\2.0.10.RELEASE\\acf77e51742a6e15f89fb511322f42041565e6f4\\attoparser-2.0.10.RELEASE.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "org.apiguardian",
+                    "name": "apiguardian-api",
+                    "version": "1.1.2",
+                    "artifacts": [
+                        {
+                            "name": "apiguardian-api",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.apiguardian\\apiguardian-api\\1.1.2\\e0787a997746ac32639e0bf3cb27af8dce8a3428\\apiguardian-api-1.1.2-sources.jar"
+                        },
+                        {
+                            "name": "apiguardian-api",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.apiguardian\\apiguardian-api\\1.1.2\\a231e0d844d2721b0fa1b238006d15c6ded6842a\\apiguardian-api-1.1.2.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "net.minidev",
+                    "name": "accessors-smart",
+                    "version": "2.6.1",
+                    "artifacts": [
+                        {
+                            "name": "accessors-smart",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\net.minidev\\accessors-smart\\2.6.1\\26d8824c13860b02dfed35416276da586a365566\\accessors-smart-2.6.1.jar"
+                        },
+                        {
+                            "name": "accessors-smart",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\net.minidev\\accessors-smart\\2.6.1\\12044384c074a411ef07475b26bd14bb1684204f\\accessors-smart-2.6.1-sources.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "org.checkerframework",
+                    "name": "checker-qual",
+                    "version": "3.55.1",
+                    "artifacts": [
+                        {
+                            "name": "checker-qual",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.checkerframework\\checker-qual\\3.55.1\\928b59a35a6c4f2dfe80f2327341fe3b94cd1422\\checker-qual-3.55.1-sources.jar"
+                        },
+                        {
+                            "name": "checker-qual",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.checkerframework\\checker-qual\\3.55.1\\3d40699936a66b2d4c1f759f2f1a0446c8cf64fc\\checker-qual-3.55.1.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "org.springframework.boot",
+                    "name": "spring-boot-jdbc-test",
+                    "version": "4.2.0",
+                    "artifacts": [
+                        {
+                            "name": "spring-boot-jdbc-test",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot-jdbc-test\\4.2.0\\d8cfce20078e306beb9b881237994ec1445f5ee\\spring-boot-jdbc-test-4.2.0-sources.jar"
+                        },
+                        {
+                            "name": "spring-boot-jdbc-test",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot-jdbc-test\\4.2.0\\d94bc524b9de08af1140456fdb60aee49094084d\\spring-boot-jdbc-test-4.2.0.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "org.assertj",
+                    "name": "assertj-core",
+                    "version": "3.27.7",
+                    "artifacts": [
+                        {
+                            "name": "assertj-core",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.assertj\\assertj-core\\3.27.7\\2f4f64f054c9d618d4b1d89e7611559f5e2cfff7\\assertj-core-3.27.7.jar"
+                        },
+                        {
+                            "name": "assertj-core",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.assertj\\assertj-core\\3.27.7\\b015035532daebce8e3bac651fc14f883c03b770\\assertj-core-3.27.7-sources.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "org.postgresql",
+                    "name": "postgresql",
+                    "version": "42.7.14",
+                    "artifacts": [
+                        {
+                            "name": "postgresql",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.postgresql\\postgresql\\42.7.14\\12255e7e14c89c898fa59b6fecb9d99a390722c7\\postgresql-42.7.14-sources.jar"
+                        },
+                        {
+                            "name": "postgresql",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.postgresql\\postgresql\\42.7.14\\e7c94ce80cb1dd9875ff44ffe6a40a8aaa3eefd\\postgresql-42.7.14.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "org.jspecify",
+                    "name": "jspecify",
+                    "version": "1.0.1",
+                    "artifacts": [
+                        {
+                            "name": "jspecify",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.jspecify\\jspecify\\1.0.1\\3d60fd98eb8ade73004f4195c37b6317e02cf3d7\\jspecify-1.0.1.jar"
+                        },
+                        {
+                            "name": "jspecify",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.jspecify\\jspecify\\1.0.1\\d2e55ec437fe3325189dba51ab25fb86af479fb1\\jspecify-1.0.1-sources.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "org.osgi",
+                    "name": "org.osgi.resource",
+                    "version": "1.0.0",
+                    "artifacts": [
+                        {
+                            "name": "org.osgi.resource",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.osgi\\org.osgi.resource\\1.0.0\\506ee97481879484d9b76b4169d627396172cc37\\org.osgi.resource-1.0.0-sources.jar"
+                        },
+                        {
+                            "name": "org.osgi.resource",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.osgi\\org.osgi.resource\\1.0.0\\343c88949132984b3f2d4175a72c40b77dc65619\\org.osgi.resource-1.0.0.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "org.springframework.boot",
+                    "name": "spring-boot-thymeleaf",
+                    "version": "4.2.0",
+                    "artifacts": [
+                        {
+                            "name": "spring-boot-thymeleaf",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot-thymeleaf\\4.2.0\\b4f9589156f9d9146bf2526fbab843181ff8ac1a\\spring-boot-thymeleaf-4.2.0.jar"
+                        },
+                        {
+                            "name": "spring-boot-thymeleaf",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot-thymeleaf\\4.2.0\\e9f740ba4bec0a3b9a73e349174b41b2e7e5cb7b\\spring-boot-thymeleaf-4.2.0-sources.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "org.thymeleaf",
+                    "name": "thymeleaf",
+                    "version": "3.1.7.RELEASE",
+                    "artifacts": [
+                        {
+                            "name": "thymeleaf",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.thymeleaf\\thymeleaf\\3.1.7.RELEASE\\b703f167b5cc9cf0a769faa2f12491476aa9383\\thymeleaf-3.1.7.RELEASE-sources.jar"
+                        },
+                        {
+                            "name": "thymeleaf",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.thymeleaf\\thymeleaf\\3.1.7.RELEASE\\ebfcf4dd941a02e95aeb6e2db1aec663ef24d4a1\\thymeleaf-3.1.7.RELEASE.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "org.springframework.boot",
+                    "name": "spring-boot-web-server",
+                    "version": "4.2.0",
+                    "artifacts": [
+                        {
+                            "name": "spring-boot-web-server",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot-web-server\\4.2.0\\92b1010456653644bdbb018b44413c77138a9b8e\\spring-boot-web-server-4.2.0.jar"
+                        },
+                        {
+                            "name": "spring-boot-web-server",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot-web-server\\4.2.0\\3eed4bb062f5e004c3e19417329eea9055ec4e74\\spring-boot-web-server-4.2.0-sources.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "org.projectlombok",
+                    "name": "lombok",
+                    "version": "1.18.48",
+                    "artifacts": [
+                        {
+                            "name": "lombok",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.projectlombok\\lombok\\1.18.48\\6858f13541bab505384f07053c5a7b539bbfd3e3\\lombok-1.18.48.jar"
+                        },
+                        {
+                            "name": "lombok",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.projectlombok\\lombok\\1.18.48\\792615505bb90550f4b1336862b0b7b5f7202d04\\lombok-1.18.48-sources.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "org.springframework.boot",
+                    "name": "spring-boot-transaction",
+                    "version": "4.2.0",
+                    "artifacts": [
+                        {
+                            "name": "spring-boot-transaction",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot-transaction\\4.2.0\\dfc83d0bd2337334a2969a2af0d993b80dfc681d\\spring-boot-transaction-4.2.0-sources.jar"
+                        },
+                        {
+                            "name": "spring-boot-transaction",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot-transaction\\4.2.0\\3de77d71578ea7030c229da7b1cd35260bfb880d\\spring-boot-transaction-4.2.0.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "org.ow2.asm",
+                    "name": "asm",
+                    "version": "9.11.1",
+                    "artifacts": [
+                        {
+                            "name": "asm",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.ow2.asm\\asm\\9.11.1\\2c380e298d8d0a96153f3368f6753451c23a6785\\asm-9.11.1-sources.jar"
+                        },
+                        {
+                            "name": "asm",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.ow2.asm\\asm\\9.11.1\\edb29aa0c2da2918ce338fb7b218c21ea138dde2\\asm-9.11.1.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "com.jayway.jsonpath",
+                    "name": "json-path",
+                    "version": "3.0.0",
+                    "artifacts": [
+                        {
+                            "name": "json-path",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\com.jayway.jsonpath\\json-path\\3.0.0\\53913e54e804386c8e375e567410bb2c86666ad\\json-path-3.0.0.jar"
+                        },
+                        {
+                            "name": "json-path",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\com.jayway.jsonpath\\json-path\\3.0.0\\87582982cea8a779a5ca46a148c06ba3e023d232\\json-path-3.0.0-sources.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "org.springframework.boot",
+                    "name": "spring-boot-webmvc-test",
+                    "version": "4.2.0",
+                    "artifacts": [
+                        {
+                            "name": "spring-boot-webmvc-test",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot-webmvc-test\\4.2.0\\f5ac6ec5149864160de0757010165e1b2965c193\\spring-boot-webmvc-test-4.2.0.jar"
+                        },
+                        {
+                            "name": "spring-boot-webmvc-test",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot-webmvc-test\\4.2.0\\4b68cc7f0d1316f380665f87d3737b46fd7f4e0a\\spring-boot-webmvc-test-4.2.0-sources.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "ch.qos.logback",
+                    "name": "logback-classic",
+                    "version": "1.6.6",
+                    "artifacts": [
+                        {
+                            "name": "logback-classic",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\ch.qos.logback\\logback-classic\\1.6.6\\f15ab9bd8e49bc9ee3a0a8f12396721b5c064a40\\logback-classic-1.6.6.jar"
+                        },
+                        {
+                            "name": "logback-classic",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\ch.qos.logback\\logback-classic\\1.6.6\\b0485968a369c22d259d2c4030ac8e5bbd09a6c4\\logback-classic-1.6.6-sources.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "org.springframework.boot",
+                    "name": "spring-boot-autoconfigure",
+                    "version": "4.2.0",
+                    "artifacts": [
+                        {
+                            "name": "spring-boot-autoconfigure",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot-autoconfigure\\4.2.0\\1d7325263a9b347c0aeda645bf4f99a33beeff6e\\spring-boot-autoconfigure-4.2.0.jar"
+                        },
+                        {
+                            "name": "spring-boot-autoconfigure",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot-autoconfigure\\4.2.0\\7c5ea6ad0db3d1e7287197e3c89a2bbf76c55f45\\spring-boot-autoconfigure-4.2.0-sources.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "org.springframework.boot",
+                    "name": "spring-boot-starter-jdbc-test",
+                    "version": "4.2.0",
+                    "artifacts": [
+                        {
+                            "name": "spring-boot-starter-jdbc-test",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot-starter-jdbc-test\\4.2.0\\f995e633e140e5c244bd235e019f6e6e53399835\\spring-boot-starter-jdbc-test-4.2.0.jar"
+                        },
+                        {
+                            "name": "spring-boot-starter-jdbc-test",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot-starter-jdbc-test\\4.2.0\\f995e633e140e5c244bd235e019f6e6e53399835\\spring-boot-starter-jdbc-test-4.2.0-sources.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "net.bytebuddy",
+                    "name": "byte-buddy",
+                    "version": "1.18.17",
+                    "artifacts": [
+                        {
+                            "name": "byte-buddy",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\net.bytebuddy\\byte-buddy\\1.18.17\\b73eb3ff633c749f6c275cd96e780063a836dad5\\byte-buddy-1.18.17.jar"
+                        },
+                        {
+                            "name": "byte-buddy",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\net.bytebuddy\\byte-buddy\\1.18.17\\1a56aa8d33d339a9534584105472e9769ee3d926\\byte-buddy-1.18.17-sources.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "jakarta.annotation",
+                    "name": "jakarta.annotation-api",
+                    "version": "3.0.0",
+                    "artifacts": [
+                        {
+                            "name": "jakarta.annotation-api",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\jakarta.annotation\\jakarta.annotation-api\\3.0.0\\ef0c4c613c56afb214f2e810a3a5ef0dc4a1c8f\\jakarta.annotation-api-3.0.0-sources.jar"
+                        },
+                        {
+                            "name": "jakarta.annotation-api",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\jakarta.annotation\\jakarta.annotation-api\\3.0.0\\54f928fadec906a99d558536756d171917b9d936\\jakarta.annotation-api-3.0.0.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "org.springframework.boot",
+                    "name": "spring-boot-test-autoconfigure",
+                    "version": "4.2.0",
+                    "artifacts": [
+                        {
+                            "name": "spring-boot-test-autoconfigure",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot-test-autoconfigure\\4.2.0\\376f0afccb1de328a3a9f0383c3f2efa4637834e\\spring-boot-test-autoconfigure-4.2.0.jar"
+                        },
+                        {
+                            "name": "spring-boot-test-autoconfigure",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot-test-autoconfigure\\4.2.0\\db7bd0ad7865e6b16c78e9f174eac3dbc625bc85\\spring-boot-test-autoconfigure-4.2.0-sources.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "tools.jackson.core",
+                    "name": "jackson-databind",
+                    "version": "3.1.8",
+                    "artifacts": [
+                        {
+                            "name": "jackson-databind",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\tools.jackson.core\\jackson-databind\\3.1.8\\57f38eece00f227b26916130502ec4082c1b87a5\\jackson-databind-3.1.8.jar"
+                        },
+                        {
+                            "name": "jackson-databind",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\tools.jackson.core\\jackson-databind\\3.1.8\\c9133eb14f657a03f3b0e2c29b34316855e6edf1\\jackson-databind-3.1.8-sources.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "org.springframework.boot",
+                    "name": "spring-boot-sql",
+                    "version": "4.2.0",
+                    "artifacts": [
+                        {
+                            "name": "spring-boot-sql",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot-sql\\4.2.0\\5682c7055b96aea16cfc0c3ceb83d9b573058184\\spring-boot-sql-4.2.0.jar"
+                        },
+                        {
+                            "name": "spring-boot-sql",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot-sql\\4.2.0\\c5478e437947f3a13755c9fd86deb121c8d750b7\\spring-boot-sql-4.2.0-sources.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "org.springframework.boot",
+                    "name": "spring-boot-resttestclient",
+                    "version": "4.2.0",
+                    "artifacts": [
+                        {
+                            "name": "spring-boot-resttestclient",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot-resttestclient\\4.2.0\\acd7d7ace86ce354e2113be80698a0aa53da8faa\\spring-boot-resttestclient-4.2.0-sources.jar"
+                        },
+                        {
+                            "name": "spring-boot-resttestclient",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot-resttestclient\\4.2.0\\e07d01db8f172520b4c2ff787d754427cbb4ee09\\spring-boot-resttestclient-4.2.0.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "org.springframework.boot",
+                    "name": "spring-boot-webmvc",
+                    "version": "4.2.0",
+                    "artifacts": [
+                        {
+                            "name": "spring-boot-webmvc",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot-webmvc\\4.2.0\\301aa50c82653ed8b25293fb712e0debdc4dfd27\\spring-boot-webmvc-4.2.0.jar"
+                        },
+                        {
+                            "name": "spring-boot-webmvc",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot-webmvc\\4.2.0\\18254f99fa12187740f2709cf0f158b4c46651e8\\spring-boot-webmvc-4.2.0-sources.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "org.apache.tomcat.embed",
+                    "name": "tomcat-embed-core",
+                    "version": "11.0.27",
+                    "artifacts": [
+                        {
+                            "name": "tomcat-embed-core",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.apache.tomcat.embed\\tomcat-embed-core\\11.0.27\\30cc98777f843d290bbca645f15c54864cc64491\\tomcat-embed-core-11.0.27.jar"
+                        },
+                        {
+                            "name": "tomcat-embed-core",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.apache.tomcat.embed\\tomcat-embed-core\\11.0.27\\43149ce1c49faf2544914e319115433ad7d4af79\\tomcat-embed-core-11.0.27-sources.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "org.springframework",
+                    "name": "spring-aop",
+                    "version": "7.1.0",
+                    "artifacts": [
+                        {
+                            "name": "spring-aop",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework\\spring-aop\\7.1.0\\a582ee9ecba09a0cda76f2ab71de8ea0f70614a8\\spring-aop-7.1.0.jar"
+                        },
+                        {
+                            "name": "spring-aop",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework\\spring-aop\\7.1.0\\e0b8da36dc217dcd1986e027fc87d7b34a54b08f\\spring-aop-7.1.0-sources.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "org.mockito",
+                    "name": "mockito-junit-jupiter",
+                    "version": "5.24.0",
+                    "artifacts": [
+                        {
+                            "name": "mockito-junit-jupiter",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.mockito\\mockito-junit-jupiter\\5.24.0\\26e9e10969dce45a4b1e0d198d54186a0fd64548\\mockito-junit-jupiter-5.24.0-sources.jar"
+                        },
+                        {
+                            "name": "mockito-junit-jupiter",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.mockito\\mockito-junit-jupiter\\5.24.0\\961dc4a97bb33b749c287aa44f780cfa2fa6af38\\mockito-junit-jupiter-5.24.0.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "org.thymeleaf",
+                    "name": "thymeleaf-spring6",
+                    "version": "3.1.7.RELEASE",
+                    "artifacts": [
+                        {
+                            "name": "thymeleaf-spring6",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.thymeleaf\\thymeleaf-spring6\\3.1.7.RELEASE\\7b648da8366f9f2bec2000fe4a8082d79e17e5e6\\thymeleaf-spring6-3.1.7.RELEASE-sources.jar"
+                        },
+                        {
+                            "name": "thymeleaf-spring6",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.thymeleaf\\thymeleaf-spring6\\3.1.7.RELEASE\\690ddff66ac54067002dbf72dd93b1c05cd4d83\\thymeleaf-spring6-3.1.7.RELEASE.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "org.springframework.boot",
+                    "name": "spring-boot-starter-webmvc",
+                    "version": "4.2.0",
+                    "artifacts": [
+                        {
+                            "name": "spring-boot-starter-webmvc",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot-starter-webmvc\\4.2.0\\8a978c9362fe4e1fc49b53dff9eefb6782ca3320\\spring-boot-starter-webmvc-4.2.0.jar"
+                        },
+                        {
+                            "name": "spring-boot-starter-webmvc",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot-starter-webmvc\\4.2.0\\8a978c9362fe4e1fc49b53dff9eefb6782ca3320\\spring-boot-starter-webmvc-4.2.0-sources.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "org.apache.logging.log4j",
+                    "name": "log4j-api",
+                    "version": "2.26.1",
+                    "artifacts": [
+                        {
+                            "name": "log4j-api",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.apache.logging.log4j\\log4j-api\\2.26.1\\b9864ed8d0c01f65f3b0bf70f1447e5cc1b49c24\\log4j-api-2.26.1.jar"
+                        },
+                        {
+                            "name": "log4j-api",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.apache.logging.log4j\\log4j-api\\2.26.1\\c98d07e79127db91e9bc2004281490ac7c5b8f02\\log4j-api-2.26.1-sources.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "io.micrometer",
+                    "name": "micrometer-commons",
+                    "version": "1.18.0",
+                    "artifacts": [
+                        {
+                            "name": "micrometer-commons",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\io.micrometer\\micrometer-commons\\1.18.0\\37ac603ddcca66e1ea0ceca75c0d677c0b56f6c0\\micrometer-commons-1.18.0-sources.jar"
+                        },
+                        {
+                            "name": "micrometer-commons",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\io.micrometer\\micrometer-commons\\1.18.0\\bbc61093f157420ad19075123cd1cf32ddae1bc5\\micrometer-commons-1.18.0.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "org.springframework.boot",
+                    "name": "spring-boot-starter-jackson",
+                    "version": "4.2.0",
+                    "artifacts": [
+                        {
+                            "name": "spring-boot-starter-jackson",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot-starter-jackson\\4.2.0\\926e1361171edcc8a1a599ebbe2e467964ce38ff\\spring-boot-starter-jackson-4.2.0-sources.jar"
+                        },
+                        {
+                            "name": "spring-boot-starter-jackson",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot-starter-jackson\\4.2.0\\926e1361171edcc8a1a599ebbe2e467964ce38ff\\spring-boot-starter-jackson-4.2.0.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "org.springframework",
+                    "name": "spring-jdbc",
+                    "version": "7.1.0",
+                    "artifacts": [
+                        {
+                            "name": "spring-jdbc",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework\\spring-jdbc\\7.1.0\\a8502b026866b690bdd2951a8dbeca4c4352ed66\\spring-jdbc-7.1.0.jar"
+                        },
+                        {
+                            "name": "spring-jdbc",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework\\spring-jdbc\\7.1.0\\dc22b9762d86970f096657e5e2252a6ae8e4e0cd\\spring-jdbc-7.1.0-sources.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "org.springframework",
+                    "name": "spring-context",
+                    "version": "7.1.0",
+                    "artifacts": [
+                        {
+                            "name": "spring-context",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework\\spring-context\\7.1.0\\c9fd44e5ecf760e26624e06f5b9cfe7a81fc8eee\\spring-context-7.1.0.jar"
+                        },
+                        {
+                            "name": "spring-context",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework\\spring-context\\7.1.0\\5163d7394b909d64209c5c8770fd748307b1e876\\spring-context-7.1.0-sources.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "org.springframework",
+                    "name": "spring-webmvc",
+                    "version": "7.1.0",
+                    "artifacts": [
+                        {
+                            "name": "spring-webmvc",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework\\spring-webmvc\\7.1.0\\6f584dd555224de27cfbdd9f00b9a13c428081d9\\spring-webmvc-7.1.0.jar"
+                        },
+                        {
+                            "name": "spring-webmvc",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework\\spring-webmvc\\7.1.0\\98f4b56cd2818089dc8a5060b9b1fcac55be6ab0\\spring-webmvc-7.1.0-sources.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "org.springframework.boot",
+                    "name": "spring-boot-starter-tomcat-runtime",
+                    "version": "4.2.0",
+                    "artifacts": [
+                        {
+                            "name": "spring-boot-starter-tomcat-runtime",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot-starter-tomcat-runtime\\4.2.0\\aa82ef84695f41f022b22349d372048da7f580e0\\spring-boot-starter-tomcat-runtime-4.2.0-sources.jar"
+                        },
+                        {
+                            "name": "spring-boot-starter-tomcat-runtime",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot-starter-tomcat-runtime\\4.2.0\\aa82ef84695f41f022b22349d372048da7f580e0\\spring-boot-starter-tomcat-runtime-4.2.0.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "biz.aQute.bnd",
+                    "name": "biz.aQute.bnd.annotation",
+                    "version": "7.1.0",
+                    "artifacts": [
+                        {
+                            "name": "biz.aQute.bnd.annotation",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\biz.aQute.bnd\\biz.aQute.bnd.annotation\\7.1.0\\b8a7ac832557135627337fbef68c0fb6b2a306f9\\biz.aQute.bnd.annotation-7.1.0-sources.jar"
+                        },
+                        {
+                            "name": "biz.aQute.bnd.annotation",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\biz.aQute.bnd\\biz.aQute.bnd.annotation\\7.1.0\\2f2be18c936d08cf46ea6cfa0043f34afdf38705\\biz.aQute.bnd.annotation-7.1.0.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "org.springframework.boot",
+                    "name": "spring-boot-test",
+                    "version": "4.2.0",
+                    "artifacts": [
+                        {
+                            "name": "spring-boot-test",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot-test\\4.2.0\\66533e901ec7b0b65b0d8615727c1fa90b3c4e03\\spring-boot-test-4.2.0.jar"
+                        },
+                        {
+                            "name": "spring-boot-test",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot-test\\4.2.0\\89bdc9f843ea4a0f061d0b978da9f6cc4f97a3d7\\spring-boot-test-4.2.0-sources.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "org.unbescape",
+                    "name": "unbescape",
+                    "version": "1.1.8.RELEASE",
+                    "artifacts": [
+                        {
+                            "name": "unbescape",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.unbescape\\unbescape\\1.1.8.RELEASE\\9c5a8559da7ca085fdb34c242dfe2689e0a46ccb\\unbescape-1.1.8.RELEASE-sources.jar"
+                        },
+                        {
+                            "name": "unbescape",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.unbescape\\unbescape\\1.1.8.RELEASE\\24ff8ddd9eabd20d15f753f01bc0a44458db85c0\\unbescape-1.1.8.RELEASE.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "org.awaitility",
+                    "name": "awaitility",
+                    "version": "4.3.0",
+                    "artifacts": [
+                        {
+                            "name": "awaitility",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.awaitility\\awaitility\\4.3.0\\f0c0bc1e404e500bab3f498b922eaedeae1c0207\\awaitility-4.3.0.jar"
+                        },
+                        {
+                            "name": "awaitility",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.awaitility\\awaitility\\4.3.0\\a7a6d13aaa125e6c1910ddedc56045b5c4b6a40f\\awaitility-4.3.0-sources.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "org.osgi",
+                    "name": "org.osgi.annotation.bundle",
+                    "version": "2.0.0",
+                    "artifacts": [
+                        {
+                            "name": "org.osgi.annotation.bundle",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.osgi\\org.osgi.annotation.bundle\\2.0.0\\f5c2cd6e670c3c5d440d3003efd5ef2ead5c68eb\\org.osgi.annotation.bundle-2.0.0.jar"
+                        },
+                        {
+                            "name": "org.osgi.annotation.bundle",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.osgi\\org.osgi.annotation.bundle\\2.0.0\\833f1460ce117037e9239eaf6a352eef5abf36f6\\org.osgi.annotation.bundle-2.0.0-sources.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "org.junit.platform",
+                    "name": "junit-platform-commons",
+                    "version": "6.1.3",
+                    "artifacts": [
+                        {
+                            "name": "junit-platform-commons",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.junit.platform\\junit-platform-commons\\6.1.3\\acb99d3482ea51fcbcc4f6ea8672761e2b3d5bb7\\junit-platform-commons-6.1.3.jar"
+                        },
+                        {
+                            "name": "junit-platform-commons",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.junit.platform\\junit-platform-commons\\6.1.3\\a9c293559d0f72ed2ef24535a053c465bbbd2a39\\junit-platform-commons-6.1.3-sources.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "org.junit.platform",
+                    "name": "junit-platform-launcher",
+                    "version": "6.1.3",
+                    "artifacts": [
+                        {
+                            "name": "junit-platform-launcher",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.junit.platform\\junit-platform-launcher\\6.1.3\\e649a7851e2dda0984c4c87b7cd62484fe9b8ead\\junit-platform-launcher-6.1.3-sources.jar"
+                        },
+                        {
+                            "name": "junit-platform-launcher",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.junit.platform\\junit-platform-launcher\\6.1.3\\dad54f7f53b702e6e6f873bc19903dfec870bf1b\\junit-platform-launcher-6.1.3.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "jakarta.activation",
+                    "name": "jakarta.activation-api",
+                    "version": "2.1.4",
+                    "artifacts": [
+                        {
+                            "name": "jakarta.activation-api",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\jakarta.activation\\jakarta.activation-api\\2.1.4\\9e5c2a0d75dde71a0bedc4dbdbe47b78a5dc50f8\\jakarta.activation-api-2.1.4.jar"
+                        },
+                        {
+                            "name": "jakarta.activation-api",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\jakarta.activation\\jakarta.activation-api\\2.1.4\\a37bf73633c6a43e25953074ac6a28a67f0d9305\\jakarta.activation-api-2.1.4-sources.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "org.springframework.boot",
+                    "name": "spring-boot-starter-tomcat",
+                    "version": "4.2.0",
+                    "artifacts": [
+                        {
+                            "name": "spring-boot-starter-tomcat",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot-starter-tomcat\\4.2.0\\ed3c0c5879952648f9fc4a788494e9df45f628ae\\spring-boot-starter-tomcat-4.2.0-sources.jar"
+                        },
+                        {
+                            "name": "spring-boot-starter-tomcat",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot-starter-tomcat\\4.2.0\\ed3c0c5879952648f9fc4a788494e9df45f628ae\\spring-boot-starter-tomcat-4.2.0.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "org.apache.tomcat.embed",
+                    "name": "tomcat-embed-websocket",
+                    "version": "11.0.27",
+                    "artifacts": [
+                        {
+                            "name": "tomcat-embed-websocket",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.apache.tomcat.embed\\tomcat-embed-websocket\\11.0.27\\f94e1b5ad075e0a8d47aa8fe9c9d8d842eb1d67e\\tomcat-embed-websocket-11.0.27.jar"
+                        },
+                        {
+                            "name": "tomcat-embed-websocket",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.apache.tomcat.embed\\tomcat-embed-websocket\\11.0.27\\540bddd830a50190ee5bbbc859bb7874f7a84a3\\tomcat-embed-websocket-11.0.27-sources.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "ch.qos.logback",
+                    "name": "logback-core",
+                    "version": "1.6.6",
+                    "artifacts": [
+                        {
+                            "name": "logback-core",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\ch.qos.logback\\logback-core\\1.6.6\\a1757b6c422f9958b0c29c626a402e88af49311c\\logback-core-1.6.6-sources.jar"
+                        },
+                        {
+                            "name": "logback-core",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\ch.qos.logback\\logback-core\\1.6.6\\c0e91a311875ae18be99cc74c2a0218d15391184\\logback-core-1.6.6.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "com.google.errorprone",
+                    "name": "error_prone_annotations",
+                    "version": "2.38.0",
+                    "artifacts": [
+                        {
+                            "name": "error_prone_annotations",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\com.google.errorprone\\error_prone_annotations\\2.38.0\\89b24f7eb69d776239d46ae4979e3d61a0784a9\\error_prone_annotations-2.38.0-sources.jar"
+                        },
+                        {
+                            "name": "error_prone_annotations",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\com.google.errorprone\\error_prone_annotations\\2.38.0\\fc0ae991433e8590ba51cd558421478318a74c8c\\error_prone_annotations-2.38.0.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "org.junit.jupiter",
+                    "name": "junit-jupiter-params",
+                    "version": "6.1.3",
+                    "artifacts": [
+                        {
+                            "name": "junit-jupiter-params",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.junit.jupiter\\junit-jupiter-params\\6.1.3\\c775aaba8ef1c45b84953aab5e557f20654f946a\\junit-jupiter-params-6.1.3-sources.jar"
+                        },
+                        {
+                            "name": "junit-jupiter-params",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.junit.jupiter\\junit-jupiter-params\\6.1.3\\435fa4ec654c11fb82e666a47d9baefcee3f8df6\\junit-jupiter-params-6.1.3.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "org.springframework.boot",
+                    "name": "spring-boot-servlet",
+                    "version": "4.2.0",
+                    "artifacts": [
+                        {
+                            "name": "spring-boot-servlet",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot-servlet\\4.2.0\\f826d01a01e44aca831a1f685028eff3459b8334\\spring-boot-servlet-4.2.0.jar"
+                        },
+                        {
+                            "name": "spring-boot-servlet",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot-servlet\\4.2.0\\31b39eb96815a9b0039f40fc38bc1945288a7eca\\spring-boot-servlet-4.2.0-sources.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "tools.jackson.core",
+                    "name": "jackson-core",
+                    "version": "3.1.8",
+                    "artifacts": [
+                        {
+                            "name": "jackson-core",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\tools.jackson.core\\jackson-core\\3.1.8\\6fa598ae1bf1571b048289465dc4e6b78056e47\\jackson-core-3.1.8-sources.jar"
+                        },
+                        {
+                            "name": "jackson-core",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\tools.jackson.core\\jackson-core\\3.1.8\\7d15ed4f722805d4d1413b9537b2f86ab76178a9\\jackson-core-3.1.8.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "net.minidev",
+                    "name": "json-smart",
+                    "version": "2.6.1",
+                    "artifacts": [
+                        {
+                            "name": "json-smart",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\net.minidev\\json-smart\\2.6.1\\5f4734368fd433e40025dc43cb9c1e8e6aa757e\\json-smart-2.6.1.jar"
+                        },
+                        {
+                            "name": "json-smart",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\net.minidev\\json-smart\\2.6.1\\8208ebf38a78fe9607aaab2b562bb85fddd7dd6a\\json-smart-2.6.1-sources.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "org.springframework",
+                    "name": "spring-beans",
+                    "version": "7.1.0",
+                    "artifacts": [
+                        {
+                            "name": "spring-beans",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework\\spring-beans\\7.1.0\\39a91bca8742522d596673487a9a12db289af78a\\spring-beans-7.1.0-sources.jar"
+                        },
+                        {
+                            "name": "spring-beans",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework\\spring-beans\\7.1.0\\ebb6c6f0bc3f4e0284ffd6742a19a2763fcfc354\\spring-beans-7.1.0.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "org.springframework.boot",
+                    "name": "spring-boot-starter-thymeleaf-test",
+                    "version": "4.2.0",
+                    "artifacts": [
+                        {
+                            "name": "spring-boot-starter-thymeleaf-test",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot-starter-thymeleaf-test\\4.2.0\\9adfc5940dbf16ee9e1109c55f10c269d11af3ca\\spring-boot-starter-thymeleaf-test-4.2.0.jar"
+                        },
+                        {
+                            "name": "spring-boot-starter-thymeleaf-test",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot-starter-thymeleaf-test\\4.2.0\\9adfc5940dbf16ee9e1109c55f10c269d11af3ca\\spring-boot-starter-thymeleaf-test-4.2.0-sources.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "org.springframework.boot",
+                    "name": "spring-boot-starter-webmvc-test",
+                    "version": "4.2.0",
+                    "artifacts": [
+                        {
+                            "name": "spring-boot-starter-webmvc-test",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot-starter-webmvc-test\\4.2.0\\d33849e2a07795d3e18b3ba7145af85aaae05670\\spring-boot-starter-webmvc-test-4.2.0-sources.jar"
+                        },
+                        {
+                            "name": "spring-boot-starter-webmvc-test",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot-starter-webmvc-test\\4.2.0\\d33849e2a07795d3e18b3ba7145af85aaae05670\\spring-boot-starter-webmvc-test-4.2.0.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "org.springframework",
+                    "name": "spring-expression",
+                    "version": "7.1.0",
+                    "artifacts": [
+                        {
+                            "name": "spring-expression",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework\\spring-expression\\7.1.0\\761bfe8c794fed99970d2f5b2d0d126e07ce4147\\spring-expression-7.1.0.jar"
+                        },
+                        {
+                            "name": "spring-expression",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework\\spring-expression\\7.1.0\\d5ea6cf280f0ad8b7eb7b1bf1ad7039104b4f94e\\spring-expression-7.1.0-sources.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "org.springframework.boot",
+                    "name": "spring-boot-starter-jackson-test",
+                    "version": "4.2.0",
+                    "artifacts": [
+                        {
+                            "name": "spring-boot-starter-jackson-test",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot-starter-jackson-test\\4.2.0\\f19120e8330b31d86516e27cc5208654d78cc525\\spring-boot-starter-jackson-test-4.2.0-sources.jar"
+                        },
+                        {
+                            "name": "spring-boot-starter-jackson-test",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot-starter-jackson-test\\4.2.0\\f19120e8330b31d86516e27cc5208654d78cc525\\spring-boot-starter-jackson-test-4.2.0.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "com.fasterxml.jackson.core",
+                    "name": "jackson-annotations",
+                    "version": "2.21",
+                    "artifacts": [
+                        {
+                            "name": "jackson-annotations",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\com.fasterxml.jackson.core\\jackson-annotations\\2.21\\b1bc1868bf02dc0bd6c7836257a036a331005309\\jackson-annotations-2.21.jar"
+                        },
+                        {
+                            "name": "jackson-annotations",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\com.fasterxml.jackson.core\\jackson-annotations\\2.21\\3707cf0c88e3ad74a24c99e357906a53ea24b557\\jackson-annotations-2.21-sources.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "org.junit.jupiter",
+                    "name": "junit-jupiter",
+                    "version": "6.1.3",
+                    "artifacts": [
+                        {
+                            "name": "junit-jupiter",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.junit.jupiter\\junit-jupiter\\6.1.3\\dbb0a5dc06aa86d0bb1d9d95d3fb00a78d7ddf86\\junit-jupiter-6.1.3-sources.jar"
+                        },
+                        {
+                            "name": "junit-jupiter",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.junit.jupiter\\junit-jupiter\\6.1.3\\cd72619e9eb4cf64e30a87615a4f9b50a80ce103\\junit-jupiter-6.1.3.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "org.yaml",
+                    "name": "snakeyaml",
+                    "version": "2.7",
+                    "artifacts": [
+                        {
+                            "name": "snakeyaml",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.yaml\\snakeyaml\\2.7\\47713fda569f07641538ff7f2fa9cb3ead4603e5\\snakeyaml-2.7.jar"
+                        },
+                        {
+                            "name": "snakeyaml",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.yaml\\snakeyaml\\2.7\\210c03774a10701601e7170dee74c539b9f5ba22\\snakeyaml-2.7-sources.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "org.slf4j",
+                    "name": "jul-to-slf4j",
+                    "version": "2.0.20",
+                    "artifacts": [
+                        {
+                            "name": "jul-to-slf4j",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.slf4j\\jul-to-slf4j\\2.0.20\\a92fc1b5c1ac190348cccd35f270fa8d00cdbcf\\jul-to-slf4j-2.0.20-sources.jar"
+                        },
+                        {
+                            "name": "jul-to-slf4j",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.slf4j\\jul-to-slf4j\\2.0.20\\f227b76739ea6a0e014478659d72bdc455fd7fd2\\jul-to-slf4j-2.0.20.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "org.junit.jupiter",
+                    "name": "junit-jupiter-api",
+                    "version": "6.1.3",
+                    "artifacts": [
+                        {
+                            "name": "junit-jupiter-api",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.junit.jupiter\\junit-jupiter-api\\6.1.3\\4f3bb5fc5ef83b02390ee2ba3014a7e827855e67\\junit-jupiter-api-6.1.3-sources.jar"
+                        },
+                        {
+                            "name": "junit-jupiter-api",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.junit.jupiter\\junit-jupiter-api\\6.1.3\\6a57f0ce4d6bfe9784d103077055ba39f3e6f638\\junit-jupiter-api-6.1.3.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "org.apache.tomcat.embed",
+                    "name": "tomcat-embed-el",
+                    "version": "11.0.27",
+                    "artifacts": [
+                        {
+                            "name": "tomcat-embed-el",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.apache.tomcat.embed\\tomcat-embed-el\\11.0.27\\eeb1a7646dbe8b74cb48c077332ec3af08755382\\tomcat-embed-el-11.0.27-sources.jar"
+                        },
+                        {
+                            "name": "tomcat-embed-el",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.apache.tomcat.embed\\tomcat-embed-el\\11.0.27\\349ae4673953057dc8d0f51f17e5cf7088cca660\\tomcat-embed-el-11.0.27.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "org.springframework.boot",
+                    "name": "spring-boot-tomcat",
+                    "version": "4.2.0",
+                    "artifacts": [
+                        {
+                            "name": "spring-boot-tomcat",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot-tomcat\\4.2.0\\503111dfbd2e4320633182dc7018e52c5e95ca2\\spring-boot-tomcat-4.2.0-sources.jar"
+                        },
+                        {
+                            "name": "spring-boot-tomcat",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot-tomcat\\4.2.0\\2e58121379b89f5da72be99ea2b4e3614472eaf1\\spring-boot-tomcat-4.2.0.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "jakarta.xml.bind",
+                    "name": "jakarta.xml.bind-api",
+                    "version": "4.0.5",
+                    "artifacts": [
+                        {
+                            "name": "jakarta.xml.bind-api",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\jakarta.xml.bind\\jakarta.xml.bind-api\\4.0.5\\d317bbe6ae3ea8307e038a31f394572479bce0bf\\jakarta.xml.bind-api-4.0.5-sources.jar"
+                        },
+                        {
+                            "name": "jakarta.xml.bind-api",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\jakarta.xml.bind\\jakarta.xml.bind-api\\4.0.5\\161811f36cad3c65991502e80317f2f6703361df\\jakarta.xml.bind-api-4.0.5.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "org.springframework.boot",
+                    "name": "spring-boot-starter-thymeleaf",
+                    "version": "4.2.0",
+                    "artifacts": [
+                        {
+                            "name": "spring-boot-starter-thymeleaf",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot-starter-thymeleaf\\4.2.0\\be929aa8f84810b7d97654c31b87216423c312a3\\spring-boot-starter-thymeleaf-4.2.0.jar"
+                        },
+                        {
+                            "name": "spring-boot-starter-thymeleaf",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot-starter-thymeleaf\\4.2.0\\be929aa8f84810b7d97654c31b87216423c312a3\\spring-boot-starter-thymeleaf-4.2.0-sources.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "org.springframework",
+                    "name": "spring-tx",
+                    "version": "7.1.0",
+                    "artifacts": [
+                        {
+                            "name": "spring-tx",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework\\spring-tx\\7.1.0\\81f54970d0baaf79d6efe0c0cf7063c61adb42c3\\spring-tx-7.1.0-sources.jar"
+                        },
+                        {
+                            "name": "spring-tx",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework\\spring-tx\\7.1.0\\f73e0f6d6e6c7296de01939c002f8214e837cb91\\spring-tx-7.1.0.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "org.junit.jupiter",
+                    "name": "junit-jupiter-engine",
+                    "version": "6.1.3",
+                    "artifacts": [
+                        {
+                            "name": "junit-jupiter-engine",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.junit.jupiter\\junit-jupiter-engine\\6.1.3\\3778a548f15693db463c3d090b419c64b486b848\\junit-jupiter-engine-6.1.3.jar"
+                        },
+                        {
+                            "name": "junit-jupiter-engine",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.junit.jupiter\\junit-jupiter-engine\\6.1.3\\777a5b77c466c14b2b768f6b5b71ab02ee847cd5\\junit-jupiter-engine-6.1.3-sources.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "org.mockito",
+                    "name": "mockito-core",
+                    "version": "5.24.0",
+                    "artifacts": [
+                        {
+                            "name": "mockito-core",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.mockito\\mockito-core\\5.24.0\\89e81a98fae93c622f43de51b348421f00da6f68\\mockito-core-5.24.0-sources.jar"
+                        },
+                        {
+                            "name": "mockito-core",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.mockito\\mockito-core\\5.24.0\\277dd2f725dd344fba6216f0bc611fae7fc4c1d8\\mockito-core-5.24.0.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "org.skyscreamer",
+                    "name": "jsonassert",
+                    "version": "1.5.3",
+                    "artifacts": [
+                        {
+                            "name": "jsonassert",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.skyscreamer\\jsonassert\\1.5.3\\a0820ac5c558fe0032d3d400792b184bf960a328\\jsonassert-1.5.3-sources.jar"
+                        },
+                        {
+                            "name": "jsonassert",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.skyscreamer\\jsonassert\\1.5.3\\aaa43e0823d2a0e106e8754d6a9c4ab24e05e9bc\\jsonassert-1.5.3.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "org.springframework.boot",
+                    "name": "spring-boot-devtools",
+                    "version": "4.2.0",
+                    "artifacts": [
+                        {
+                            "name": "spring-boot-devtools",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot-devtools\\4.2.0\\f1fd675cac3b1b70b9acf87bc51eb2dbb2780260\\spring-boot-devtools-4.2.0-sources.jar"
+                        },
+                        {
+                            "name": "spring-boot-devtools",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot-devtools\\4.2.0\\c3caec96e618313209e40fb454371f36e9ad7b1a\\spring-boot-devtools-4.2.0.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "org.slf4j",
+                    "name": "slf4j-api",
+                    "version": "2.0.20",
+                    "artifacts": [
+                        {
+                            "name": "slf4j-api",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.slf4j\\slf4j-api\\2.0.20\\81e5aa4274cf6c270dd4292462bf10238aa728d4\\slf4j-api-2.0.20-sources.jar"
+                        },
+                        {
+                            "name": "slf4j-api",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.slf4j\\slf4j-api\\2.0.20\\7fea9d92ba67e9b3c8f03515fb202b86a1fe44f6\\slf4j-api-2.0.20.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "commons-logging",
+                    "name": "commons-logging",
+                    "version": "1.4.0",
+                    "artifacts": [
+                        {
+                            "name": "commons-logging",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\commons-logging\\commons-logging\\1.4.0\\e8f6313365dfa0580e49c58837afc8caa9b4ce05\\commons-logging-1.4.0.jar"
+                        },
+                        {
+                            "name": "commons-logging",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\commons-logging\\commons-logging\\1.4.0\\bc029b7dc0fd09c3a0dbc0bc1565cc059ed0d363\\commons-logging-1.4.0-sources.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "org.springframework.boot",
+                    "name": "spring-boot",
+                    "version": "4.2.0",
+                    "artifacts": [
+                        {
+                            "name": "spring-boot",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot\\4.2.0\\40ba95798e2011da573bd5163040659970123643\\spring-boot-4.2.0-sources.jar"
+                        },
+                        {
+                            "name": "spring-boot",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot\\4.2.0\\9bc4b841308565a687751e36b5fa438bf308e5a5\\spring-boot-4.2.0.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "org.springframework.boot",
+                    "name": "spring-boot-starter-test",
+                    "version": "4.2.0",
+                    "artifacts": [
+                        {
+                            "name": "spring-boot-starter-test",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot-starter-test\\4.2.0\\d897f3d4a965bf2f044ddabdfa7b03cc7d3b38c9\\spring-boot-starter-test-4.2.0.jar"
+                        },
+                        {
+                            "name": "spring-boot-starter-test",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot-starter-test\\4.2.0\\d897f3d4a965bf2f044ddabdfa7b03cc7d3b38c9\\spring-boot-starter-test-4.2.0-sources.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "org.springframework.boot",
+                    "name": "spring-boot-http-converter",
+                    "version": "4.2.0",
+                    "artifacts": [
+                        {
+                            "name": "spring-boot-http-converter",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot-http-converter\\4.2.0\\ee76ccda2faa5a9b4a3a4993c0957534727eb7e5\\spring-boot-http-converter-4.2.0-sources.jar"
+                        },
+                        {
+                            "name": "spring-boot-http-converter",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot-http-converter\\4.2.0\\4cb2c55788831ed566322500dda58546dc3cd5c\\spring-boot-http-converter-4.2.0.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "org.springframework.boot",
+                    "name": "spring-boot-persistence",
+                    "version": "4.2.0",
+                    "artifacts": [
+                        {
+                            "name": "spring-boot-persistence",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot-persistence\\4.2.0\\c9a71fee4fd1185fc771922dba1f22777d4431b8\\spring-boot-persistence-4.2.0-sources.jar"
+                        },
+                        {
+                            "name": "spring-boot-persistence",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot-persistence\\4.2.0\\ff39eb86613aa61a3070b444d87d9c16aa94abb9\\spring-boot-persistence-4.2.0.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "org.osgi",
+                    "name": "org.osgi.service.serviceloader",
+                    "version": "1.0.0",
+                    "artifacts": [
+                        {
+                            "name": "org.osgi.service.serviceloader",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.osgi\\org.osgi.service.serviceloader\\1.0.0\\e5f6e4bb20e1bdced26b2ba0ea55db2d027e330f\\org.osgi.service.serviceloader-1.0.0-sources.jar"
+                        },
+                        {
+                            "name": "org.osgi.service.serviceloader",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.osgi\\org.osgi.service.serviceloader\\1.0.0\\3728ff37909c6a3c1870b3e851342d9f2bd3cc63\\org.osgi.service.serviceloader-1.0.0.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "io.micrometer",
+                    "name": "micrometer-observation",
+                    "version": "1.18.0",
+                    "artifacts": [
+                        {
+                            "name": "micrometer-observation",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\io.micrometer\\micrometer-observation\\1.18.0\\e67ce353760db36f42720e90c0f10eedffe2a0ee\\micrometer-observation-1.18.0-sources.jar"
+                        },
+                        {
+                            "name": "micrometer-observation",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\io.micrometer\\micrometer-observation\\1.18.0\\4931c0535b7c5b4da3f6f07ffb8bae52b2146cf6\\micrometer-observation-1.18.0.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "org.springframework.boot",
+                    "name": "spring-boot-starter",
+                    "version": "4.2.0",
+                    "artifacts": [
+                        {
+                            "name": "spring-boot-starter",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot-starter\\4.2.0\\c6374dd5b0dacf0ee8d96a1b87eac261e75c04f6\\spring-boot-starter-4.2.0-sources.jar"
+                        },
+                        {
+                            "name": "spring-boot-starter",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.springframework.boot\\spring-boot-starter\\4.2.0\\c6374dd5b0dacf0ee8d96a1b87eac261e75c04f6\\spring-boot-starter-4.2.0.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "org.xmlunit",
+                    "name": "xmlunit-core",
+                    "version": "2.14.0",
+                    "artifacts": [
+                        {
+                            "name": "xmlunit-core",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.xmlunit\\xmlunit-core\\2.14.0\\21974e90bafb229ce9d0f23aaa86ed1c22b93fb9\\xmlunit-core-2.14.0.jar"
+                        },
+                        {
+                            "name": "xmlunit-core",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\Vilya\\.gradle\\caches\\modules-2\\files-2.1\\org.xmlunit\\xmlunit-core\\2.14.0\\6832ccc942fa59bcf2917ee4e4c61b77255592f8\\xmlunit-core-2.14.0-sources.jar"
+                        }
+                    ]
+                }
+            ]
+        },
+        "tags": [
+            "library"
+        ]
+    }
+}

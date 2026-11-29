@@ -9,6 +9,10 @@ public final class PortalModels {
 
     public record Profil(String npm, String nama, String email, String angkatan, String prodi, String status) {}
 
+    public record KelasPilihan(String idKelas, String namaKelas) {}
+
+    public record MataKuliahPilihan(String kode, String nama, int sks, List<KelasPilihan> kelas) {}
+
     /** Satu mata kuliah yang diambil mahasiswa (dari FRS) DAN punya tugas besar. */
     public record MataKuliah(String kode, String singkatan, String nama, int sks,
                              String kelas, String idKelas, String semester,

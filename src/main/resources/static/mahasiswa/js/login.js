@@ -24,9 +24,36 @@ formLogin.addEventListener("submit", async function (event) {
         window.location.href = "admin-dashboard.html";
     }
     else if (user.role === "mahasiswa") {
-        window.location.href = "jadwal.html";
+        // Cek apakah mahasiswa sudah mengisi form mengisi kelas atau belum
+        let tujuan = "formMhs.html";
+        try {
+            const frs = await api("/portal/frs/status");
+            if (frs.sudahIsi) tujuan = "jadwal.html";
+        } catch (err) {
+            alert(err.message);
+            return;
+        }
+        window.location.href = tujuan;
     }
     else if (user.role === "dosen") {
         window.location.href = "dosen-dashboard.html";
+    }
+});
+
+// ----- TOMBOL MATA: tampilkan / sembunyikan kata sandi -----
+const inputPassword = document.getElementById("password");
+const tombolMata = document.getElementById("tombolMata");
+const ikonMata = document.getElementById("ikonMata");
+
+tombolMata.addEventListener("click", function () {
+
+    if (inputPassword.type === "password") {
+        // sedang tersembunyi -> ubah jadi teks biasa supaya terlihat, ikon jadi mata tercoret
+        inputPassword.type = "text";
+        ikonMata.className = "fa-regular fa-eye-slash";
+    } else {
+        // sedang terlihat -> sembunyikan lagi, ikon kembali jadi mata biasa
+        inputPassword.type = "password";
+        ikonMata.className = "fa-regular fa-eye";
     }
 });
