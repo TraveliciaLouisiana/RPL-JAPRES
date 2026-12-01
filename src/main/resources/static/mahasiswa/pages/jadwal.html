@@ -42,10 +42,9 @@
       </div>
     </header>
 
-    <!-- Info jadwal presentasi: terisi otomatis (sudah ditetapkan / belum tersedia / belum bergabung) -->
+    <!-- Info jadwal presentasi -->
     <section class="info-bar" id="scheduleInfo"></section>
 
-    <!-- Legenda sekaligus filter: centang jenis jadwal yang ingin ditampilkan -->
     <section class="legend" id="filters" aria-label="Filter kalender">
       <label class="filter-chip"><input type="checkbox" data-filter="class" checked><i class="dot dot-class"></i><span>Kuliah Pribadi</span></label>
       <label class="filter-chip"><input type="checkbox" data-filter="presentation" checked><i class="dot dot-presentation"></i><span>Jadwal Presentasi Kelompok</span></label>
@@ -56,9 +55,7 @@
 
     <section class="calendar-wrap">
       <div class="calendar" id="calendar">
-        <!-- Baris judul hari (atribut data-day dipakai jadwal.js untuk menyorot hari presentasi) -->
         <div class="cal-row cal-head-row">
-          <!-- <div class="calendar-head time-head">Waktu<small>Minggu ke-15</small></div> -->
           <div class="calendar-head time-head"></div>
           <div class="calendar-head" data-day="Senin">SENIN<small>14 Desember</small></div>
           <div class="calendar-head" data-day="Selasa">SELASA<small>15 Desember</small></div>
@@ -66,7 +63,6 @@
           <div class="calendar-head" data-day="Kamis">KAMIS<small>17 Desember</small></div>
           <div class="calendar-head" data-day="Jumat">JUMAT<small>18 Desember</small></div>
         </div>
-        <!-- Badan kalender: kolom jam + 5 kolom hari. Isinya diisi oleh jadwal.js -->
         <div class="cal-row cal-body">
           <div class="time-col" id="timeCol"></div>
           <div class="day-col" data-day="Senin"></div>

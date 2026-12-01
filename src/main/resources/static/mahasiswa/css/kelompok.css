@@ -1,93 +1,165 @@
-/* =====================================================================
-   kelompok.css  —  Halaman Informasi Kelompok
-   (gaya umum ada di /common/global.css)
-   ===================================================================== */
-
-.group-list { display: grid; gap: 12px; }
-
-/* Satu baris kelompok. SEBELUM dikunci: nama | kuota | tombol (tanpa kolom jadwal).
-   minmax(0, ...) membuat kolom boleh mengecil sehingga tidak "meluber" di laptop 13 inci. */
-.group-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 18px;
+.table-wrap {
   border: 1px solid var(--line);
   border-radius: 14px;
-  padding: 16px 20px;
-  transition: border-color .15s, box-shadow .15s;
+  overflow-x: auto;
 }
-/* SETELAH dikunci: kolom jadwal presentasi ikut tampil */
-.group-row.with-sched { grid-template-columns: minmax(0, 1.2fr) minmax(0, .9fr) minmax(0, 1.3fr) auto; }
 
-.group-row.full { background: #f8f9fc; }
-.group-row.mine { border-color: #9fd8ee; background: #f7fcff; }                          /* kelompok saya */
-.group-row.selected { border-color: var(--blue); box-shadow: 0 0 0 3px #08a8e830; }      /* kelompok yang sedang dipilih */
+.g-table {
+  min-width: 640px;
+}
 
-.g-name b { display: block; font-size: 17px; margin-bottom: 3px; }
-.g-name small, .g-count small, .g-sched small { color: var(--muted); font-size: 14px; }
-.g-name small { display: block; overflow-wrap: anywhere; }
-.g-count b { display: block; font-size: 16px; }
-.g-count .ok { color: var(--ok); }
-.g-count .full { color: #6b7583; }
-.g-sched b { display: block; font-size: 15px; font-weight: 600; }
-.g-sched .none { color: var(--muted); font-weight: 500; }
+.g-table td {
+  vertical-align: top;
+  font-size: 15px;
+}
 
-/* Kolom tombol: "Info Mahasiswa" + "Pilih" */
-.g-end { display: flex; justify-content: flex-end; align-items: center; gap: 10px; }
-.g-end button { padding: 12px 16px; border-radius: 11px; font-weight: 700; font-size: 15px; white-space: nowrap; }
+.g-table th {
+  white-space: nowrap;
+}
 
-/* Tombol "Info Mahasiswa": outline */
-.info-btn { border: 1.5px solid #9fd8ee; background: #fff; color: var(--blue-dark); }
-.info-btn:hover { background: var(--pale); }
+.c-pick {
+  width: 72px;
+}
 
-/* Tombol "Pilih": outline biru -> terisi biru saat dipilih; abu-abu bila penuh; hijau bila sudah tergabung */
-.pick-btn { min-width: 112px; border: 1.5px solid var(--blue); background: #fff; color: var(--blue-dark); }
-.pick-btn:hover:not(:disabled) { background: var(--pale); }
-.pick-btn.on { background: var(--blue); color: #fff; }
-.pick-btn.on:hover { background: #008fc9 !important; }
-.pick-btn:disabled { border-color: var(--line); background: #f1f3f8; color: #8a94a3; cursor: not-allowed; }
-.pick-btn.saved:disabled { border-color: #bfe6d3; background: var(--ok-bg); color: var(--ok); }
+.radio {
+  -webkit-appearance: none;
+  appearance: none;                  
+  height: 22px;
+  margin: 2px 0 0;
+  border: 2px solid var(--blue);       
+  border-radius: 50%;
+  background: #fff;
+  display: grid;
+  place-content: center;
+  cursor: pointer;
+}
+.radio::before {                       
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--blue);
+  transform: scale(0);
+  transition: transform .12s;
+}
+.radio:checked::before { transform: scale(1); }
+.radio:focus-visible { outline: 3px solid #08a8e840; outline-offset: 2px; }   
+.radio:disabled { border-color: #cbd3df; background: #f1f3f8; cursor: not-allowed; }   
 
-.empty { color: var(--muted); text-align: center; padding: 10px; }
+.c-name {
+  width: 190px;
+}
 
-/* Bar "Simpan" di bawah daftar */
+.c-name b {
+  font-size: 16px;
+}
+
+.c-name i {
+  color: #6b7583;
+}
+
+.c-count {
+  width: 140px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.c-count small {
+  display: block;
+  font-weight: 500;
+  font-size: 13px;
+  color: var(--ok);
+  margin-top: 2px;
+}
+
+.c-sched {
+  width: 230px;
+  line-height: 1.5;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.m-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.m-list li {
+  font-size: 14.5px;
+}
+
+.m-list em {
+  font-style: normal;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  margin-right: 10px;
+}
+
+.g-table tr.f td {
+  background: #f8f9fc;
+  color: #7b8696;
+}
+
+.g-table tr.mine td {
+  background: #f7fcff;
+}
+
+.g-table tr.sel td {
+  background: #eaf7ff;
+}
+
+.empty {
+  color: var(--muted);
+  text-align: center;
+  padding: 18px;
+}
+
 .save-bar {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 16px;
   flex-wrap: wrap;
-  margin-top: 18px;
-  padding-top: 18px;
-  border-top: 1px solid var(--line);
+  margin-top: 20px;
 }
-.save-msg { color: #3e4856; font-size: 15.5px; flex: 1 1 280px; }
-.save-actions { display: flex; gap: 10px; align-items: center; }
-.save-bar .primary-btn:disabled { opacity: .45; cursor: not-allowed; }
 
-/* ----- Isi popup "Info Mahasiswa" ----- */
-.info-meta { color: var(--muted); font-size: 15px; margin-bottom: 14px; }
-.info-sub { font-size: 14px; font-weight: 700; color: var(--ink); margin: 16px 0 8px; text-transform: uppercase; letter-spacing: .05em; }
-.mini-list { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
-.mini-list li { display: flex; justify-content: space-between; gap: 12px; padding: 12px 14px; border-bottom: 1px solid var(--line); font-size: 15px; }
-.mini-list li:last-child { border-bottom: 0; }
-.mini-list li.me { background: #f7fcff; }
-.mini-list .npm { color: var(--muted); font-variant-numeric: tabular-nums; }
+.save-msg {
+  color: #3e4856;
+  font-size: 15.5px;
+  flex: 1 1 280px;
+}
 
-/* ----- Laptop kecil (901–1200px): rapatkan sedikit, tetap 1 baris ----- */
+.save-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.save-bar button {
+  padding: 12px 24px;
+  border-radius: 11px;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.save-bar .primary-btn:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
 @media (min-width: 901px) and (max-width: 1200px) {
-  .group-row { gap: 14px; padding: 14px 16px; }
-  .g-name b { font-size: 16px; }
-  .g-end button { padding: 10px 12px; font-size: 14px; }
-  .pick-btn { min-width: 98px; }
-}
 
-/* ----- Tablet / HP (<=900px): baris jadi 2 kolom, tombol turun ke bawah ----- */
-@media (max-width: 900px) {
-  .group-row, .group-row.with-sched { grid-template-columns: 1fr 1fr; row-gap: 12px; }
-  .g-end { grid-column: 1 / -1; justify-content: flex-start; flex-wrap: wrap; }
-}
-@media (max-width: 520px) {
-  .group-row, .group-row.with-sched { grid-template-columns: 1fr; }
+  .g-table td,
+  .g-table th {
+    padding: 14px 12px;
+  }
+
+  .c-name {
+    width: 160px;
+  }
 }
