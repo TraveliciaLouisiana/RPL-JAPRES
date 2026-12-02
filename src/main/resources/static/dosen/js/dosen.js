@@ -75,10 +75,46 @@ function renderShell() {
     sel.disabled = !COURSES.length;
   }
   const line = document.getElementById("courseText");
-  if (line) line.textContent = `Informatika UNPAR • ${c ? c.semester : "-"}`;
-  const card = document.getElementById("dosenCard");
-  if (card) card.innerHTML = `<span class="avatar-small">${esc(initials(DOSEN.nama))}</span>
-    <span class="who"><strong>${esc(DOSEN.nama)}</strong><small>Dosen</small></span>`;
+  if (line) line.textContent = `Informatika UNPAR${c ? " • " + c.semester : ""}`;
+  document.querySelectorAll(".profile-btn .who strong").forEach(el => el.textContent = DOSEN.nama);   // profil di kanan atas, sama seperti mahasiswa
+}
+
+/* Profil dosen (modal), dibuka dari tombol profil di kanan atas */
+function showProfile() {
+  if (!DOSEN) return;
+  const mk = COURSES.length ? COURSES.map(x => esc(courseLabel(x))).join("<br>") : "Belum ada mata kuliah";
+  document.getElementById("profileBody").innerHTML = `<button class="modal-close" data-close="profileModal" aria-label="Tutup">×</button>
+    <div class="pf-head"><span class="pf-ava">${esc(initials(DOSEN.nama))}</span>
+      <div><h2>${esc(DOSEN.nama)}</h2><span class="status-pill">Dosen</span></div></div>
+    <div class="info-grid">
+      <div class="full"><small>NID</small><b>${esc(DOSEN.nid)}</b></div>
+      <div class="full"><small>Email</small><b>${esc(DOSEN.email)}</b></div>
+      <div class="full"><small>Program Studi</small><b>Informatika UNPAR</b></div>
+      <div class="full"><small>Mata kuliah yang diampu</small><b>${mk}</b></div>
+    </div>
+    <div class="modal-actions"><a class="soft-btn" href="atur.html">Atur Kelas &amp; Pengawas</a><button class="primary-btn" data-close="profileModal">Tutup</button></div>`;
+  openModal("profileModal");
+}
+
+/* Sidebar bisa diperkecil (tersisa ikon). CSS-nya sudah ada di common/global.css; kunci simpan sama dengan mahasiswa */
+function setupSidebarToggle() {
+  const sidebar = document.querySelector(".sidebar");
+  if (!sidebar) return;
+  const toggle = document.createElement("button");
+  toggle.type = "button"; toggle.className = "sidebar-toggle";
+  sidebar.appendChild(toggle);
+  const update = () => {
+    const c = document.body.classList.contains("sidebar-collapsed");
+    toggle.innerHTML = `<i class="fa-solid ${c ? "fa-angles-right" : "fa-angles-left"}"></i>`;
+    toggle.setAttribute("aria-label", c ? "Buka sidebar" : "Tutup sidebar");
+    toggle.setAttribute("title", c ? "Buka sidebar" : "Tutup sidebar");
+  };
+  document.body.classList.toggle("sidebar-collapsed", store.get("jp_sidebar_collapsed", false));
+  update();
+  toggle.addEventListener("click", () => {
+    store.set("jp_sidebar_collapsed", document.body.classList.toggle("sidebar-collapsed"));
+    update();
+  });
 }
 
 /* Modal, dialog, toast */
@@ -113,12 +149,14 @@ async function logout() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+  setupSidebarToggle();
   document.body.insertAdjacentHTML("beforeend", `
     <div class="modal-backdrop hidden" id="dialogModal"><div class="modal" role="dialog" aria-modal="true">
       <button class="modal-close" data-close="dialogModal" aria-label="Tutup">×</button>
       <h2 id="dlgTitle"></h2><div class="dlg-body" id="dlgBody"></div>
       <div class="modal-actions"><button class="soft-btn" id="dlgCancel" data-close="dialogModal">Batal</button><button class="primary-btn" id="dlgOk"></button></div>
     </div></div>
+    <div class="modal-backdrop hidden" id="profileModal"><div class="modal profile-modal" role="dialog" aria-modal="true" id="profileBody"></div></div>
     <div class="toast hidden" id="toast"></div>`);
 
   // Ganti mata kuliah dari dropdown sidebar -> halaman menggambar ulang lewat event japres:change
@@ -137,6 +175,7 @@ document.addEventListener("click", e => {
   const close = e.target.closest("[data-close]");
   if (close) closeModal(close.dataset.close);
   if (e.target.classList.contains("modal-backdrop")) e.target.classList.add("hidden");
+  if (e.target.closest("[data-action='profile']")) showProfile();
   if (e.target.closest("[data-action='logout']"))
     dialog({ title: "Keluar dari JAPRES?", body: "<p>Anda akan kembali ke halaman login.</p>", ok: "Ya, keluar", danger: true, onOk: logout });
 });

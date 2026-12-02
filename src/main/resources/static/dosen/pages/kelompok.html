@@ -20,6 +20,7 @@
     <nav class="nav-menu">
       <a class="nav-link" href="dashboard.html"><span><i class="fa-regular fa-calendar-days"></i></span> Jadwal Perkuliahan</a>
       <a class="nav-link active" href="kelompok.html"><span><i class="fa-solid fa-users"></i></span> Informasi Kelompok</a>
+      <a class="nav-link" href="atur.html"><span><i class="fa-solid fa-chalkboard-user"></i></span> Kelas &amp; Pengawas</a>
     </nav>
     <!-- Mata kuliah aktif; pilihannya diisi dosen.js dari GET /api/dosen/mata-kuliah -->
     <label class="course-picker">
@@ -27,7 +28,6 @@
       <span class="course-picker-text"><small>Mata Kuliah</small><select id="courseSelect" aria-label="Pilih mata kuliah"></select></span>
     </label>
     <div class="sidebar-bottom">
-      <div class="dosen-card" id="dosenCard"></div>
       <button class="logout-btn" data-action="logout">
         <span class="logout-ico"><i class="fa-solid fa-right-from-bracket"></i></span>
         <span><strong>Log Out</strong><small>Keluar dari akun</small></span>
@@ -37,6 +37,13 @@
   <main class="main-content">
     <header class="topbar">
       <div class="course-line"><span class="blue-icon"><i class="fa-solid fa-graduation-cap"></i></span><span id="courseText"></span></div>
+      <div class="top-actions">
+        <button class="profile-btn" data-action="profile" aria-haspopup="dialog" title="Lihat profil">
+          <span class="avatar-small"><i class="fa-solid fa-user"></i></span>
+          <span class="who"><strong id="profileName">Dosen</strong><small>Dosen</small></span>
+          <i class="fa-solid fa-chevron-down caret"></i>
+        </button>
+      </div>
     </header>
 
     <!-- Diisi kelompok.js: kepala (mata kuliah + tombol) dan daftar kelompok -->
