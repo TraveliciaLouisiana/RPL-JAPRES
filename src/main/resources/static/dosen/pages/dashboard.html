@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <title>JAPRES | Jadwal &amp; Penjadwalan (Dosen)</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="stylesheet" href="/common/global.css">
+  <!-- Kalender memakai gaya halaman Jadwal mahasiswa sebagai dasar -->
+  <link rel="stylesheet" href="/mahasiswa/css/jadwal.css">
+  <link rel="stylesheet" href="../css/dosen.css">
+  <link rel="stylesheet" href="../css/jadwal.css">
+  <script src="/common/api.js" defer></script>
+  <script src="../js/dosen.js" defer></script>
+  <script src="../js/jadwal.js" defer></script>
+</head>
+<body data-page="jadwal">
+  <aside class="sidebar">
+    <a class="brand" href="dashboard.html"><span class="brand-icon"><i class="fa-solid fa-calendar"></i></span> JAPRES</a>
+    <nav class="nav-menu">
+      <a class="nav-link active" href="dashboard.html"><span><i class="fa-regular fa-calendar-days"></i></span> Jadwal Perkuliahan</a>
+      <a class="nav-link" href="kelompok.html"><span><i class="fa-solid fa-users"></i></span> Informasi Kelompok</a>
+    </nav>
+    <!-- Mata kuliah aktif; pilihannya diisi dosen.js dari GET /api/dosen/mata-kuliah -->
+    <label class="course-picker">
+      <span class="course-picker-ico"><i class="fa-solid fa-book"></i></span>
+      <span class="course-picker-text"><small>Mata Kuliah</small><select id="courseSelect" aria-label="Pilih mata kuliah"></select></span>
+    </label>
+    <div class="sidebar-bottom">
+      <div class="dosen-card" id="dosenCard"></div>
+      <button class="logout-btn" data-action="logout">
+        <span class="logout-ico"><i class="fa-solid fa-right-from-bracket"></i></span>
+        <span><strong>Log Out</strong><small>Keluar dari akun</small></span>
+      </button>
+    </div>
+  </aside>
+  <main class="main-content">
+    <header class="topbar">
+      <div class="course-line"><span class="blue-icon"><i class="fa-solid fa-graduation-cap"></i></span><span id="courseText"></span></div>
+    </header>
+
+    <!-- Pesan "gagal dimuat" / "belum ada mata kuliah" (diisi dosen.js); #pageContent disembunyikan, tidak dihapus -->
+    <div id="pageMessage"></div>
+    <div id="pageContent">
+      <!-- Pilihan kelompok, durasi, minggu, dan tombol Tetapkan -->
+      <section class="panel jd-toolbar">
+        <div class="jd-controls">
+          <label class="jd-field"><small><i class="fa-solid fa-users"></i> Pilih Kelompok</small>
+            <select id="groupSelect" aria-label="Pilih kelompok"></select></label>
+          <div class="jd-field"><small><i class="fa-regular fa-clock"></i> Durasi Presentasi</small>
+            <span class="jd-duration" id="durationText" title="Durasi sama untuk semua kelompok; diatur pada tugas besar">-</span></div>
+          <div class="jd-field"><small><i class="fa-regular fa-calendar"></i> Minggu</small>
+            <span class="jd-week">
+              <button class="icon-btn" id="prevWeek" type="button" aria-label="Minggu sebelumnya"><i class="fa-solid fa-chevron-left"></i></button>
+              <b id="weekText">-</b>
+              <button class="icon-btn" id="nextWeek" type="button" aria-label="Minggu berikutnya"><i class="fa-solid fa-chevron-right"></i></button>
+            </span></div>
+        </div>
+        <div class="jd-decide">
+          <div class="jd-picked"><small>Jadwal ditentukan</small><b id="pickedText">Belum dipilih</b></div>
+          <button class="primary-btn" id="setBtn" disabled><i class="fa-regular fa-calendar-check"></i> Tetapkan Jadwal Presentasi</button>
+        </div>
+      </section>
+
+      <section class="legend" id="filters" aria-label="Filter kalender">
+        <label class="filter-chip"><input type="checkbox" data-filter="class" checked><i class="dot dot-class"></i><span>Jadwal Kelas</span></label>
+        <label class="filter-chip"><input type="checkbox" data-filter="presentation" checked><i class="dot dot-slot"></i><span>Slot Presentasi</span></label>
+        <label class="filter-chip"><input type="checkbox" data-filter="free" checked><i class="dot dot-free"></i><span>Waktu Kosong (Bisa Dipilih)</span></label>
+        <label class="filter-chip"><input type="checkbox" data-filter="busy" checked><i class="dot dot-busy"></i><span>Ada Mahasiswa Bentrok / Tidak Bisa</span></label>
+      </section>
+
+      <p class="jd-hint" id="hintText"></p>
+
+      <section class="calendar-wrap">
+        <div class="calendar" id="calendar">
+          <div class="cal-row cal-head-row">
+            <div class="calendar-head time-head">Waktu</div>
+            <div class="calendar-head" data-day="0">SENIN<small></small></div>
+            <div class="calendar-head" data-day="1">SELASA<small></small></div>
+            <div class="calendar-head" data-day="2">RABU<small></small></div>
+            <div class="calendar-head" data-day="3">KAMIS<small></small></div>
+            <div class="calendar-head" data-day="4">JUMAT<small></small></div>
+          </div>
+          <div class="cal-row cal-body">
+            <div class="time-col" id="timeCol"></div>
+            <div class="day-col" data-day="0"></div>
+            <div class="day-col" data-day="1"></div>
+            <div class="day-col" data-day="2"></div>
+            <div class="day-col" data-day="3"></div>
+            <div class="day-col" data-day="4"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Popup slot presentasi (klik salah satu "Kel. N") -->
+  <div class="modal-backdrop hidden" id="slotModal">
+    <div class="modal slot-modal" role="dialog" aria-modal="true" aria-labelledby="slotTitle">
+      <div class="slot-top"><span class="ev-badge">PRESENTASI</span><span id="slotTime"></span></div>
+      <h2 id="slotTitle"></h2>
+      <div id="slotBody"></div>
+      <div class="slot-actions">
+        <button class="slot-btn" id="editSlot" type="button">Edit Slot</button>
+        <button class="slot-btn" id="removeSlot" type="button">Remove Slot</button>
+      </div>
+      <button class="modal-close" data-close="slotModal" aria-label="Tutup">×</button>
+    </div>
+  </div>
+</body>
+</html>
