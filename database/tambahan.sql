@@ -8,3 +8,6 @@ ALTER TABLE tugas_besar ADD COLUMN IF NOT EXISTS dikunci BOOLEAN NOT NULL DEFAUL
 -- Untuk uji coba:
 --   UPDATE tugas_besar SET dikunci = TRUE  WHERE id_tugas_besar = 'TB01';   -- kunci
 --   UPDATE tugas_besar SET dikunci = FALSE WHERE id_tugas_besar = 'TB01';   -- buka lagi
+
+--Untuk mencoba form dengan delete Data Mahasiswa yang Bernama Bunga
+DELETE FROM frs_mengambil WHERE npm = '6182401102';

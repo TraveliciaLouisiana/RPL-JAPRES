@@ -83,16 +83,6 @@ label {
     font-size: 14px;
 }
 
-.forgotPassword {
-    color: #0EA5E9;
-    font-size: 12px;
-    text-decoration: none;
-}
-
-.forgotPassword:hover {
-    text-decoration: underline;
-}
-
 .inputBox {
     display: flex;
     align-items: center;
