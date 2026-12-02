@@ -1,0 +1,72 @@
+package com.example.japres.dosen;
+
+import com.example.japres.auth.SessionUser;
+import com.example.japres.dosen.DosenModels.*;
+import jakarta.servlet.http.HttpServletRequest;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.List;
+import java.util.Map;
+
+/**
+ * Semua endpoint halaman dosen. NID selalu diambil dari sesi login (bukan dari parameter),
+ * dan setiap aksi pada tugas besar dicek dulu: hanya dosen pengampu yang boleh.
+ */
+@RestController
+@RequestMapping("/api/dosen")
+public class DosenController {
+
+    private final DosenService service;
+
+    public DosenController(DosenService service) {
+        this.service = service;
+    }
+
+    public record TambahKelompokRequest(String idTugasBesar) {}
+
+    public record KunciRequest(boolean dikunci) {}
+
+    private static String nid(HttpServletRequest request) {
+        return SessionUser.wajib(request, "dosen").id();
+    }
+
+    @GetMapping("/profil")
+    public Profil profil(HttpServletRequest request) {
+        return service.profil(nid(request));
+    }
+
+    @GetMapping("/mata-kuliah")
+    public List<MataKuliah> mataKuliah(HttpServletRequest request) {
+        return service.mataKuliah(nid(request));
+    }
+
+    @GetMapping("/kelompok")
+    public DataKelompok kelompok(@RequestParam("tb") String idTugasBesar, HttpServletRequest request) {
+        return service.kelompok(nid(request), idTugasBesar);
+    }
+
+    /** Tombol "Tambah Kelompok": {"idTugasBesar": "TB01"} -> 201 {"id": "KLP-RPL-05"} */
+    @PostMapping("/kelompok")
+    public ResponseEntity<Map<String, String>> tambahKelompok(@RequestBody TambahKelompokRequest body,
+                                                              HttpServletRequest request) {
+        String id = service.tambahKelompok(nid(request), body.idTugasBesar());
+        return ResponseEntity.status(HttpStatus.CREATED).body(Map.of("id", id));
+    }
+
+    /** Kunci / buka kunci kelompok: {"dikunci": true} */
+    @PutMapping("/tugas-besar/{id}/kunci")
+    public ResponseEntity<Void> kunci(@PathVariable("id") String idTugasBesar, @RequestBody KunciRequest body,
+                                      HttpServletRequest request) {
+        service.aturKunci(nid(request), idTugasBesar, body.dikunci());
+        return ResponseEntity.noContent().build();
+    }
+}
