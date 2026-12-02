@@ -1,0 +1,140 @@
+/* ===== Halaman Dosen: Jadwal & Penjadwalan =====
+   Dasar kalender: /mahasiswa/css/jadwal.css. File ini hanya menambah bagian khusus Dosen. */
+
+/* Baris atas: pilih kelompok, durasi, minggu | jadwal ditentukan + tombol Tetapkan */
+.jd-toolbar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  padding: 20px 24px;
+  margin-bottom: 14px;
+}
+.jd-controls { display: flex; gap: 18px; flex-wrap: wrap; align-items: flex-end; }
+.jd-field { display: flex; flex-direction: column; gap: 6px; }
+.jd-field > small { font-size: 13px; color: var(--muted); font-weight: 600; }
+.jd-field > small i { color: var(--blue-dark); }
+.jd-field select {
+  min-width: 230px;
+  border: 0;
+  background: var(--pale);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.jd-duration {
+  display: inline-block;
+  background: var(--blue);
+  color: #fff;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-weight: 700;
+  font-size: 15px;
+}
+.jd-week { display: inline-flex; align-items: center; gap: 6px; background: var(--pale); border-radius: 10px; padding: 4px; }
+.jd-week b { font-size: 14.5px; padding: 0 6px; white-space: nowrap; }
+.icon-btn {
+  border: 0;
+  background: #fff;
+  color: var(--blue-dark);
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+}
+.icon-btn:hover { background: #dfeaff; }
+
+.jd-decide { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.jd-picked { display: flex; flex-direction: column; text-align: right; }
+.jd-picked small { font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.jd-picked b { color: var(--blue-dark); font-size: 15.5px; }
+
+.jd-hint { margin: -4px 0 12px; color: var(--muted); font-size: 14.5px; }
+.jd-hint b { color: var(--ink); }
+
+/* Legenda tambahan */
+.dot-slot { background: var(--blue); border-color: var(--blue) }
+.dot-busy { background: #d6e4fb; border-color: #b7cdf3 }
+.filter-chip input:checked+.dot.dot-slot::after { color: #fff }
+
+/* Kolom hari bisa diklik untuk memilih jam */
+.day-col { cursor: pointer; }
+.day-col.free { background-color: #fff; }       /* waktu kosong = putih, seperti mockup */
+
+/* Arsiran "Ada Mahasiswa Bentrok / Tidak Bisa": biru muda di belakang kartu */
+.busy-block {
+  position: absolute;
+  left: 0;
+  right: 0;
+  background: #dce8fc;
+  pointer-events: none;               /* klik tetap sampai ke kolom hari -> muncul alasan bentrok */
+}
+
+/* Kartu jadwal mengajar Dosen: gaya kartu kuliah mahasiswa versi netral */
+.dosen-class { --accent: #3b82c4; z-index: 1; }
+.dosen-class .ev-badge { background: #d7ebff; color: var(--blue-dark); }
+
+/* Pil "Kel. N: 10.00 – 10.30" (slot presentasi kelompok) */
+.slot-pill {
+  position: absolute;
+  z-index: 2;
+  border: 0;
+  border-radius: 999px;
+  background: var(--blue);
+  padding: 3px;
+  display: flex;
+  align-items: stretch;
+  box-shadow: 0 1px 3px rgba(20, 36, 59, .2);
+}
+.slot-pill span {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  background: #fff;
+  color: var(--blue-dark);
+  border-radius: 999px;
+  padding: 0 10px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.slot-pill.mine { background: #0a2f4d; }
+.slot-pill.mine span { color: #0a2f4d; }
+.slot-pill:hover { z-index: 4; box-shadow: 0 4px 12px rgba(20, 36, 59, .28); }
+
+/* Slot yang sedang dipilih (belum disimpan) */
+.pick-block {
+  position: absolute;
+  left: 3px;
+  right: 3px;
+  z-index: 3;
+  border: 2px dashed var(--blue);
+  border-radius: 10px;
+  background: rgba(8, 168, 232, .14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+.pick-block span { font-size: 12px; font-weight: 700; color: var(--blue-dark); background: #fff; border-radius: 8px; padding: 1px 8px; }
+
+/* Popup slot presentasi: kartu biru seperti mockup */
+.slot-modal {
+  background: var(--blue);
+  color: #fff;
+  max-width: 380px;
+  padding: 14px 16px 16px;
+}
+.slot-modal .modal-close { color: #fff; }
+.slot-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; background: #fff; color: var(--blue-dark); border-radius: 999px; padding: 3px 10px; margin-right: 34px; font-weight: 700; font-size: 13px; }
+.slot-top .ev-badge { margin: 0; padding: 0; background: transparent; }
+.slot-modal h2 { color: #fff; margin: 10px 0 6px; font-size: 20px; }
+#slotBody p { margin: 2px 0; font-size: 14.5px; }
+.slot-actions { display: flex; justify-content: space-between; margin-top: 14px; }
+.slot-btn { border: 0; background: #fff; color: var(--blue-dark); border-radius: 999px; padding: 5px 14px; font-weight: 700; font-size: 13px; }
+.slot-btn:hover { background: #e6f4ff; }
+
+.jd-reasons { margin: 6px 0 0; padding-left: 20px; color: #3e4856; line-height: 1.6; }

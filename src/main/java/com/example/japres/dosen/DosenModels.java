@@ -20,4 +20,21 @@ public final class DosenModels {
     public record Kelompok(String id, String nomor, String nama, List<Anggota> anggota, JadwalPresentasi jadwal) {}
 
     public record DataKelompok(String idTugasBesar, int kuota, boolean dikunci, List<Kelompok> kelompok) {}
+
+    // ---------------------------------------------------------------- halaman Jadwal & Penjadwalan
+    // Semua tanggal di bawah memakai format ISO (2026-12-09) supaya mudah dipetakan ke kolom kalender.
+
+    /** Jadwal mengajar Dosen sendiri pada minggu yang ditampilkan (filter "Jadwal Kelas"). */
+    public record KelasDosen(String tanggal, String hari, String mulai, String selesai, String ruangan,
+                             String mataKuliah, String kelas) {}
+
+    /** Rentang waktu saat kelompok / Dosen tidak bisa presentasi (filter "Ada Mahasiswa Bentrok / Tidak Bisa"). */
+    public record SlotSibuk(String tanggal, String mulai, String selesai, String alasan) {}
+
+    /** Presentasi kelompok-kelompok tugas besar ini pada minggu yang ditampilkan (filter "Slot Presentasi"). */
+    public record SlotPresentasi(String idKelompok, String nomor, String tanggal, String hari, String mulai,
+                                 String selesai, String ruangan) {}
+
+    public record DataJadwal(String idTugasBesar, int durasi, String senin, List<String> tanggal,
+                             List<KelasDosen> kelasDosen, List<SlotSibuk> sibuk, List<SlotPresentasi> presentasi) {}
 }

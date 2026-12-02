@@ -168,7 +168,262 @@ public class DosenService {
         jdbc.update("UPDATE tugas_besar SET dikunci = ? WHERE id_tugas_besar = ?", dikunci, idTugasBesar);
     }
 
+    // JADWAL & PENJADWALAN
+
+    /**
+     * Data kalender satu minggu (Senin-Jumat) yang memuat {@code tanggalAcuan}:
+     * jadwal mengajar Dosen, rentang sibuk untuk kelompok yang dipilih, dan presentasi kelompok tugas besar ini.
+     * {@code idKelompok} boleh kosong: rentang sibuk hanya berisi jadwal Dosen dan presentasi lain.
+     */
+    public DataJadwal jadwal(String nid, String idTugasBesar, String idKelompok, LocalDate tanggalAcuan) {
+        MataKuliah mk = mkDiampu(nid, idTugasBesar);
+        String kel = (idKelompok == null || idKelompok.isBlank()) ? null : idKelompok;
+        if (kel != null && !tugasBesarDariKelompok(kel).equals(idTugasBesar)) {
+            throw new ApiException(HttpStatus.NOT_FOUND, "Kelompok tidak ditemukan pada mata kuliah ini.");
+        }
+        LocalDate senin = AturanJadwal.seninDari(tanggalAcuan);
+        LocalDate jumat = senin.plusDays(4);
+
+        List<String> tanggal = new ArrayList<>();
+        for (int i = 0; i < 5; i++) tanggal.add(senin.plusDays(i).toString());
+
+        List<KelasDosen> kelas = new ArrayList<>();
+        jdbc.query("""
+                SELECT jk.hari, jk.jam_mulai, jk.jam_selesai, jk.ruangan, mk.nama_mk, k.nama_kelas
+                FROM kelas k
+                JOIN jadwal_kuliah jk ON jk.id_kelas = k.id_kelas
+                JOIN mata_kuliah mk   ON mk.kode_mk = k.kode_mk
+                WHERE k.nid = ? AND k.semester = ?
+                ORDER BY jk.jam_mulai
+                """, rs -> {
+            LocalDate tgl = tanggalHari(senin, rs.getString("hari"));
+            if (tgl == null) return;
+            kelas.add(new KelasDosen(tgl.toString(), AturanJadwal.namaHari(tgl),
+                    jam(rs.getObject("jam_mulai", LocalTime.class)), jam(rs.getObject("jam_selesai", LocalTime.class)),
+                    rs.getString("ruangan"), rs.getString("nama_mk"), rs.getString("nama_kelas")));
+        }, nid, mk.semester());
+
+        List<SlotSibuk> sibuk = sibuk(nid, idTugasBesar, mk.semester(), kel, senin, jumat).stream()
+                .map(s -> new SlotSibuk(s.tanggal().toString(), jam(s.mulai()), jam(s.selesai()), s.alasan()))
+                .toList();
+
+        List<SlotPresentasi> presentasi = jdbc.query("""
+                SELECT p.id_kelompok, kl.nama_kelompok, p.tanggal, p.jam_mulai, p.jam_selesai, p.ruangan
+                FROM presentasi p
+                JOIN kelompok kl ON kl.id_kelompok = p.id_kelompok
+                WHERE kl.id_tugas_besar = ? AND p.tanggal BETWEEN ? AND ?
+                ORDER BY p.tanggal, p.jam_mulai
+                """,
+                (rs, i) -> {
+                    LocalDate tgl = rs.getObject("tanggal", LocalDate.class);
+                    return new SlotPresentasi(rs.getString("id_kelompok"),
+                            rs.getString("nama_kelompok").replaceFirst("(?i)^kelompok\\s*", ""),
+                            tgl.toString(), AturanJadwal.namaHari(tgl),
+                            jam(rs.getObject("jam_mulai", LocalTime.class)), jam(rs.getObject("jam_selesai", LocalTime.class)),
+                            rs.getString("ruangan"));
+                },
+                idTugasBesar, senin, jumat);
+
+        return new DataJadwal(idTugasBesar, mk.durasi(), senin.toString(), tanggal, kelas, sibuk, presentasi);
+    }
+
+    /**
+     * Tombol "Tetapkan Jadwal Presentasi" (juga dipakai "Edit Slot"). Jam selesai dihitung server
+     * dari durasi tugas besar. Slot diperiksa ulang terhadap semua jadwal sibuk; bila bentrok ditolak (409).
+     * Kelompok yang sudah punya jadwal: barisnya diperbarui (id_presentasi tetap), bukan dibuat baru.
+     */
+    @Transactional
+    public JadwalPresentasi simpanPresentasi(String nid, String idKelompok, String tanggalTeks, String mulaiTeks, String ruangan) {
+        String tb = tugasBesarDariKelompok(idKelompok);
+        MataKuliah mk = mkDiampu(nid, tb);              // pengampu dicek dari tugas besar milik kelompok, bukan dari input
+        kunciTugasBesar(tb);                            // FOR UPDATE: dua penetapan bersamaan diperiksa bergantian
+        // Kunci juga baris Dosen dan setiap anggota kelompok: penetapan di mata kuliah LAIN yang melibatkan
+        // Dosen atau mahasiswa yang sama harus menunggu transaksi ini selesai, supaya pemeriksaan bentrok di bawah
+        // tidak terlewat (jadwal ganda). Urutan selalu tugas_besar -> dosen -> mahasiswa (urut NPM) agar tidak deadlock.
+        // FOR NO KEY UPDATE tidak menghalangi INSERT lain yang hanya mereferensikan baris ini (foreign key).
+        jdbc.query("SELECT nid FROM dosen WHERE nid = ? FOR NO KEY UPDATE", rs -> { }, nid);
+        jdbc.query("""
+                SELECT npm FROM mahasiswa
+                WHERE npm IN (SELECT npm FROM anggota_kelompok WHERE id_kelompok = ?)
+                ORDER BY npm
+                FOR NO KEY UPDATE
+                """, rs -> { }, idKelompok);
+
+        LocalDate tanggal;
+        LocalTime mulai;
+        try {
+            tanggal = LocalDate.parse(tanggalTeks);
+            mulai = LocalTime.parse(mulaiTeks);
+        } catch (RuntimeException e) {
+            throw new ApiException(HttpStatus.BAD_REQUEST, "Format tanggal atau jam tidak valid.");
+        }
+        LocalTime selesai = mulai.plusMinutes(mk.durasi());
+
+        List<String> alasan = AturanJadwal.cekSlot(tanggal, mulai, selesai, ruangan,
+                sibuk(nid, tb, mk.semester(), idKelompok, tanggal, tanggal));
+        if (!alasan.isEmpty()) {
+            throw new ApiException(HttpStatus.CONFLICT, String.join(" ", alasan));
+        }
+
+        String r = ruangan.trim();
+        List<String> ada = jdbc.queryForList("SELECT id_presentasi FROM presentasi WHERE id_kelompok = ?", String.class, idKelompok);
+        try {
+            if (ada.isEmpty()) {
+                jdbc.update("""
+                        INSERT INTO presentasi (id_presentasi, tanggal, jam_mulai, jam_selesai, ruangan, id_kelompok, nid)
+                        VALUES (?, ?, ?, ?, ?, ?, ?)
+                        """, idPresentasiBaru(), tanggal, mulai, selesai, r, idKelompok, nid);
+            } else {
+                jdbc.update("""
+                        UPDATE presentasi SET tanggal = ?, jam_mulai = ?, jam_selesai = ?, ruangan = ?, nid = ?
+                        WHERE id_presentasi = ?
+                        """, tanggal, mulai, selesai, r, nid, ada.get(0));
+            }
+        } catch (DuplicateKeyException e) {
+            throw new ApiException(HttpStatus.CONFLICT, "Jadwal baru saja diubah oleh pengguna lain. Muat ulang halaman lalu coba lagi.");
+        }
+        return new JadwalPresentasi(tanggal(tanggal), jam(mulai), jam(selesai), r);
+    }
+
+    /** Tombol "Remove Slot": menghapus jadwal presentasi satu kelompok. */
+    @Transactional
+    public void hapusPresentasi(String nid, String idKelompok) {
+        mkDiampu(nid, tugasBesarDariKelompok(idKelompok));
+        int n = jdbc.update("DELETE FROM presentasi WHERE id_kelompok = ?", idKelompok);
+        if (n == 0) {
+            throw new ApiException(HttpStatus.NOT_FOUND, "Kelompok ini belum memiliki jadwal presentasi.");
+        }
+    }
+
+    /**
+     * Semua rentang waktu ketika presentasi kelompok {@code idKelompok} TIDAK boleh dijadwalkan, antara {@code dari} dan {@code sampai}:
+     *  - jadwal mengajar dan mengawas ujian Dosen,
+     *  - kuliah dan ujian setiap anggota kelompok,
+     *  - presentasi lain: kelompok lain di tugas besar yang sama, presentasi lain Dosen ini,
+     *    dan presentasi anggota kelompok di mata kuliah lain.
+     * Presentasi kelompok itu sendiri tidak dihitung (supaya "Edit Slot" bisa memindahkannya).
+     * Jadwal kuliah (per hari) hanya diambil dari kelas pada {@code semester} tugas besar ini,
+     * supaya kelas semester lalu tidak ikut menghalangi.
+     */
+    private List<AturanJadwal.Sibuk> sibuk(String nid, String idTugasBesar, String semester, String idKelompok,
+                                           LocalDate dari, LocalDate sampai) {
+        List<AturanJadwal.Sibuk> hasil = new ArrayList<>();
+        String kel = idKelompok == null ? "" : idKelompok;
+
+        // jadwal mengajar Dosen (per hari dalam seminggu)
+        jdbc.query("""
+                SELECT jk.hari, jk.jam_mulai, jk.jam_selesai, mk.nama_mk, k.nama_kelas
+                FROM kelas k
+                JOIN jadwal_kuliah jk ON jk.id_kelas = k.id_kelas
+                JOIN mata_kuliah mk   ON mk.kode_mk = k.kode_mk
+                WHERE k.nid = ? AND k.semester = ?
+                """, rs -> {
+            tambahMingguan(hasil, dari, sampai, rs.getString("hari"),
+                    rs.getObject("jam_mulai", LocalTime.class), rs.getObject("jam_selesai", LocalTime.class),
+                    "jadwal mengajar Anda (" + rs.getString("nama_mk") + " kelas " + rs.getString("nama_kelas") + ")");
+        }, nid, semester);
+
+        // jadwal mengawas ujian Dosen
+        jdbc.query("""
+                SELECT tanggal, jam_mulai, jam_selesai FROM jadwal_pengawas_ujian
+                WHERE nid = ? AND tanggal BETWEEN ? AND ?
+                """, rs -> {
+            hasil.add(new AturanJadwal.Sibuk(rs.getObject("tanggal", LocalDate.class),
+                    rs.getObject("jam_mulai", LocalTime.class), rs.getObject("jam_selesai", LocalTime.class),
+                    "jadwal mengawas ujian Anda"));
+        }, nid, dari, sampai);
+
+        // kuliah setiap anggota kelompok (per hari dalam seminggu)
+        jdbc.query("""
+                SELECT jk.hari, jk.jam_mulai, jk.jam_selesai, mk.nama_mk, m.nama
+                FROM anggota_kelompok ak
+                JOIN mahasiswa m      ON m.npm = ak.npm
+                JOIN frs_mengambil f  ON f.npm = ak.npm
+                JOIN kelas k          ON k.id_kelas = f.id_kelas
+                JOIN jadwal_kuliah jk ON jk.id_kelas = k.id_kelas
+                JOIN mata_kuliah mk   ON mk.kode_mk = k.kode_mk
+                WHERE ak.id_kelompok = ? AND k.semester = ?
+                """, rs -> {
+            tambahMingguan(hasil, dari, sampai, rs.getString("hari"),
+                    rs.getObject("jam_mulai", LocalTime.class), rs.getObject("jam_selesai", LocalTime.class),
+                    "kuliah " + rs.getString("nama") + " (" + rs.getString("nama_mk") + ")");
+        }, kel, semester);
+
+        // ujian setiap anggota kelompok
+        jdbc.query("""
+                SELECT ju.tanggal_ujian, ju.jam_mulai, ju.jam_selesai, ju.jenis_ujian, mk.nama_mk, m.nama
+                FROM anggota_kelompok ak
+                JOIN mahasiswa m     ON m.npm = ak.npm
+                JOIN frs_mengambil f ON f.npm = ak.npm
+                JOIN kelas k         ON k.id_kelas = f.id_kelas
+                JOIN jadwal_ujian ju ON ju.id_kelas = k.id_kelas
+                JOIN mata_kuliah mk  ON mk.kode_mk = k.kode_mk
+                WHERE ak.id_kelompok = ? AND ju.tanggal_ujian BETWEEN ? AND ?
+                """, rs -> {
+            hasil.add(new AturanJadwal.Sibuk(rs.getObject("tanggal_ujian", LocalDate.class),
+                    rs.getObject("jam_mulai", LocalTime.class), rs.getObject("jam_selesai", LocalTime.class),
+                    rs.getString("jenis_ujian") + " " + rs.getString("nama_mk") + " (" + rs.getString("nama") + ")"));
+        }, kel, dari, sampai);
+
+        // presentasi lain yang tidak boleh bersamaan
+        jdbc.query("""
+                SELECT p.tanggal, p.jam_mulai, p.jam_selesai, kl.nama_kelompok, mk.nama_mk
+                FROM presentasi p
+                JOIN kelompok kl    ON kl.id_kelompok = p.id_kelompok
+                JOIN tugas_besar tb ON tb.id_tugas_besar = kl.id_tugas_besar
+                JOIN mata_kuliah mk ON mk.kode_mk = tb.kode_mk
+                WHERE p.tanggal BETWEEN ? AND ?
+                  AND p.id_kelompok <> ?
+                  AND (kl.id_tugas_besar = ?
+                       OR p.nid = ?
+                       OR p.id_kelompok IN (SELECT ak2.id_kelompok FROM anggota_kelompok ak2
+                                            WHERE ak2.npm IN (SELECT npm FROM anggota_kelompok WHERE id_kelompok = ?)))
+                """, rs -> {
+            hasil.add(new AturanJadwal.Sibuk(rs.getObject("tanggal", LocalDate.class),
+                    rs.getObject("jam_mulai", LocalTime.class), rs.getObject("jam_selesai", LocalTime.class),
+                    "presentasi " + rs.getString("nama_kelompok") + " " + rs.getString("nama_mk")));
+        }, dari, sampai, kel, idTugasBesar, nid, kel);
+
+        return hasil;
+    }
+
+    /** Jadwal mingguan (kolom hari) dimasukkan ke setiap tanggal yang harinya sama dalam rentang [dari, sampai]. */
+    private static void tambahMingguan(List<AturanJadwal.Sibuk> hasil, LocalDate dari, LocalDate sampai,
+                                       String hari, LocalTime mulai, LocalTime selesai, String alasan) {
+        for (LocalDate d = dari; !d.isAfter(sampai); d = d.plusDays(1)) {
+            if (AturanJadwal.namaHari(d).equalsIgnoreCase(hari == null ? "" : hari.trim())) {
+                hasil.add(new AturanJadwal.Sibuk(d, mulai, selesai, alasan));
+            }
+        }
+    }
+
+    /** Tanggal untuk nama hari pada minggu {@code senin}, atau null bila nama harinya tidak dikenali. */
+    private static LocalDate tanggalHari(LocalDate senin, String hari) {
+        try {
+            return AturanJadwal.tanggalDiMinggu(senin, hari);
+        } catch (IllegalArgumentException e) {
+            return null;
+        }
+    }
+
+    /** PR001, PR002, ... nomor berikutnya setelah nomor terbesar yang sudah ada. */
+    private String idPresentasiBaru() {
+        Integer maks = jdbc.queryForObject("""
+                SELECT COALESCE(MAX(CAST(SUBSTRING(id_presentasi FROM 3) AS INTEGER)), 0)
+                FROM presentasi WHERE id_presentasi ~ '^PR[0-9]+$'
+                """, Integer.class);
+        return String.format("PR%03d", (maks == null ? 0 : maks) + 1);
+    }
+
     // ------------------------------------------------------------------ HELPER
+
+    private String tugasBesarDariKelompok(String idKelompok) {
+        List<String> tb = jdbc.queryForList("SELECT id_tugas_besar FROM kelompok WHERE id_kelompok = ?", String.class, idKelompok);
+        if (tb.isEmpty()) {
+            throw new ApiException(HttpStatus.NOT_FOUND, "Kelompok tidak ditemukan.");
+        }
+        return tb.get(0);
+    }
 
     private boolean cekDikunci(String idTugasBesar) {
         Boolean b = jdbc.queryForObject("SELECT dikunci FROM tugas_besar WHERE id_tugas_besar = ?", Boolean.class, idTugasBesar);
