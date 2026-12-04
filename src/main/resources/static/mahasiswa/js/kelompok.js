@@ -12,11 +12,10 @@ function render() {
     if (locked || !g || isFull(g)) pilihan = null;
   }
 
-  // Keterangan tahap yang sedang berjalan
+   // Pemberitahuan hanya muncul saat Dosen sudah mengunci kelompok.
   document.getElementById("lockNotice").innerHTML = locked
     ? `<div class="info-bar warn"><span><b>Kelompok sudah dikunci oleh Dosen.</b> Anda tidak dapat pindah kelompok. Anda hanya dapat melihat nama &amp; NPM anggota serta jadwal presentasi.</span></div>`
-    : `<div class="info-bar notice"><span><b>Pemilihan kelompok sedang dibuka.</b> Pilih satu kelompok lalu klik <b>Simpan</b>. Selama belum dikunci, Anda masih boleh pindah. Jadwal presentasi diumumkan setelah Dosen mengunci kelompok.</span></div>`;
-
+    : "";  
   renderGroups(locked);
   renderSaveBar(locked);
 }
