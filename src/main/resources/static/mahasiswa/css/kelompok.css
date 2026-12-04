@@ -163,3 +163,33 @@
     width: 160px;
   }
 }
+
+input[type="radio"]{
+  -webkit-appearance:none;
+  appearance:none;                    
+  width:20px !important;              
+  height:20px !important;             
+  min-width:20px; min-height:20px;    
+  padding:0 !important;              
+  margin:2px 0 0;
+  flex:none;                          
+  align-self:flex-start;              
+  border:2px solid var(--blue);       
+  border-radius:50%;
+  background:#fff;
+  cursor:pointer;
+  display:inline-grid;
+  place-content:center;               
+}
+
+input[type="radio"]::before{
+  content:"";
+  width:10px; height:10px;
+  border-radius:50%;
+  background:var(--blue);
+  transform:scale(0);                 
+  transition:transform .12s;
+}
+input[type="radio"]:checked::before{ transform:scale(1); }   
+input[type="radio"]:disabled{ border-color:#c4cbd6; background:#f0f3f8; cursor:not-allowed; }
+input[type="radio"]:focus-visible{ outline:2px solid var(--blue); outline-offset:2px; }
