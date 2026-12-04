@@ -15,10 +15,19 @@ const store = {
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const initials = n => n.replace(/^(Dr|Ir|Prof)\.\s*/i, "").split(/[\s,]+/).filter(Boolean).slice(0, 2).map(w => w[0]).join("").toUpperCase();
 
-/* Mata kuliah aktif (dipilih di dropdown sidebar), disimpan per dosen */
+/* Pilihan aktif di dropdown sidebar = (mata kuliah / tugas besar, KELAS), disimpan per dosen sebagai "TB01|A".
+   Tiap kelas yang diampu (A, B, ...) adalah satu pilihan sendiri. */
 const courseKey = () => `jp_dosen_tb:${DOSEN ? DOSEN.nid : ""}`;
-const getCourse = () => COURSES.find(c => c.idTugasBesar === store.get(courseKey())) || COURSES[0] || null;
-const courseLabel = c => c ? `${c.singkatan} – Kelas ${c.kelas.join(", ")}` : "Belum ada mata kuliah";
+const getSel = () => {
+  const [tb, kl] = String(store.get(courseKey()) ?? "").split("|");     // nilai lama hanya "TB01": kelas diambil yang pertama
+  const course = COURSES.find(c => c.idTugasBesar === tb) || COURSES[0] || null;
+  if (!course) return null;
+  return { course, kelas: course.kelas.includes(kl) ? kl : course.kelas[0] };
+};
+const getCourse = () => getSel()?.course ?? null;     // mata kuliah / tugas besar aktif
+const getKelas = () => getSel()?.kelas ?? null;       // kelas aktif, mis. "A"
+const courseLabel = c => c ? `${c.singkatan} – Kelas ${c.kelas.join(" & ")}` : "Belum ada mata kuliah";   // semua kelas (modal profil)
+const activeLabel = () => { const s = getSel(); return s ? `${s.course.singkatan} – Kelas ${s.kelas}` : "Belum ada mata kuliah"; };
 
 /* Memuat data dari server */
 async function initApp() {
@@ -75,11 +84,13 @@ function showLoadError(msg) {
 
 /* Sidebar: dropdown mata kuliah + kartu dosen */
 function renderShell() {
-  const c = getCourse();
+  const c = getCourse(), kl = getKelas();
   const sel = document.getElementById("courseSelect");
   if (sel) {
+    // Satu grup per mata kuliah; di dalamnya satu pilihan per kelas yang diampu (Kelas A, Kelas B, ...)
     sel.innerHTML = COURSES.length
-      ? COURSES.map(x => `<option value="${esc(x.idTugasBesar)}" ${c && x.idTugasBesar === c.idTugasBesar ? "selected" : ""}>${esc(courseLabel(x))}</option>`).join("")
+      ? COURSES.map(x => `<optgroup label="${esc(x.nama)}">${x.kelas.map(k =>
+          `<option value="${esc(x.idTugasBesar)}|${esc(k)}" ${c && x.idTugasBesar === c.idTugasBesar && k === kl ? "selected" : ""}>${esc(x.singkatan)} – Kelas ${esc(k)}</option>`).join("")}</optgroup>`).join("")
       : `<option>Belum ada mata kuliah</option>`;
     sel.disabled = !COURSES.length;
   }
