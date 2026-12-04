@@ -1,22 +1,20 @@
 const DAYS = ["Senin", "Selasa", "Rabu", "Kamis", "Jumat"];
 const BULAN_PANJANG = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
 
-const HOUR_PX = 72;          // tinggi 1 jam dalam piksel
-const MIN_CARD_PX = 34;      // tinggi minimal kartu (presentasi 20 menit tetap terbaca & bisa diklik)
-const COMPACT_PX = 56;       // kartu yang lebih pendek dari ini ditampilkan 1 baris saja
-const PALETTE_COUNT = 10;    // jumlah warna di jadwal.css (.subject-color-0 ... 9)
-const PATTERN_COUNT = 4;     // jumlah motif di jadwal.css (.pattern-0 ... 3)
+const HOUR_PX = 72;          
+const MIN_CARD_PX = 34;      
+const COMPACT_PX = 56;       
+const PALETTE_COUNT = 10;    
+const PATTERN_COUNT = 4;     
 
-let START_H = 7;             // jam awal kalender; melebar otomatis bila ada jadwal di luar rentang
-let END_H = 18;              // jam akhir kalender
-
-const FILTER = { class: true, presentation: true, extra: true, free: true };   // jenis jadwal yang sedang ditampilkan
-const EVENTS = [];           // semua kartu di kalender: { kind, day, start, end, el }
-const WARNA = {};            // nama mata kuliah -> "subject-color-N pattern-M"
+let START_H = 7;             
+let END_H = 18;              
+const FILTER = { class: true, presentation: true, extra: true, free: true };   
+const EVENTS = [];           
+const WARNA = {};            
 
 const byId = id => document.getElementById(id);
 
-/* ===== 2. FUNGSI BANTU WAKTU ===== */
 // "14:50" atau "14.50" -> 890 (menit sejak 00:00). Format salah -> null.
 const toMin = t => { const m = /(\d{1,2})[.:](\d{2})/.exec(t || ""); return m ? +m[1] * 60 + +m[2] : null; };
 const pad = n => String(n).padStart(2, "0");
@@ -27,7 +25,6 @@ function parseRange(text) {
   return m ? [toMin(m[1]), toMin(m[2])] : null;
 }
 
-/* ===== 3. SUMBU WAKTU (kolom jam di kiri) ===== */
 function buildTimeAxis() {
   const cal = byId("calendar");
   cal.style.setProperty("--hour", HOUR_PX + "px");           // dipakai jadwal.css
@@ -42,7 +39,6 @@ function buildTimeAxis() {
   }
 }
 
-// Melebarkan kalender bila ada jadwal di luar rentang awal, supaya tidak ada jadwal yang hilang.
 function ensureRange(startMin, endMin) {
   const s = Math.min(START_H, Math.floor(startMin / 60));
   const e = Math.max(END_H, Math.ceil(endMin / 60));
@@ -51,9 +47,6 @@ function ensureRange(startMin, endMin) {
   buildTimeAxis();
 }
 
-/* ===== 4. WARNA PER MATA KULIAH ===== */
-// Nama diurutkan abjad lalu diberi warna + motif berurutan: kombinasinya berbeda untuk tiap mata kuliah
-// (sampai 20), dan mata kuliah yang sama selalu mendapat warna yang sama.
 function susunWarna(daftarJadwal) {
   [...new Set(daftarJadwal.map(j => j.mataKuliah))].sort().forEach((nama, i) => {
     WARNA[nama] = `subject-color-${i % PALETTE_COUNT} pattern-${i % PATTERN_COUNT}`;
@@ -61,8 +54,6 @@ function susunWarna(daftarJadwal) {
 }
 const warnaMataKuliah = nama => WARNA[nama] || "subject-color-0 pattern-0";
 
-/* ===== 5. MEMBUAT KARTU & MENARUHNYA DI KALENDER ===== */
-// Isi kartu: lencana (opsional), jam, judul, tempat, keterangan. Memakai textContent agar aman dari karakter HTML.
 function makeCard({ badge, time, title, place, sub }) {
   const card = document.createElement("button");
   card.type = "button";
@@ -76,7 +67,7 @@ function makeCard({ badge, time, title, place, sub }) {
   return card;
 }
 
-// Menaruh kartu di kolom hari. Mengembalikan false bila hari/jam tidak valid.
+// Menaruh kartu di kolom hari. Mengembalikan false bila hari/jam tidak valid
 function addEvent(kind, day, startMin, endMin, card) {
   const col = document.querySelector(`.day-col[data-day="${day}"]`);
   if (!col || startMin === null || endMin === null || endMin <= startMin) return false;
@@ -106,7 +97,6 @@ function addExtra(ev) {
   return addEvent("extra", ev.day, range[0], range[1], card);
 }
 
-/* ===== 6. TATA LETAK: posisi dari jam + pembagian kolom bila bertabrakan ===== */
 // Mengelompokkan kartu yang saling tumpang tindih (list harus sudah urut jam mulai).
 function clusterOverlaps(list) {
   const clusters = [];
@@ -120,7 +110,7 @@ function clusterOverlaps(list) {
   return clusters;
 }
 
-// Memberi nomor kolom: tiap kartu menempati kolom pertama yang sudah kosong.
+// Memberi nomor kolom: tiap kartu menempati kolom pertama yang sudah kosong
 function assignColumns(cluster) {
   const colEnds = [];
   cluster.forEach(e => {
@@ -132,7 +122,7 @@ function assignColumns(cluster) {
   cluster.forEach(e => { e.cols = colEnds.length; });
 }
 
-// Menerapkan posisi & ukuran ke CSS.
+// Menerapkan posisi & ukuran ke CSS
 function placeCard(e) {
   const top = (e.start - START_H * 60) / 60 * HOUR_PX;
   const height = Math.max((e.end - e.start) / 60 * HOUR_PX, MIN_CARD_PX);
@@ -153,7 +143,6 @@ function layoutAll() {
   });
 }
 
-/* ===== 7. HEADER TANGGAL & POPUP DETAIL ===== */
 // Mengisi tanggal header (Senin-Jumat) untuk pekan yang memuat tanggal acuan "2026-12-16" (tanpa acuan = pekan ini).
 function setWeekHeaders(iso) {
   const ref = iso ? new Date(iso + "T00:00:00") : new Date();
@@ -179,29 +168,27 @@ function showDetail(card) {
   openModal("scheduleModal");
 }
 
-/* ===== 8. FILTER (legenda yang bisa dicentang) ===== */
 const syncChips = () => document.querySelectorAll("#filters .filter-chip")
   .forEach(chip => chip.classList.toggle("off", !chip.querySelector("input").checked));
 
-// Menyembunyikan jenis jadwal yang tidak dicentang, lalu menata ulang sisanya.
+// Menyembunyikan jenis jadwal yang tidak dicentang, lalu menata ulang sisanya
 function applyFilter() {
   const toggle = (selector, on) => document.querySelectorAll(selector).forEach(el => el.classList.toggle("hidden", !on));
   toggle(".class-event", FILTER.class);
   toggle(".presentation-event", FILTER.presentation);
   toggle(".extra-event", FILTER.extra);
 
-  document.querySelectorAll(".calendar-head[data-day]").forEach(head => {      // sorotan "Hari Presentasi" ikut filter
+  document.querySelectorAll(".calendar-head[data-day]").forEach(head => {      
     const note = head.querySelector(".head-note");
     head.classList.toggle("today", FILTER.presentation && !!note);
     note?.classList.toggle("hidden", !FILTER.presentation);
   });
-  document.querySelectorAll(".day-col").forEach(col => col.classList.toggle("free", FILTER.free));   // "Slot Kosong": area tanpa kartu diberi warna biru muda
+  document.querySelectorAll(".day-col").forEach(col => col.classList.toggle("free", FILTER.free));   
   byId("resetFilter").classList.toggle("hidden", Object.values(FILTER).every(Boolean));
   layoutAll();
 }
 
-/* ===== 9. JADWAL PRESENTASI KELOMPOK ===== */
-// Membuang kartu presentasi & sorotan hari yang lama (dipanggil saat ganti mata kuliah).
+// Jadwal Presentasi 
 function clearPresentation() {
   document.querySelectorAll(".presentation-event").forEach(el => el.remove());
   for (let i = EVENTS.length - 1; i >= 0; i--) if (EVENTS[i].kind === "presentation") EVENTS.splice(i, 1);
@@ -211,7 +198,7 @@ function clearPresentation() {
   });
 }
 
-// Menaruh kartu presentasi di kalender dan menyorot hari presentasinya.
+// Menaruh kartu presentasi di kalender dan menyorot hari presentasinya
 function drawPresentation(group, course, s) {
   const title = `${course.short} Presentasi Kelompok ${group.nomor}`;
   const card = makeCard({ badge: "PRESENTASI", time: `${s.start}–${s.end}`, title, place: `Ruang ${s.room}` });
@@ -232,7 +219,6 @@ function renderPresentation() {
   applyFilter();
 }
 
-/* ===== 10. INISIALISASI HALAMAN ===== */
 function setupFilters() {
   document.querySelectorAll("#filters input").forEach(input => input.addEventListener("change", () => {
     FILTER[input.dataset.filter] = input.checked;
@@ -274,8 +260,8 @@ async function loadSchedule() {
 }
 
 document.addEventListener("DOMContentLoaded", async () => {
-  buildTimeAxis();               // gambar label jam dulu
-  setupFilters();                // filter & tombol tidak butuh data, jadi dipasang dulu
+  buildTimeAxis();               
+  setupFilters();                
   setupNewScheduleForm();
   if (!(await appReady)) return;
   await loadSchedule();
