@@ -53,8 +53,10 @@ public class DosenController {
     }
 
     @GetMapping("/kelompok")
-    public DataKelompok kelompok(@RequestParam("tb") String idTugasBesar, HttpServletRequest request) {
-        return service.kelompok(nid(request), idTugasBesar);
+    public DataKelompok kelompok(@RequestParam("tb") String idTugasBesar,
+                                 @RequestParam(value = "kelas", required = false) String kelas,
+                                 HttpServletRequest request) {
+        return service.kelompok(nid(request), idTugasBesar, kelas);
     }
 
     /** Tombol "Tambah Kelompok": {"idTugasBesar": "TB01"} -> 201 {"id": "KLP-RPL-05"} */
