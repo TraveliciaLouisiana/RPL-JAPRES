@@ -1,4 +1,3 @@
-
 /* ===== JAPRES: gaya halaman Dosen "Kelas & Pengawas" (di atas global.css + dosen.css) ===== */
 
 .page-title {
@@ -224,7 +223,8 @@
     border-color: #b9e3f7;
 }
 
-.exam-item.on {
+/* Biru HANYA mengikuti centang di kotaknya (bukan state JavaScript), jadi begitu di-uncheck langsung kembali biasa */
+.exam-item:has(input:checked) {
     border-color: var(--blue);
     background: #f6fcff;
 }
@@ -379,3 +379,39 @@
         grid-template-columns: 1fr;
     }
 }
+
+/* ----- Kartu kelas yang sudah dikonfirmasi (baca saja) + tombol ----- */
+.kelas-cards { display: grid; gap: 10px; margin-bottom: 14px; }
+.kelas-card { display: flex; align-items: center; gap: 14px; background: #fff; border: 1.5px solid #8fd0ee; border-radius: 12px; padding: 14px 16px; }
+.kelas-card .code-chip { margin-right: 0; }
+.kelas-card-info b { display: block; font-size: 16px; }
+.kelas-card-info small { color: var(--muted); font-size: 13.5px; }
+.badge-ok { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; color: #15803d; background: #e8f7ee; border-radius: 999px; padding: 5px 12px; font-size: 12.5px; font-weight: 700; white-space: nowrap; }
+.form-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.form-actions .primary-btn { padding: 12px 20px; }
+.ghost-btn { display: inline-block; background: #fff; border: 1.5px solid #cdd8e6; border-radius: 10px; padding: 11px 18px; font-weight: 600; font-size: 14.5px; color: var(--ink); text-decoration: none; cursor: pointer; }
+.ghost-btn:hover { border-color: var(--blue); color: var(--blue-dark); }
+
+/* ----- Kelas terkonfirmasi: tampilan NON-AKTIF (terkunci), tidak bisa diklik ----- */
+.lock-fields { display: grid; gap: 14px; }
+.lock-label { display: block; font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 7px; }
+.lock-box { display: flex; align-items: center; gap: 12px; background: #eef1f5; border: 1.5px solid #dde3ea; border-radius: 12px; padding: 15px 16px; font-size: 16px; color: #6b7686; cursor: not-allowed; user-select: none; }
+.lock-ico { font-size: 18px; color: #93a0b2; }
+.lock-name { flex: 1; min-width: 0; font-weight: 600; }
+.lock-val { font-size: 14.5px; white-space: nowrap; }
+.lock-caret { color: #93a0b2; }
+
+/* ----- Halaman Kelas & Pengawas: daftar mengawas yang SUDAH dipilih + halaman pilih (mengawas.html) ----- */
+.sec-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+.sec-head .step-title { margin: 0; }
+.awas-list { display: grid; gap: 10px; }
+.awas-item { display: flex; align-items: center; gap: 16px; background: #fff; border: 1.5px solid #8fd0ee; border-radius: 12px; padding: 12px 16px; }
+.awas-empty { background: #f2f6ff; border-radius: 14px; padding: 26px 20px; text-align: center; color: var(--muted); }
+.awas-empty i { font-size: 26px; color: #93a0b2; margin-bottom: 8px; }
+.awas-empty p { margin: 0; line-height: 1.55; }
+.awas-empty .primary-btn { margin-top: 14px; display: inline-block; text-decoration: none; }
+.back-link { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 14px; color: var(--blue-dark); font-weight: 600; font-size: 14.5px; text-decoration: none; }
+.back-link:hover { text-decoration: underline; }
+.mx-wrap { max-width: 860px; }
+.count-line { align-self: center; color: var(--muted); font-size: 14px; }
+a.primary-btn { display: inline-block; text-decoration: none; }

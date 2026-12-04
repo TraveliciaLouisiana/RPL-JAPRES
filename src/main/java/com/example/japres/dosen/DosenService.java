@@ -52,6 +52,8 @@ public class DosenService {
                 JOIN mata_kuliah mk ON mk.kode_mk = k.kode_mk
                 JOIN tugas_besar tb ON tb.kode_mk = k.kode_mk AND tb.semester = k.semester
                 WHERE k.nid = ?
+                  AND (EXISTS (SELECT 1 FROM konfirmasi_kelas c WHERE c.id_kelas = k.id_kelas)
+                       OR NOT EXISTS (SELECT 1 FROM konfirmasi_kelas c WHERE c.nid = k.nid))
                 ORDER BY mk.kode_mk, k.nama_kelas
                 """,
                 (rs, i) -> new BarisMk(rs.getString("id_tugas_besar"), rs.getString("kode_mk"), rs.getString("nama_mk"),

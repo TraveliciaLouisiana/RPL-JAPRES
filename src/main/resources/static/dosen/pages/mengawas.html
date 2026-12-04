@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <title>JAPRES | Atur Jadwal Mengawas (Dosen)</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="stylesheet" href="/common/global.css">
+  <link rel="stylesheet" href="../css/dosen.css">
+  <link rel="stylesheet" href="../css/atur.css">
+  <script src="/common/api.js" defer></script>
+  <script src="../js/dosen.js" defer></script>
+  <script src="../js/mengawas.js" defer></script>
+</head>
+<body data-page="mengawas">
+  <aside class="sidebar">
+    <a class="brand" href="dashboard.html"><span class="brand-icon"><i class="fa-solid fa-calendar"></i></span> JAPRES</a>
+    <nav class="nav-menu">
+      <a class="nav-link" href="dashboard.html"><span><i class="fa-regular fa-calendar-days"></i></span> Jadwal Perkuliahan</a>
+      <a class="nav-link" href="kelompok.html"><span><i class="fa-solid fa-users"></i></span> Informasi Kelompok</a>
+      <a class="nav-link active" href="atur.html"><span><i class="fa-solid fa-chalkboard-user"></i></span> Kelas &amp; Pengawas</a>
+    </nav>
+    <!-- Mata kuliah aktif; pilihannya diisi dosen.js dari GET /api/dosen/mata-kuliah (sama seperti halaman dosen lain) -->
+    <label class="course-picker">
+      <span class="course-picker-ico"><i class="fa-solid fa-book"></i></span>
+      <span class="course-picker-text"><small>Mata Kuliah</small><select id="courseSelect" aria-label="Pilih mata kuliah"></select></span>
+    </label>
+    <div class="sidebar-bottom">
+      <button class="logout-btn" data-action="logout">
+        <span class="logout-ico"><i class="fa-solid fa-right-from-bracket"></i></span>
+        <span><strong>Log Out</strong><small>Keluar dari akun</small></span>
+      </button>
+    </div>
+  </aside>
+  <main class="main-content">
+    <header class="topbar">
+      <div class="course-line"><span class="blue-icon"><i class="fa-solid fa-graduation-cap"></i></span><span id="courseText"></span></div>
+      <div class="top-actions">
+        <button class="profile-btn" data-action="profile" aria-haspopup="dialog" title="Lihat profil">
+          <span class="avatar-small"><i class="fa-solid fa-user"></i></span>
+          <span class="who"><strong id="profileName">Dosen</strong><small>Dosen</small></span>
+          <i class="fa-solid fa-chevron-down caret"></i>
+        </button>
+      </div>
+    </header>
+
+    <div class="mx-wrap">
+      <a class="back-link" href="atur.html"><i class="fa-solid fa-arrow-left"></i> Kembali ke Kelas &amp; Pengawas</a>
+      <h1 class="page-title">Atur jadwal mengawas ujian</h1>
+      <p class="step-hint">Centang sesi ujian (UTS / UAS) yang Anda awasi, lalu simpan. Sesi yang bentrok dengan pilihan lain tidak bisa dicentang.</p>
+
+      <!-- Pesan bila jadwal ujian belum diunggah admin -->
+      <div id="belumAda" class="awas-empty hidden">
+        <i class="fa-regular fa-clock"></i>
+        <p><b>Jadwal ujian belum tersedia.</b><br>Jadwal UTS / UAS akan muncul di sini setelah diumumkan dan diunggah admin.</p>
+      </div>
+
+      <div id="pickerBox">
+        <div class="exam-box">
+          <div class="exam-filter">
+            <label>Jenis ujian<select id="fJenis" autocomplete="off"><option value="">UTS &amp; UAS</option><option>UTS</option><option>UAS</option></select></label>
+            <label>Hari<select id="fHari" autocomplete="off"><option value="">Semua hari</option></select></label>
+          </div>
+          <div class="exam-list" id="examList"></div>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="primary-btn" id="saveBtn">Simpan jadwal mengawas</button>
+          <a class="ghost-btn" href="atur.html">Batal</a>
+          <span class="count-line" id="countLine"></span>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

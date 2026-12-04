@@ -25,6 +25,15 @@ async function initApp() {
   try {
     const me = await api("/auth/me");                     // cek sesi login di server
     if (me.role !== "dosen") { location.href = LOGIN_URL; return false; }
+
+    // Penjaga konfirmasi kelas (sekali per semester):
+    //  - halaman konfirmasi.html hanya boleh dibuka bila BELUM konfirmasi
+    //  - halaman dosen lain hanya boleh dibuka bila SUDAH konfirmasi
+    const st = await api("/dosen/atur/status");
+    if (document.body.dataset.page === "konfirmasi") {
+      if (st.sudahKonfirmasi) { location.href = "dashboard.html"; return false; }
+    } else if (!st.sudahKonfirmasi) { location.href = "konfirmasi.html"; return false; }
+
     const [profil, mk] = await Promise.all([api("/dosen/profil"), api("/dosen/mata-kuliah")]);
     DOSEN = profil; COURSES = mk;
     renderShell();
