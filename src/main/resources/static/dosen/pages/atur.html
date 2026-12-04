@@ -23,6 +23,11 @@
       <a class="nav-link" href="kelompok.html"><span><i class="fa-solid fa-users"></i></span> Informasi Kelompok</a>
       <a class="nav-link active" href="atur.html"><span><i class="fa-solid fa-chalkboard-user"></i></span> Kelas &amp; Pengawas</a>
     </nav>
+    <!-- Mata kuliah aktif; pilihannya diisi dosen.js dari GET /api/dosen/mata-kuliah (sama seperti halaman dosen lain) -->
+    <label class="course-picker">
+      <span class="course-picker-ico"><i class="fa-solid fa-book"></i></span>
+      <span class="course-picker-text"><small>Mata Kuliah</small><select id="courseSelect" aria-label="Pilih mata kuliah"></select></span>
+    </label>
     <div class="sidebar-bottom">
       <button class="logout-btn" data-action="logout">
         <span class="logout-ico"><i class="fa-solid fa-right-from-bracket"></i></span>
@@ -42,37 +47,31 @@
       </div>
     </header>
 
-    <h1 class="page-title">Atur kelas yang diampu &amp; jadwal mengawas ujian</h1>
+    <h1 class="page-title">Kelas yang diampu &amp; jadwal mengawas ujian</h1>
 
     <div class="atur-layout">
       <div class="atur-main">
+
+        <!-- Kelas yang sudah dikonfirmasi: NON-AKTIF (terkunci). Perubahan hanya dapat dilakukan oleh admin. -->
         <section>
-          <h2 class="step-title"><span class="step-no">1</span> Konfirmasi kelas yang diampu</h2>
+          <h2 class="step-title">Kelas yang diampu</h2>
           <p class="step-hint" id="kelasHint"></p>
-          <div class="dd" id="kelasDd">
-            <button type="button" class="dd-head" id="ddHead" aria-haspopup="true" aria-expanded="false"></button>
-            <div class="dd-list hidden" id="ddList"></div>
-          </div>
+          <div class="lock-fields" id="kelasLocked"></div>
         </section>
 
+        <!-- Jadwal mengawas: hanya sesi yang SUDAH dipilih yang tampil. Memilih / mengubahnya di halaman mengawas.html -->
         <section>
-          <h2 class="step-title"><span class="step-no">2</span> Jadwal mengawas ujian (UTS / UAS)</h2>
-          <div class="exam-box">
-            <div class="exam-filter">
-              <label>Jenis ujian<select id="fJenis"><option value="">UTS &amp; UAS</option><option>UTS</option><option>UAS</option></select></label>
-              <label>Hari<select id="fHari"><option value="">Semua hari</option></select></label>
-            </div>
-            <div class="exam-list" id="examList"></div>
+          <div class="sec-head">
+            <h2 class="step-title">Jadwal mengawas ujian (UTS / UAS)</h2>
+            <a class="ghost-btn hidden" id="editAwasBtn" href="mengawas.html"><i class="fa-solid fa-pen"></i> <span id="editAwasText">Edit</span></a>
           </div>
+          <div id="awasBox"></div>
         </section>
       </div>
 
       <aside class="summary" aria-label="Ringkasan">
         <h2>Ringkasan</h2>
         <div class="stat-grid" id="stats"></div>
-        <div><p class="sum-title">Kelas yang diampu</p><div class="sum-list" id="sumKelas"></div></div>
-        <div><p class="sum-title">Jadwal mengawas</p><div class="sum-list" id="sumAwas"></div></div>
-        <button class="primary-btn" id="saveBtn">Simpan &amp; Lanjutkan ke Dasbor</button>
       </aside>
     </div>
   </main>

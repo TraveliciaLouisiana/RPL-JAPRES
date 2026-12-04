@@ -38,7 +38,16 @@ formLogin.addEventListener("submit", async function (event) {
         window.location.href = tujuan;
     }
     else if (user.role === "dosen") {
-        window.location.href = "/dosen/pages/dashboard.html";
+        // Belum konfirmasi kelas semester ini -> form konfirmasi dulu; sudah -> dasbor
+        let tujuan = "/dosen/pages/konfirmasi.html";
+        try {
+            const st = await api("/dosen/atur/status");
+            if (st.sudahKonfirmasi) tujuan = "/dosen/pages/dashboard.html";
+        } catch (err) {
+            alert(err.message);
+            return;
+        }
+        window.location.href = tujuan;
     }
 });
 
