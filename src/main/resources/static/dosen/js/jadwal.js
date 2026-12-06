@@ -116,7 +116,16 @@ function renderToolbar() {
     : `<option>Belum ada kelompok</option>`;
   sel.disabled = !groups.length;
 
-  document.getElementById("durationText").textContent = `${durasi()} menit`;
+  // Dropdown durasi: kelipatan 5 menit (5–240), ditambah durasi saat ini bila bukan kelipatan 5.
+  // Hanya bisa diubah selama belum ada jadwal presentasi di tugas besar ini (aturan sama dengan server).
+  const durSel = document.getElementById("durationSelect"), terkunciDur = JD.jumlahPresentasi > 0;
+  const pilihanDur = [...new Set([...Array(DURASI_MAKS / 5)].map((_, i) => (i + 1) * 5).concat(durasi()))].sort((a, b) => a - b);
+  durSel.innerHTML = pilihanDur.map(m =>
+    `<option value="${m}" ${m === durasi() ? "selected" : ""}>${m % 60 === 0 ? `${m / 60} jam` : m > 60 ? `${Math.floor(m / 60)} jam ${m % 60} menit` : `${m} menit`}</option>`).join("");
+  durSel.disabled = terkunciDur;
+  durSel.title = terkunciDur
+    ? `Durasi tidak dapat diubah: sudah ada ${JD.jumlahPresentasi} jadwal presentasi. Hapus jadwal tersebut dulu.`
+    : "Durasi presentasi, berlaku untuk semua kelompok";
   const senin = JD.tanggal[0], jumat = JD.tanggal[4];
   document.getElementById("weekText").textContent = `${tglPanjang(senin).replace(/ \d{4}$/, "")} – ${tglPanjang(jumat)}`;
 
@@ -125,7 +134,7 @@ function renderToolbar() {
   if (pick) {
     picked.textContent = `${NAMA_HARI[pick.day]}, ${fmtMin(pick.start)} – ${fmtMin(pick.start + durasi())}`;
   } else if (g && g.jadwal) {
-    picked.textContent = `Sudah: ${g.jadwal.tanggal}, ${g.jadwal.mulai} – ${g.jadwal.selesai}`;
+    picked.textContent = `${g.jadwal.tanggal}, ${g.jadwal.mulai} – ${g.jadwal.selesai}`;
   } else {
     picked.textContent = "Belum dipilih";
   }
@@ -341,6 +350,29 @@ async function simpan(g, tgl, mulai, ruangan) {
   } finally { sibuk = false; }
 }
 
+/* ----- Ubah durasi presentasi lewat dropdown (sama untuk semua kelompok) -----
+   Hanya selama belum ada jadwal presentasi; server memeriksa ulang (AturanJadwal.cekDurasi). */
+const DURASI_MIN = 1, DURASI_MAKS = 240;
+
+async function simpanDurasi(teks) {
+  const menit = Number(teks);
+  if (!JD || sibuk || menit === durasi()) return;
+  if (!Number.isInteger(menit) || menit < DURASI_MIN || menit > DURASI_MAKS) {
+    render();                                         // kembalikan dropdown ke nilai yang tersimpan
+    return tolak("Durasi tidak valid", `Durasi harus antara ${DURASI_MIN} dan ${DURASI_MAKS} menit.`);
+  }
+  sibuk = true;
+  try {
+    await api(`/dosen/tugas-besar/${encodeURIComponent(getCourse().idTugasBesar)}/durasi`, { method: "PUT", body: { durasi: menit } });
+    pick = null;                                        // slot yang sudah dipilih memakai durasi lama
+    await muat(); render();
+    showToast(`Durasi presentasi diubah menjadi ${menit} menit`);
+  } catch (e) {
+    try { await muat(); render(); } catch { }
+    tolak("Durasi tidak dapat diubah", e.message);
+  } finally { sibuk = false; }
+}
+
 /* ----- Popup slot: Edit Slot / Remove Slot ----- */
 function openSlot(p) {
   slotOpen = p;
@@ -386,6 +418,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   document.querySelectorAll("#filters input").forEach(i => i.addEventListener("change", () => { FILTER[i.dataset.filter] = i.checked; applyFilter(); }));
   document.querySelector(".cal-body").addEventListener("click", klikKalender);
   document.getElementById("setBtn").addEventListener("click", tetapkan);
+  document.getElementById("durationSelect").addEventListener("change", e => simpanDurasi(e.target.value));
   document.getElementById("editSlot").addEventListener("click", editSlot);
   document.getElementById("removeSlot").addEventListener("click", removeSlot);
   document.getElementById("groupSelect").addEventListener("change", e => { selGroup = e.target.value; pick = null; muatDanGambar(muatJadwal); });

@@ -81,6 +81,28 @@ public final class AturanJadwal {
         return alasan;
     }
 
+    public static final int DURASI_MIN = 1;         // menit; tugas_besar.durasi_presentasi CHECK (> 0)
+    public static final int DURASI_MAKS = 240;      // menit (4 jam); asumsi batas wajar, bukan aturan SRS
+
+    /**
+     * Boleh mengubah durasi presentasi tugas besar? Mengembalikan null bila boleh, atau pesan penolakan.
+     * Durasi berlaku sama untuk semua kelompok (SRS), jadi durasi hanya boleh diubah selama BELUM ada
+     * satu pun jadwal presentasi di tugas besar itu; kalau sudah ada, jadwalnya harus dihapus dulu.
+     */
+    public static String cekDurasi(int durasi, int jumlahPresentasi) {
+        if (durasi < DURASI_MIN) {
+            return "Durasi presentasi minimal " + DURASI_MIN + " menit.";
+        }
+        if (durasi > DURASI_MAKS) {
+            return "Durasi presentasi maksimal " + DURASI_MAKS + " menit.";
+        }
+        if (jumlahPresentasi > 0) {
+            return "Durasi tidak dapat diubah karena sudah ada " + jumlahPresentasi
+                    + " jadwal presentasi. Hapus jadwal tersebut terlebih dahulu.";
+        }
+        return null;
+    }
+
     /** "Senin" -> MONDAY, dst. Dipakai untuk memetakan jadwal_kuliah (per hari) ke tanggal dalam satu minggu. */
     public static DayOfWeek hariKe(String hari) {
         for (int i = 0; i < HARI.length; i++) {

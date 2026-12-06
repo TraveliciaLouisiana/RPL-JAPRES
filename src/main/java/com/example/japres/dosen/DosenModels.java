@@ -35,6 +35,7 @@ public final class DosenModels {
     public record SlotPresentasi(String idKelompok, String nomor, String tanggal, String hari, String mulai,
                                  String selesai, String ruangan) {}
 
-    public record DataJadwal(String idTugasBesar, int durasi, String senin, List<String> tanggal,
+    /** jumlahPresentasi = jadwal presentasi di SELURUH tugas besar (bukan hanya minggu ini); > 0 berarti durasi terkunci. */
+    public record DataJadwal(String idTugasBesar, int durasi, int jumlahPresentasi, String senin, List<String> tanggal,
                              List<KelasDosen> kelasDosen, List<SlotSibuk> sibuk, List<SlotPresentasi> presentasi) {}
 }

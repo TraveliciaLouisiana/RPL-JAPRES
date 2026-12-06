@@ -242,7 +242,35 @@ public class DosenService {
                 },
                 idTugasBesar, senin, jumat);
 
-        return new DataJadwal(idTugasBesar, mk.durasi(), senin.toString(), tanggal, kelas, sibuk, presentasi);
+        return new DataJadwal(idTugasBesar, mk.durasi(), jumlahPresentasi(idTugasBesar), senin.toString(),
+                tanggal, kelas, sibuk, presentasi);
+    }
+
+    /**
+     * Mengubah durasi presentasi tugas besar (berlaku untuk semua kelompok). Hanya boleh selama belum ada
+     * jadwal presentasi sama sekali (lihat AturanJadwal.cekDurasi).
+     */
+    @Transactional
+    public void aturDurasi(String nid, String idTugasBesar, int durasi) {
+        mkDiampu(nid, idTugasBesar);
+        // FOR UPDATE: simpanPresentasi juga mengunci baris ini dulu, jadi durasi tidak bisa berubah
+        // di tengah-tengah penetapan jadwal (dan sebaliknya)
+        kunciTugasBesar(idTugasBesar);
+        String tolak = AturanJadwal.cekDurasi(durasi, jumlahPresentasi(idTugasBesar));
+        if (tolak != null) {
+            throw new ApiException(durasi < AturanJadwal.DURASI_MIN || durasi > AturanJadwal.DURASI_MAKS
+                    ? HttpStatus.BAD_REQUEST : HttpStatus.CONFLICT, tolak);
+        }
+        jdbc.update("UPDATE tugas_besar SET durasi_presentasi = ? WHERE id_tugas_besar = ?", durasi, idTugasBesar);
+    }
+
+    private int jumlahPresentasi(String idTugasBesar) {
+        Integer n = jdbc.queryForObject("""
+                SELECT COUNT(*) FROM presentasi p
+                JOIN kelompok kl ON kl.id_kelompok = p.id_kelompok
+                WHERE kl.id_tugas_besar = ?
+                """, Integer.class, idTugasBesar);
+        return n == null ? 0 : n;
     }
 
     /**

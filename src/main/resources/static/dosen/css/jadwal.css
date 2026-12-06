@@ -33,6 +33,16 @@
   font-weight: 700;
   font-size: 15px;
 }
+/* Dropdown durasi: tampil seperti chip biru; abu-abu saat terkunci (sudah ada jadwal presentasi) */
+.jd-field select#durationSelect {
+  min-width: 0;
+  background: var(--blue);
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+.jd-field select#durationSelect option { background: #fff; color: var(--ink); font-weight: 500; }
+.jd-field select#durationSelect:disabled { background: #b9c7d6; cursor: not-allowed; }
 .jd-week { display: inline-flex; align-items: center; gap: 6px; background: var(--pale); border-radius: 10px; padding: 4px; }
 .jd-week b { font-size: 14.5px; padding: 0 6px; white-space: nowrap; }
 .icon-btn {

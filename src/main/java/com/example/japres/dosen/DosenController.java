@@ -111,4 +111,17 @@ public class DosenController {
         service.aturKunci(nid(request), idTugasBesar, body.dikunci());
         return ResponseEntity.noContent().build();
     }
+
+    public record DurasiRequest(Integer durasi) {}
+
+    /** Ubah durasi presentasi (menit, sama untuk semua kelompok): {"durasi": 40}. Ditolak bila sudah ada jadwal presentasi. */
+    @PutMapping("/tugas-besar/{id}/durasi")
+    public ResponseEntity<Void> durasi(@PathVariable("id") String idTugasBesar, @RequestBody DurasiRequest body,
+                                       HttpServletRequest request) {
+        if (body == null || body.durasi() == null) {
+            throw new ApiException(HttpStatus.BAD_REQUEST, "Durasi presentasi wajib diisi.");
+        }
+        service.aturDurasi(nid(request), idTugasBesar, body.durasi());
+        return ResponseEntity.noContent().build();
+    }
 }
