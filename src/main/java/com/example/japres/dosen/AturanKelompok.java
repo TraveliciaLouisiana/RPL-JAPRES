@@ -91,4 +91,62 @@ public final class AturanKelompok {
         }
         return null;
     }
+
+    public static final int KUOTA_MIN = 1;
+    public static final int KUOTA_MAKS = 20;        // asumsi batas wajar, bukan aturan SRS
+
+    /**
+     * Boleh mengubah kuota (jumlah anggota maksimal per kelompok, sama untuk semua kelompok)?
+     * Kuota baru tidak boleh lebih kecil dari kelompok yang anggotanya paling banyak,
+     * supaya tidak ada kelompok yang tiba-tiba "melebihi kuota". Mengembalikan null bila boleh.
+     */
+    public static String cekKuota(int kuotaBaru, int anggotaTerbanyak) {
+        if (kuotaBaru < KUOTA_MIN) {
+            return "Kuota minimal " + KUOTA_MIN + " anggota per kelompok.";
+        }
+        if (kuotaBaru > KUOTA_MAKS) {
+            return "Kuota maksimal " + KUOTA_MAKS + " anggota per kelompok.";
+        }
+        if (kuotaBaru < anggotaTerbanyak) {
+            return "Ada kelompok yang sudah berisi " + anggotaTerbanyak + " anggota, sehingga kuota tidak boleh kurang dari "
+                    + anggotaTerbanyak + ". Keluarkan anggotanya terlebih dahulu.";
+        }
+        return null;
+    }
+
+    /**
+     * Boleh mengubah isi kelompok (hapus kelompok, keluarkan anggota)? Hanya selama kelompok belum dikunci;
+     * Dosen bisa membuka kunci dulu. Mengembalikan null bila boleh.
+     */
+    public static String cekUbah(boolean dikunci) {
+        if (dikunci) {
+            return "Kelompok sudah dikunci. Buka kunci kelompok terlebih dahulu untuk mengubahnya.";
+        }
+        return null;
+    }
+
+    /**
+     * Boleh memasukkan / memindahkan mahasiswa ke kelompok ini? Mengembalikan null bila boleh.
+     * Mahasiswa yang sudah ada di kelompok lain pada tugas besar yang sama akan dipindahkan
+     * (satu mahasiswa hanya boleh di satu kelompok per mata kuliah).
+     *
+     * @param terdaftar      mahasiswa mengambil mata kuliah ini (FRS) pada semester tugas besar
+     * @param sudahDiSini    mahasiswa sudah menjadi anggota kelompok tujuan
+     * @param jumlahAnggota  jumlah anggota kelompok tujuan saat ini
+     */
+    public static String cekMasukkan(boolean dikunci, boolean terdaftar, boolean sudahDiSini, int jumlahAnggota, int kuota) {
+        if (dikunci) {
+            return cekUbah(true);
+        }
+        if (!terdaftar) {
+            return "Mahasiswa ini tidak mengambil mata kuliah ini pada semester tersebut.";
+        }
+        if (sudahDiSini) {
+            return "Mahasiswa ini sudah menjadi anggota kelompok tersebut.";
+        }
+        if (jumlahAnggota >= kuota) {
+            return "Kelompok sudah penuh (kuota " + kuota + " anggota).";
+        }
+        return null;
+    }
 }

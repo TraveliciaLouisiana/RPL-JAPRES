@@ -179,6 +179,114 @@ public class DosenService {
         return idBaru;
     }
 
+    // MENGUBAH KELOMPOK (kuota, hapus kelompok, keluarkan / masukkan anggota)
+
+    /** Kuota anggota per kelompok (sama untuk semua kelompok tugas besar ini). */
+    @Transactional
+    public void aturKuota(String nid, String idTugasBesar, int kuota) {
+        mkDiampu(nid, idTugasBesar);
+        kunciTugasBesar(idTugasBesar);                  // FOR UPDATE: tidak bisa bersamaan dengan mahasiswa yang sedang masuk kelompok
+        Integer terbanyak = jdbc.queryForObject("""
+                SELECT COALESCE(MAX(jumlah), 0) FROM (
+                    SELECT COUNT(*) AS jumlah FROM anggota_kelompok ak
+                    JOIN kelompok kl ON kl.id_kelompok = ak.id_kelompok
+                    WHERE kl.id_tugas_besar = ?
+                    GROUP BY ak.id_kelompok) t
+                """, Integer.class, idTugasBesar);
+        String tolak = AturanKelompok.cekKuota(kuota, terbanyak == null ? 0 : terbanyak);
+        if (tolak != null) {
+            throw new ApiException(kuota < AturanKelompok.KUOTA_MIN || kuota > AturanKelompok.KUOTA_MAKS
+                    ? HttpStatus.BAD_REQUEST : HttpStatus.CONFLICT, tolak);
+        }
+        jdbc.update("UPDATE tugas_besar SET kuota = ? WHERE id_tugas_besar = ?", kuota, idTugasBesar);
+    }
+
+    /**
+     * Menghapus kelompok beserta keanggotaannya dan jadwal presentasinya (mahasiswanya menjadi belum berkelompok).
+     * Hanya selama kelompok belum dikunci.
+     */
+    @Transactional
+    public void hapusKelompok(String nid, String idKelompok) {
+        String tb = tugasBesarDariKelompok(idKelompok);
+        mkDiampu(nid, tb);
+        tolakBilaDikunci(tb);
+        jdbc.update("DELETE FROM presentasi WHERE id_kelompok = ?", idKelompok);
+        jdbc.update("DELETE FROM anggota_kelompok WHERE id_kelompok = ?", idKelompok);
+        jdbc.update("DELETE FROM kelompok WHERE id_kelompok = ?", idKelompok);
+    }
+
+    /** Mengeluarkan satu mahasiswa dari kelompok (ia bisa memilih kelompok lain). Hanya selama belum dikunci. */
+    @Transactional
+    public void keluarkanAnggota(String nid, String idKelompok, String npm) {
+        String tb = tugasBesarDariKelompok(idKelompok);
+        mkDiampu(nid, tb);
+        tolakBilaDikunci(tb);
+        int n = jdbc.update("DELETE FROM anggota_kelompok WHERE id_kelompok = ? AND npm = ?", idKelompok, npm);
+        if (n == 0) {
+            throw new ApiException(HttpStatus.NOT_FOUND, "Mahasiswa tersebut bukan anggota kelompok ini.");
+        }
+    }
+
+    /**
+     * Memasukkan mahasiswa ke kelompok, atau memindahkannya bila ia sudah di kelompok lain pada tugas besar yang sama.
+     * Aturan: lihat AturanKelompok.cekMasukkan (belum dikunci, mengambil mata kuliah ini, kuota belum penuh).
+     */
+    @Transactional
+    public void masukkanAnggota(String nid, String idKelompok, String npm) {
+        String tb = tugasBesarDariKelompok(idKelompok);
+        MataKuliah mk = mkDiampu(nid, tb);
+        boolean dikunci = kunciTugasBesar(tb);          // FOR UPDATE: kuota diperiksa bergantian dengan mahasiswa yang masuk sendiri
+
+        Integer terdaftar = jdbc.queryForObject("""
+                SELECT COUNT(*) FROM frs_mengambil f
+                JOIN kelas k ON k.id_kelas = f.id_kelas
+                WHERE f.npm = ? AND k.kode_mk = ? AND k.semester = ?
+                """, Integer.class, npm, mk.kode(), mk.semester());
+        Integer sudahDiSini = jdbc.queryForObject(
+                "SELECT COUNT(*) FROM anggota_kelompok WHERE id_kelompok = ? AND npm = ?", Integer.class, idKelompok, npm);
+        Integer jumlah = jdbc.queryForObject(
+                "SELECT COUNT(*) FROM anggota_kelompok WHERE id_kelompok = ?", Integer.class, idKelompok);
+
+        String tolak = AturanKelompok.cekMasukkan(dikunci, terdaftar != null && terdaftar > 0,
+                sudahDiSini != null && sudahDiSini > 0, jumlah == null ? 0 : jumlah, mk.kuota());
+        if (tolak != null) {
+            throw new ApiException(HttpStatus.CONFLICT, tolak);
+        }
+        // satu mahasiswa hanya satu kelompok per tugas besar: keluarkan dari kelompok lamanya dulu
+        jdbc.update("""
+                DELETE FROM anggota_kelompok
+                WHERE npm = ? AND id_kelompok IN (SELECT id_kelompok FROM kelompok WHERE id_tugas_besar = ?)
+                """, npm, tb);
+        jdbc.update("INSERT INTO anggota_kelompok (id_kelompok, npm) VALUES (?, ?)", idKelompok, npm);
+    }
+
+    /** Semua mahasiswa yang mengambil mata kuliah tugas besar ini (semester yang sama), beserta kelompoknya bila ada. */
+    public List<Peserta> peserta(String nid, String idTugasBesar) {
+        mkDiampu(nid, idTugasBesar);
+        return jdbc.query("""
+                SELECT m.npm, m.nama, k.nama_kelas, kl.id_kelompok, kl.nama_kelompok
+                FROM tugas_besar tb
+                JOIN kelas k          ON k.kode_mk = tb.kode_mk AND k.semester = tb.semester
+                JOIN frs_mengambil f  ON f.id_kelas = k.id_kelas
+                JOIN mahasiswa m      ON m.npm = f.npm
+                LEFT JOIN anggota_kelompok ak ON ak.npm = m.npm
+                      AND ak.id_kelompok IN (SELECT id_kelompok FROM kelompok WHERE id_tugas_besar = tb.id_tugas_besar)
+                LEFT JOIN kelompok kl ON kl.id_kelompok = ak.id_kelompok
+                WHERE tb.id_tugas_besar = ?
+                ORDER BY k.nama_kelas, m.nama
+                """,
+                (rs, i) -> new Peserta(rs.getString("npm"), rs.getString("nama"), rs.getString("nama_kelas"),
+                        rs.getString("id_kelompok"), rs.getString("nama_kelompok")),
+                idTugasBesar);
+    }
+
+    private void tolakBilaDikunci(String idTugasBesar) {
+        String tolak = AturanKelompok.cekUbah(kunciTugasBesar(idTugasBesar));
+        if (tolak != null) {
+            throw new ApiException(HttpStatus.CONFLICT, tolak);
+        }
+    }
+
     /** Mengunci / membuka kunci kelompok. Setelah dikunci mahasiswa tidak bisa masuk, pindah, atau keluar kelompok. */
     @Transactional
     public void aturKunci(String nid, String idTugasBesar, boolean dikunci) {
@@ -242,7 +350,35 @@ public class DosenService {
                 },
                 idTugasBesar, senin, jumat);
 
-        return new DataJadwal(idTugasBesar, mk.durasi(), senin.toString(), tanggal, kelas, sibuk, presentasi);
+        return new DataJadwal(idTugasBesar, mk.durasi(), jumlahPresentasi(idTugasBesar), senin.toString(),
+                tanggal, kelas, sibuk, presentasi);
+    }
+
+    /**
+     * Mengubah durasi presentasi tugas besar (berlaku untuk semua kelompok). Hanya boleh selama belum ada
+     * jadwal presentasi sama sekali (lihat AturanJadwal.cekDurasi).
+     */
+    @Transactional
+    public void aturDurasi(String nid, String idTugasBesar, int durasi) {
+        mkDiampu(nid, idTugasBesar);
+        // FOR UPDATE: simpanPresentasi juga mengunci baris ini dulu, jadi durasi tidak bisa berubah
+        // di tengah-tengah penetapan jadwal (dan sebaliknya)
+        kunciTugasBesar(idTugasBesar);
+        String tolak = AturanJadwal.cekDurasi(durasi, jumlahPresentasi(idTugasBesar));
+        if (tolak != null) {
+            throw new ApiException(durasi < AturanJadwal.DURASI_MIN || durasi > AturanJadwal.DURASI_MAKS
+                    ? HttpStatus.BAD_REQUEST : HttpStatus.CONFLICT, tolak);
+        }
+        jdbc.update("UPDATE tugas_besar SET durasi_presentasi = ? WHERE id_tugas_besar = ?", durasi, idTugasBesar);
+    }
+
+    private int jumlahPresentasi(String idTugasBesar) {
+        Integer n = jdbc.queryForObject("""
+                SELECT COUNT(*) FROM presentasi p
+                JOIN kelompok kl ON kl.id_kelompok = p.id_kelompok
+                WHERE kl.id_tugas_besar = ?
+                """, Integer.class, idTugasBesar);
+        return n == null ? 0 : n;
     }
 
     /**
@@ -301,6 +437,24 @@ public class DosenService {
             throw new ApiException(HttpStatus.CONFLICT, "Jadwal baru saja diubah oleh pengguna lain. Muat ulang halaman lalu coba lagi.");
         }
         return new JadwalPresentasi(tanggal(tanggal), jam(mulai), jam(selesai), r);
+    }
+
+    /**
+     * Tombol "Hapus Semua Jadwal": menghapus jadwal presentasi SEMUA kelompok tugas besar ini (semua kelas).
+     * Mengembalikan jumlah jadwal yang dihapus; 404 bila memang belum ada jadwal.
+     */
+    @Transactional
+    public int hapusSemuaPresentasi(String nid, String idTugasBesar) {
+        mkDiampu(nid, idTugasBesar);
+        kunciTugasBesar(idTugasBesar);                  // FOR UPDATE: tidak bersamaan dengan penetapan jadwal baru
+        int n = jdbc.update("""
+                DELETE FROM presentasi
+                WHERE id_kelompok IN (SELECT id_kelompok FROM kelompok WHERE id_tugas_besar = ?)
+                """, idTugasBesar);
+        if (n == 0) {
+            throw new ApiException(HttpStatus.NOT_FOUND, "Belum ada jadwal presentasi untuk dihapus.");
+        }
+        return n;
     }
 
     /** Tombol "Remove Slot": menghapus jadwal presentasi satu kelompok. */

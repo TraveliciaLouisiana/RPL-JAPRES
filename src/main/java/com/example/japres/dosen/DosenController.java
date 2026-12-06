@@ -111,4 +111,65 @@ public class DosenController {
         service.aturKunci(nid(request), idTugasBesar, body.dikunci());
         return ResponseEntity.noContent().build();
     }
+
+    public record KuotaRequest(Integer kuota) {}
+
+    /** Ubah kuota anggota per kelompok: {"kuota": 4}. Tidak boleh kurang dari kelompok terbesar. */
+    @PutMapping("/tugas-besar/{id}/kuota")
+    public ResponseEntity<Void> kuota(@PathVariable("id") String idTugasBesar, @RequestBody KuotaRequest body,
+                                      HttpServletRequest request) {
+        if (body == null || body.kuota() == null) {
+            throw new ApiException(HttpStatus.BAD_REQUEST, "Kuota wajib diisi.");
+        }
+        service.aturKuota(nid(request), idTugasBesar, body.kuota());
+        return ResponseEntity.noContent().build();
+    }
+
+    /** Mahasiswa yang mengambil mata kuliah ini, beserta kelompoknya (untuk "Tambah Anggota"). */
+    @GetMapping("/peserta")
+    public List<Peserta> peserta(@RequestParam("tb") String idTugasBesar, HttpServletRequest request) {
+        return service.peserta(nid(request), idTugasBesar);
+    }
+
+    /** Hapus kelompok beserta keanggotaan dan jadwal presentasinya (hanya sebelum dikunci). */
+    @DeleteMapping("/kelompok/{id}")
+    public ResponseEntity<Void> hapusKelompok(@PathVariable("id") String idKelompok, HttpServletRequest request) {
+        service.hapusKelompok(nid(request), idKelompok);
+        return ResponseEntity.noContent().build();
+    }
+
+    /** Masukkan mahasiswa ke kelompok, atau pindahkan dari kelompok lain (hanya sebelum dikunci, kuota dicek). */
+    @PutMapping("/kelompok/{id}/anggota/{npm}")
+    public ResponseEntity<Void> masukkanAnggota(@PathVariable("id") String idKelompok, @PathVariable("npm") String npm,
+                                                HttpServletRequest request) {
+        service.masukkanAnggota(nid(request), idKelompok, npm);
+        return ResponseEntity.noContent().build();
+    }
+
+    /** Keluarkan mahasiswa dari kelompok (hanya sebelum dikunci). */
+    @DeleteMapping("/kelompok/{id}/anggota/{npm}")
+    public ResponseEntity<Void> keluarkanAnggota(@PathVariable("id") String idKelompok, @PathVariable("npm") String npm,
+                                                 HttpServletRequest request) {
+        service.keluarkanAnggota(nid(request), idKelompok, npm);
+        return ResponseEntity.noContent().build();
+    }
+
+    /** "Hapus Semua Jadwal": hapus jadwal presentasi semua kelompok tugas besar ini -> 200 {"dihapus": 4} */
+    @DeleteMapping("/tugas-besar/{id}/presentasi")
+    public Map<String, Integer> hapusSemuaPresentasi(@PathVariable("id") String idTugasBesar, HttpServletRequest request) {
+        return Map.of("dihapus", service.hapusSemuaPresentasi(nid(request), idTugasBesar));
+    }
+
+    public record DurasiRequest(Integer durasi) {}
+
+    /** Ubah durasi presentasi (menit, sama untuk semua kelompok): {"durasi": 40}. Ditolak bila sudah ada jadwal presentasi. */
+    @PutMapping("/tugas-besar/{id}/durasi")
+    public ResponseEntity<Void> durasi(@PathVariable("id") String idTugasBesar, @RequestBody DurasiRequest body,
+                                       HttpServletRequest request) {
+        if (body == null || body.durasi() == null) {
+            throw new ApiException(HttpStatus.BAD_REQUEST, "Durasi presentasi wajib diisi.");
+        }
+        service.aturDurasi(nid(request), idTugasBesar, body.durasi());
+        return ResponseEntity.noContent().build();
+    }
 }
