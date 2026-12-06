@@ -1,53 +1,67 @@
 /* ===== Halaman Dosen: Jadwal & Penjadwalan =====
    Dasar kalender: /mahasiswa/css/jadwal.css. File ini hanya menambah bagian khusus Dosen. */
 
-/* Baris atas: pilih kelompok, durasi, minggu | jadwal ditentukan + tombol Tetapkan */
 .jd-toolbar {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 28px;
   padding: 20px 24px;
   margin-bottom: 14px;
 }
 
-
 .jd-controls {
   display: flex;
-  gap: 12px;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
+  gap: 14px 16px;
   align-items: flex-end;
-  min-width: 0;
 }
 
-.jd-field { display: flex; flex-direction: column; gap: 6px; }
-.jd-field > small { font-size: 13px; color: var(--muted); font-weight: 600; }
+.jd-field { display: flex; flex-direction: column; gap: 6px; flex: none; }
+.jd-field > small { font-size: 13px; color: var(--muted); font-weight: 600; white-space: nowrap; }
 .jd-field > small i { color: var(--blue-dark); }
+
+/* lebar tetap tiap kontrol */
+.jd-controls > .jd-field:nth-child(1) { width: 190px; }   /* Pilih Kelompok */
+.jd-controls > .jd-field:nth-child(2) { width: 130px; }   /* Durasi Presentasi */
+.jd-controls > .jd-field:nth-child(3) { width: 330px; }   /* Minggu */
+
+/* semua kontrol sama tinggi supaya sejajar */
+.jd-field select,
+.jd-duration,
+.jd-week {
+  height: 44px;
+  box-sizing: border-box;
+}
 
 .jd-field select {
   width: 100%;
   min-width: 0;
-  box-sizing: border-box;
   border: 0;
   background: var(--pale);
   border-radius: 10px;
-  padding: 10px 12px;
+  padding: 0 12px;
   font-weight: 600;
   color: var(--ink);
+  text-overflow: ellipsis;
 }
 
 .jd-duration {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
+  width: 100%;
   border: 0;
   cursor: pointer;
   background: var(--blue);
   color: #fff;
   border-radius: 10px;
-  padding: 10px 14px;
+  padding: 0 14px;
   font-weight: 700;
   font-size: 15px;
+  white-space: nowrap;            /* "30 menit" tidak pernah pecah jadi 2 baris */
 }
 .jd-duration:hover { background: #008fc9; }
 .jd-duration i { font-size: 12px; opacity: .85; }
@@ -60,12 +74,10 @@
   flex-wrap: nowrap;
   gap: 6px;
   width: 100%;
-  box-sizing: border-box;
   background: var(--pale);
   border-radius: 10px;
   padding: 4px;
 }
-
 .jd-week b {
   font-size: 14.5px;
   padding: 0 6px;
@@ -73,12 +85,8 @@
   flex: 1;
   text-align: center;
 }
+.jd-week .icon-btn { flex-shrink: 0; }
 
-.jd-week .icon-btn {
-  flex-shrink: 0;
-}
-
-.jd-week b { font-size: 14.5px; padding: 0 6px; white-space: nowrap; }
 .icon-btn {
   border: 0;
   background: #fff;
@@ -89,45 +97,34 @@
 }
 .icon-btn:hover { background: #dfeaff; }
 
-/* Status jadwal dan tombol selalu sejajar */
-/* Status jadwal dan tombol selalu sejajar */
+/* Status jadwal + tombol Tetapkan: selalu sebaris, rata kanan (turun utuh ke baris bawah bila tidak muat) */
 .jd-decide {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 14px;
-  flex-wrap: nowrap;
+  gap: 16px;
+  flex: none;
+  margin-left: auto;
   white-space: nowrap;
 }
 
-/* Informasi status jadwal */
 .jd-picked {
   display: flex;
   flex-direction: column;
   text-align: right;
-  flex-shrink: 0;
+  width: 200px;                   /* lebar tetap: teks status berubah, tombol tidak bergeser */
+  flex: none;
 }
-
-/* Teks status tidak membuat tombol bergeser */
-.jd-picked b {
-  white-space: nowrap;
-  font-size: 14.5px;
-}
-
-/* Tombol tidak mengecil atau turun */
-.jd-decide .primary-btn {
-  flex-shrink: 0;
-  white-space: nowrap;
-}
-
-/* Tombol tidak boleh mengecil atau turun baris */
-.jd-decide .primary-btn {
-  flex-shrink: 0;
-  white-space: nowrap;
-}
-
 .jd-picked small { font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
-.jd-picked b { color: var(--blue-dark); font-size: 15.5px; }
+.jd-picked b {
+  color: var(--blue-dark);
+  font-size: 14.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.jd-decide .primary-btn { flex: none; white-space: nowrap; height: 44px; }
 
 .jd-hint { margin: -4px 0 12px; color: var(--muted); font-size: 14.5px; }
 .jd-hint b { color: var(--ink); }
