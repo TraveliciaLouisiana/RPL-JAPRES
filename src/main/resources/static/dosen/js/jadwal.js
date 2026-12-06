@@ -35,6 +35,17 @@ let sibuk = false;            // cegah klik ganda saat menyimpan
 
 /* ----- Fungsi bantu waktu & tanggal ----- */
 const toMin = t => { const m = /(\d{1,2})[.:](\d{2})/.exec(t || ""); return m ? +m[1] * 60 + +m[2] : null; };
+// "10:30–11:00" -> [630, 660] (sama dengan halaman Jadwal mahasiswa)
+function parseRange(text) {
+  const m = /(\d{1,2}[.:]\d{2})\s*[–\-]\s*(\d{1,2}[.:]\d{2})/.exec(text || "");
+  return m ? [toMin(m[1]), toMin(m[2])] : null;
+}
+
+/* ----- Kegiatan tambahan pribadi ("New Schedule"), sama dengan halaman Jadwal mahasiswa -----
+   Disimpan di browser per dosen (belum ada tabelnya), berulang tiap minggu pada hari yang dipilih.
+   Hanya tampilan pribadi: tidak ikut dihitung sebagai waktu bentrok saat menetapkan presentasi. */
+const extraKey = () => `jp_events:${DOSEN ? DOSEN.nid : ""}`;
+const kegiatan = () => store.get(extraKey(), []);
 const pad = n => String(n).padStart(2, "0");
 const fmtMin = (min, sep = ":") => `${pad(Math.floor(min / 60))}${sep}${pad(min % 60)}`;
 const isoDariDmy = s => { const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(s || ""); return m ? `${m[3]}-${m[2]}-${m[1]}` : null; };
@@ -206,6 +217,17 @@ function renderCalendar() {
     place(card, day, toMin(k.mulai), toMin(k.selesai), items);
   });
 
+  // 2b) kegiatan tambahan pribadi ("New Schedule")
+  kegiatan().forEach(ev => {
+    const day = NAMA_HARI.indexOf(ev.day), range = parseRange(ev.time);
+    if (day < 0 || !range || range[1] <= range[0]) return;
+    const card = makeCard({ time: ev.time, title: ev.title, sub: ev.note });
+    card.classList.add("event", "extra-event");
+    Object.assign(card.dataset, { kind: "extra", title: ev.title, time: ev.time, day: ev.day, note: ev.note || "" });
+    card.addEventListener("click", e => { e.stopPropagation(); showDetail(card); });
+    place(card, day, range[0], range[1], items);
+  });
+
   // 3) slot presentasi semua kelompok
   JD.presentasi.forEach(p => {
     const day = dayIndex(p.tanggal); if (day < 0) return;
@@ -287,6 +309,7 @@ function applyFilter() {
   toggle(".dosen-class", FILTER.class);
   toggle(".slot-pill", FILTER.presentation);
   toggle(".busy-block", FILTER.busy);
+  toggle(".extra-event", FILTER.extra);
   document.querySelectorAll(".day-col").forEach(c => c.classList.toggle("free", FILTER.free));
   document.querySelectorAll("#filters .filter-chip").forEach(l => l.classList.toggle("off", !l.querySelector("input").checked));
 }
@@ -448,12 +471,43 @@ function removeSlot() {
   });
 }
 
+/* ----- Detail kartu kegiatan + form "New Schedule" (sama dengan halaman Jadwal mahasiswa) ----- */
+function showDetail(card) {
+  const d = card.dataset;
+  document.getElementById("modalTitle").textContent = d.title || "Detail Jadwal";
+  const rows = [["Hari", d.day], ["Tanggal", d.date], ["Waktu", d.time], ["Tempat", d.place || "Sesuai jadwal perkuliahan"], ["Keterangan", d.note]]
+    .filter(([, value]) => value)
+    .map(([label, value]) => `<p><strong>${label}:</strong> ${esc(value)}</p>`).join("");
+  document.getElementById("modalBody").innerHTML = rows;
+  openModal("scheduleModal");
+}
+
+function setupNewScheduleForm() {
+  document.getElementById("newScheduleBtn").addEventListener("click", () => openModal("newScheduleModal"));
+  document.getElementById("scheduleForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const f = Object.fromEntries(new FormData(e.target));
+    const ev = { title: f.title.trim(), day: f.day, time: f.time.trim(), note: f.note.trim() };
+    const range = parseRange(ev.time);
+    if (!range || range[1] <= range[0]) return showToast("Waktu tidak valid. Contoh: 10:30–11:00 (jam selesai harus setelah jam mulai)");
+
+    store.set(extraKey(), [...kegiatan(), ev]);
+    FILTER.extra = true;                                    // kegiatan baru langsung terlihat
+    document.querySelector('[data-filter="extra"]').checked = true;
+    if (JD) render();
+    closeModal("newScheduleModal"); e.target.reset();
+    showToast("Kegiatan ditambahkan ke kalender");
+  });
+}
+
 /* ----- Pasang event ----- */
 document.addEventListener("DOMContentLoaded", async () => {
   buildTimeAxis();
   document.querySelectorAll("#filters input").forEach(i => i.addEventListener("change", () => { FILTER[i.dataset.filter] = i.checked; applyFilter(); }));
   document.querySelector(".cal-body").addEventListener("click", klikKalender);
   document.getElementById("setBtn").addEventListener("click", tetapkan);
+  document.getElementById("slotInput").addEventListener("change", e => pilihDariInput(e.target.value));
+  setupNewScheduleForm();
   document.getElementById("durationSelect").addEventListener("change", e => simpanDurasi(e.target.value));
   document.getElementById("hapusSemuaBtn").addEventListener("click", hapusSemua);
   document.getElementById("editSlot").addEventListener("click", editSlot);
