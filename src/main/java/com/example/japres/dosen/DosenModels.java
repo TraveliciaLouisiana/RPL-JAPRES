@@ -21,9 +21,6 @@ public final class DosenModels {
 
     public record DataKelompok(String idTugasBesar, int kuota, boolean dikunci, List<Kelompok> kelompok) {}
 
-    /** Mahasiswa yang mengambil mata kuliah tugas besar ini (untuk memilih anggota). idKelompok null = belum punya kelompok. */
-    public record Peserta(String npm, String nama, String kelas, String idKelompok, String namaKelompok) {}
-
     // ---------------------------------------------------------------- halaman Jadwal & Penjadwalan
     // Semua tanggal di bawah memakai format ISO (2026-12-09) supaya mudah dipetakan ke kolom kalender.
 
@@ -38,7 +35,6 @@ public final class DosenModels {
     public record SlotPresentasi(String idKelompok, String nomor, String tanggal, String hari, String mulai,
                                  String selesai, String ruangan) {}
 
-    /** jumlahPresentasi = jadwal presentasi di SELURUH tugas besar (bukan hanya minggu ini); > 0 berarti durasi terkunci. */
-    public record DataJadwal(String idTugasBesar, int durasi, int jumlahPresentasi, String senin, List<String> tanggal,
+    public record DataJadwal(String idTugasBesar, int durasi, String senin, List<String> tanggal,
                              List<KelasDosen> kelasDosen, List<SlotSibuk> sibuk, List<SlotPresentasi> presentasi) {}
 }

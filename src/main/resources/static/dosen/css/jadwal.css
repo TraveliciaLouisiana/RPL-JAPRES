@@ -1,36 +1,29 @@
 /* ===== Halaman Dosen: Jadwal & Penjadwalan =====
    Dasar kalender: /mahasiswa/css/jadwal.css. File ini hanya menambah bagian khusus Dosen. */
 
-/* Baris atas (SATU baris): kelompok | durasi | minggu | tanggal & jam | Tetapkan + hapus semua.
-   Setiap kontrol lebarnya tetap supaya tidak bergeser saat isinya berubah. */
+/* Baris atas: pilih kelompok, durasi, minggu | jadwal ditentukan + tombol Tetapkan */
 .jd-toolbar {
   display: flex;
   align-items: flex-end;
-  gap: 12px;
-  flex-wrap: nowrap;
-  padding: 16px 20px;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  padding: 20px 24px;
   margin-bottom: 14px;
 }
-.jd-field { display: flex; flex-direction: column; gap: 6px; flex: none; }
-.jd-field > small { font-size: 12.5px; color: var(--muted); font-weight: 600; white-space: nowrap; }
+.jd-controls { display: flex; gap: 18px; flex-wrap: wrap; align-items: flex-end; }
+.jd-field { display: flex; flex-direction: column; gap: 6px; }
+.jd-field > small { font-size: 13px; color: var(--muted); font-weight: 600; }
 .jd-field > small i { color: var(--blue-dark); }
-.jd-field select, .jd-field input {
-  width: 100%;
-  height: 40px;
+.jd-field select {
+  min-width: 230px;
   border: 0;
   background: var(--pale);
   border-radius: 10px;
-  padding: 0 10px;
+  padding: 10px 12px;
   font-weight: 600;
   color: var(--ink);
 }
-.jd-w-group { width: 130px; }
-.jd-w-dur { width: 112px; }
-.jd-w-when { width: 196px; }
-.jd-field input:focus-visible, .jd-field select:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; }
-.jd-actions { display: flex; gap: 8px; margin-left: auto; flex: none; }
-.jd-actions .primary-btn { height: 40px; padding: 0 16px; white-space: nowrap; }
-.soft-btn.jd-icon { width: 40px; height: 40px; padding: 0; display: grid; place-items: center; }
 .jd-duration {
   display: inline-block;
   background: var(--blue);
@@ -40,38 +33,22 @@
   font-weight: 700;
   font-size: 15px;
 }
-/* Dropdown durasi: tampil seperti chip biru; abu-abu saat terkunci (sudah ada jadwal presentasi) */
-.jd-field select#durationSelect {
-  min-width: 0;
-  background: var(--blue);
-  color: #fff;
-  font-weight: 700;
-  cursor: pointer;
-}
-.jd-field select#durationSelect option { background: #fff; color: var(--ink); font-weight: 500; }
-.jd-field select#durationSelect:disabled { background: #b9c7d6; cursor: not-allowed; }
-/* Minggu: lebar tetap, teks di tengah, angka sama lebar -> panah tidak bergeser tiap ganti minggu */
-.jd-week { display: inline-flex; align-items: center; gap: 4px; height: 40px; background: var(--pale); border-radius: 10px; padding: 4px; }
-.jd-week b { width: 140px; text-align: center; font-size: 14px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.jd-week { display: inline-flex; align-items: center; gap: 6px; background: var(--pale); border-radius: 10px; padding: 4px; }
+.jd-week b { font-size: 14.5px; padding: 0 6px; white-space: nowrap; }
 .icon-btn {
   border: 0;
   background: #fff;
   color: var(--blue-dark);
-  width: 32px;
-  height: 32px;
+  width: 34px;
+  height: 34px;
   border-radius: 8px;
 }
 .icon-btn:hover { background: #dfeaff; }
 
-/* Layar sempit: boleh turun baris supaya tidak terpotong */
-@media (max-width: 1100px) {
-  .jd-toolbar { flex-wrap: wrap; }
-  .jd-actions { margin-left: 0; }
-}
-
-.soft-btn.jd-danger { color: var(--danger); background: var(--danger-bg); }
-.soft-btn.jd-danger:hover { background: #fbd9d7; }
-.soft-btn.jd-danger:disabled { opacity: .45; cursor: not-allowed; }
+.jd-decide { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.jd-picked { display: flex; flex-direction: column; text-align: right; }
+.jd-picked small { font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.jd-picked b { color: var(--blue-dark); font-size: 15.5px; }
 
 .jd-hint { margin: -4px 0 12px; color: var(--muted); font-size: 14.5px; }
 .jd-hint b { color: var(--ink); }
@@ -94,45 +71,9 @@
   pointer-events: none;               /* klik tetap sampai ke kolom hari -> muncul alasan bentrok */
 }
 
-/* =====================================================================
-   KARTU MATA KULIAH: gaya "kaca buram" (frosted) + motif halus
-   - Tiap mata kuliah punya 1 warna  (.subject-color-0 ... 9)  -> hanya mengisi variabel --accent
-   - Tiap mata kuliah punya 1 motif  (.pattern-0 ... 3)        -> garis miring / titik / kotak / garis datar
-   - Warna turunan (latar, motif, tulisan) dihitung otomatis dari --accent memakai color-mix(),
-     jadi untuk menambah warna cukup tambah 1 baris --accent.
-   ===================================================================== */
-.class-event {
-    --glow: radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, var(--accent) 30%, transparent), transparent 62%);  /* pendar lembut di pojok kanan atas */
-    --line: color-mix(in srgb, var(--accent) 22%, transparent);                                                          /* warna motif */
-    color: color-mix(in srgb, var(--accent) 38%, #10203a);                                                               /* tulisan: gelap bernuansa warna */
-    background-color: color-mix(in srgb, var(--accent) 13%, rgba(255, 255, 255, .78));                                   /* latar pastel agak transparan */
-    background-image: var(--glow);
-    border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
-    border-left: 4px solid var(--accent);                                                                                /* garis aksen di kiri */
-    -webkit-backdrop-filter: blur(6px) saturate(140%);
-    backdrop-filter: blur(6px) saturate(140%);                                                                           /* efek blur */
-    box-shadow: 0 1px 3px rgba(20, 36, 59, .10)
-}
-.class-event .ev-time { border-bottom-color: color-mix(in srgb, var(--accent) 35%, transparent); font-weight: 700 }
-.class-event .ev-title { color: color-mix(in srgb, var(--accent) 30%, #0b1a30) }
-
-/* Motif (4 jenis) */
-.pattern-0 { background-image: repeating-linear-gradient(135deg, var(--line) 0 2px, transparent 2px 9px), var(--glow) }                      /* garis miring */
-.pattern-1 { background-image: radial-gradient(var(--line) 1.6px, transparent 1.9px), var(--glow); background-size: 10px 10px, auto }        /* titik-titik */
-.pattern-2 { background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px), var(--glow); background-size: 12px 12px, 12px 12px, auto }  /* kotak-kotak */
-.pattern-3 { background-image: repeating-linear-gradient(0deg, var(--line) 0 1px, transparent 1px 7px), var(--glow) }                        /* garis datar */
-
-/* 10 warna aksen (bernuansa biru-cyan sesuai tema JAPRES, ditambah beberapa warna pelengkap) */
-.subject-color-0 { --accent: #0ea5e9 }   /* biru langit */
-.subject-color-1 { --accent: #14b8a6 }   /* toska */
-.subject-color-2 { --accent: #6366f1 }   /* nila */
-.subject-color-3 { --accent: #22a06b }   /* hijau mint */
-.subject-color-4 { --accent: #8b5cf6 }   /* ungu */
-.subject-color-5 { --accent: #f08a4b }   /* persik */
-.subject-color-6 { --accent: #e5628a }   /* mawar */
-.subject-color-7 { --accent: #d4a017 }   /* kuning emas */
-.subject-color-8 { --accent: #64748b }   /* abu kebiruan */
-.subject-color-9 { --accent: #c05ccf }   /* fuchsia */
+/* Kartu jadwal mengajar Dosen: gaya kartu kuliah mahasiswa versi netral */
+.dosen-class { --accent: #3b82c4; z-index: 1; }
+.dosen-class .ev-badge { background: #d7ebff; color: var(--blue-dark); }
 
 /* Pil "Kel. N: 10.00 – 10.30" (slot presentasi kelompok) */
 .slot-pill {

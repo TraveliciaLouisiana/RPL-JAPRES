@@ -41,7 +41,6 @@
     <header class="topbar">
       <div class="course-line"><span class="blue-icon"><i class="fa-solid fa-graduation-cap"></i></span><span id="courseText"></span></div>
       <div class="top-actions">
-        <button class="primary-btn" id="newScheduleBtn"><i class="fa-solid fa-plus"></i> New Schedule</button>
         <button class="profile-btn" data-action="profile" aria-haspopup="dialog" title="Lihat profil">
           <span class="avatar-small"><i class="fa-solid fa-user"></i></span>
           <span class="who"><strong id="profileName">Dosen</strong><small>Dosen</small></span>
@@ -55,25 +54,21 @@
     <div id="pageContent">
       <!-- Pilihan kelompok, durasi, minggu, dan tombol Tetapkan -->
       <section class="panel jd-toolbar">
-        <!-- Satu baris: setiap kontrol lebarnya tetap supaya tidak bergeser saat isinya berubah -->
-        <label class="jd-field jd-w-group"><small><i class="fa-solid fa-users"></i> Kelompok</small>
-          <select id="groupSelect" aria-label="Pilih kelompok"></select></label>
-        <div class="jd-field jd-w-dur"><small><i class="fa-regular fa-clock"></i> Durasi</small>
-          <!-- sama untuk semua kelompok; hanya bisa diubah selama belum ada jadwal presentasi (diatur jadwal.js) -->
-          <select id="durationSelect" class="jd-duration" aria-label="Durasi presentasi"></select></div>
-        <div class="jd-field"><small><i class="fa-regular fa-calendar"></i> Minggu</small>
-          <span class="jd-week">
-            <button class="icon-btn" id="prevWeek" type="button" aria-label="Minggu sebelumnya"><i class="fa-solid fa-chevron-left"></i></button>
-            <b id="weekText">-</b>
-            <button class="icon-btn" id="nextWeek" type="button" aria-label="Minggu berikutnya"><i class="fa-solid fa-chevron-right"></i></button>
-          </span></div>
-        <!-- Cara kedua memilih slot: tanggal + jam mulai yang tepat (cara pertama: klik kalender). Keduanya saling sinkron. -->
-        <label class="jd-field jd-w-when"><small><i class="fa-regular fa-calendar-check"></i> Tanggal &amp; jam mulai</small>
-          <input type="datetime-local" id="slotInput" step="60" aria-label="Tanggal dan jam mulai presentasi"></label>
-        <div class="jd-actions">
-          <button class="primary-btn" id="setBtn" disabled><i class="fa-regular fa-calendar-check"></i> Tetapkan</button>
-          <!-- hapus jadwal presentasi SEMUA kelompok (dengan peringatan); nonaktif bila belum ada jadwal -->
-          <button class="soft-btn jd-danger jd-icon" id="hapusSemuaBtn" type="button" aria-label="Hapus semua jadwal presentasi"><i class="fa-regular fa-trash-can"></i></button>
+        <div class="jd-controls">
+          <label class="jd-field"><small><i class="fa-solid fa-users"></i> Pilih Kelompok</small>
+            <select id="groupSelect" aria-label="Pilih kelompok"></select></label>
+          <div class="jd-field"><small><i class="fa-regular fa-clock"></i> Durasi Presentasi</small>
+            <span class="jd-duration" id="durationText" title="Durasi sama untuk semua kelompok; diatur pada tugas besar">-</span></div>
+          <div class="jd-field"><small><i class="fa-regular fa-calendar"></i> Minggu</small>
+            <span class="jd-week">
+              <button class="icon-btn" id="prevWeek" type="button" aria-label="Minggu sebelumnya"><i class="fa-solid fa-chevron-left"></i></button>
+              <b id="weekText">-</b>
+              <button class="icon-btn" id="nextWeek" type="button" aria-label="Minggu berikutnya"><i class="fa-solid fa-chevron-right"></i></button>
+            </span></div>
+        </div>
+        <div class="jd-decide">
+          <div class="jd-picked"><small>Jadwal ditentukan</small><b id="pickedText">Belum dipilih</b></div>
+          <button class="primary-btn" id="setBtn" disabled><i class="fa-regular fa-calendar-check"></i> Tetapkan Jadwal Presentasi</button>
         </div>
       </section>
 
@@ -82,10 +77,9 @@
         <label class="filter-chip"><input type="checkbox" data-filter="presentation" checked><i class="dot dot-slot"></i><span>Slot Presentasi</span></label>
         <label class="filter-chip"><input type="checkbox" data-filter="free" checked><i class="dot dot-free"></i><span>Waktu Kosong (Bisa Dipilih)</span></label>
         <label class="filter-chip"><input type="checkbox" data-filter="busy" checked><i class="dot dot-busy"></i><span>Ada Mahasiswa Bentrok / Tidak Bisa</span></label>
-        <label class="filter-chip"><input type="checkbox" data-filter="extra" checked><i class="dot dot-extra"></i><span>Kegiatan Tambahan</span></label>
       </section>
 
-      <p class="jd-hint">Klik jam kosong (area putih) di kalender untuk memilih jam mulai presentasi untuk kelompok terpilih atau tentukan dari box "Tanggal & jam mulai" diatas.</p>
+      <p class="jd-hint" id="hintText"></p>
 
       <section class="calendar-wrap">
         <div class="calendar" id="calendar">
@@ -122,28 +116,6 @@
       </div>
       <button class="modal-close" data-close="slotModal" aria-label="Tutup">×</button>
     </div>
-  </div>
-
-  <!-- detail kartu kegiatan + form "New Schedule" (kegiatan tambahan pribadi) -->
-  <div class="modal-backdrop hidden" id="scheduleModal">
-    <div class="modal">
-      <button class="modal-close" data-close="scheduleModal" aria-label="Tutup">×</button>
-      <h2 id="modalTitle">Detail Jadwal</h2>
-      <div id="modalBody"></div>
-      <button class="primary-btn modal-ok" data-close="scheduleModal">Tutup</button>
-    </div>
-  </div>
-  <div class="modal-backdrop hidden" id="newScheduleModal">
-    <form class="modal form-modal" id="scheduleForm">
-      <button type="button" class="modal-close" data-close="newScheduleModal" aria-label="Tutup">×</button>
-      <h2>Tambah Kegiatan</h2>
-      <p class="hint">Kegiatan pribadi ini hanya tampil di kalender Anda dan tidak mengubah jadwal presentasi kelompok.</p>
-      <label>Nama kegiatan<input name="title" required placeholder="Contoh: Rapat"></label>
-      <label>Hari<select name="day"><option>Senin</option><option>Selasa</option><option>Rabu</option><option>Kamis</option><option>Jumat</option></select></label>
-      <label>Waktu<input name="time" required placeholder="10:30–11:00" pattern="\d{1,2}[.:]\d{2}\s*[–\-]\s*\d{1,2}[.:]\d{2}" title="Format: 10:30–11:00"></label>
-      <label>Keterangan<input name="note" placeholder="Detail Kegiatan (optional)"></label>
-      <button class="primary-btn" type="submit">Simpan Kegiatan</button>
-    </form>
   </div>
 </body>
 </html>
