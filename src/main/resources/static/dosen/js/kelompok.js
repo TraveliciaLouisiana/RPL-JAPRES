@@ -31,7 +31,6 @@ function render() {
 
   const head = `<section class="panel dk-head">
       <div class="dk-course"><span class="chip"><i class="fa-solid fa-book"></i><span><small>Mata Kuliah</small><b>${esc(activeLabel())}</b></span></span>
-        <div class="dk-info"><span class="status-pill ${locked ? "pill-warn" : "pill-ok"}"><i class="fa-solid ${locked ? "fa-lock" : "fa-lock-open"}"></i> ${locked ? "Dikunci" : "Pemilihan dibuka"}</span>
           <span class="dk-stat">${groups.length} kelompok · ${terisi} mahasiswa ·
             <label class="dk-kuota">kuota <select id="kuotaSelect" aria-label="Kuota anggota per kelompok" title="Jumlah anggota maksimal, sama untuk semua kelompok">
               ${[...Array(KUOTA_MAKS)].map((_, i) => i + 1).map(k => `<option value="${k}" ${k === DATA.kuota ? "selected" : ""}>${k}</option>`).join("")}
@@ -48,7 +47,7 @@ function render() {
     // Setiap kartu punya struktur yang sama: kepala (nama + jumlah | tombol), baris jadwal, lalu kotak anggota
     const members = n
       ? g.anggota.map(a => `<div class="dk-member"><span class="dk-ava"><i class="fa-regular fa-circle-user"></i></span>
-          <span class="dk-member-text"><b title="${esc(a.nama)}">${esc(a.nama)}</b><small>NPM: ${esc(a.npm)}${a.kelas ? ` · Kelas ${esc(a.kelas)}` : ""}</small></span>
+          <span class="dk-member-text"><b title="${esc(a.nama)}">${esc(a.nama)}</b><small>${esc(a.npm)}${a.kelas ? `/${esc(a.kelas)}` : ""}</small></span>
           ${locked ? "" : `<button class="dk-remove" type="button" data-keluarkan="${esc(g.id)}" data-npm="${esc(a.npm)}" title="Keluarkan dari kelompok" aria-label="Keluarkan ${esc(a.nama)} dari Kelompok ${esc(g.nomor)}"><i class="fa-solid fa-xmark"></i></button>`}</div>`).join("")
       : `<p class="dk-empty">Belum ada anggota</p>`;
     const aksi = locked ? "" : `<div class="dk-group-actions">
@@ -56,12 +55,12 @@ function render() {
         <button class="soft-btn dk-small dk-danger" type="button" data-hapus-kelompok="${esc(g.id)}" title="Hapus kelompok" aria-label="Hapus Kelompok ${esc(g.nomor)}"><i class="fa-regular fa-trash-can"></i></button>
       </div>`;
     const jadwal = g.jadwal
-      ? `<p class="dk-sched"><i class="fa-regular fa-clock"></i> ${esc(g.jadwal.tanggal)}, ${esc(g.jadwal.mulai)}–${esc(g.jadwal.selesai)} WIB · R. ${esc(g.jadwal.ruangan)}</p>`
-      : `<p class="dk-sched muted"><i class="fa-regular fa-clock"></i> Jadwal presentasi belum ditetapkan</p>`;
+      ? `<p class="dk-sched">${esc(g.jadwal.tanggal)}, ${esc(g.jadwal.mulai)}–${esc(g.jadwal.selesai)} WIB · R. ${esc(g.jadwal.ruangan)}</p>`
+      : `<p class="dk-sched muted">Jadwal presentasi belum ditetapkan</p>`;
     return `<section class="panel dk-group">
         <div class="dk-group-head">
-          <div class="dk-group-title"><span class="chip"><i class="fa-solid fa-users"></i> Kelompok ${esc(g.nomor)}</span>
-            <span class="dk-count ${full ? "full" : ""}">${n} / ${DATA.kuota}${full ? " · Penuh" : ""}</span></div>
+          <div class="dk-group-title"><h3 class="dk-title">Kelompok ${esc(g.nomor)}</h3>
+            <span class="dk-count ${full ? "full" : ""}">${n} / ${DATA.kuota}</span></div>
           ${aksi}
         </div>
         ${jadwal}

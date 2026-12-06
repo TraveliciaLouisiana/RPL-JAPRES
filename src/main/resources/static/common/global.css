@@ -743,36 +743,6 @@ td.ok {
 }
 
 @media(max-width:900px) {
-  .sidebar {
-    position: static;
-    width: auto;
-    height: auto;
-    padding: 12px 14px;
-    flex-direction: row;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 8px
-  }
-
-  .nav-menu {
-    display: flex;
-    margin: 0
-  }
-
-  .sidebar-bottom {
-    margin: 0 0 0 auto;
-    padding: 0
-  }
-
-  .logout-btn small {
-    display: none
-  }
-
-  .main-content {
-    margin: 0;
-    padding: 0 14px 36px
-  }
-
   .student-card,
   .panel {
     padding: 20px 18px
@@ -839,7 +809,7 @@ td.ok {
    Berlaku untuk layar desktop.
    ===================================================== */
 
-@media (min-width: 901px) {
+@media (min-width: 0px) {
 
   /* Lebar sidebar mengecil */
   body.sidebar-collapsed .sidebar {
@@ -943,7 +913,7 @@ td.ok {
 }
 
 /* ---------- Laptop (901–1366px): sidebar & jarak dirapatkan ---------- */
-@media (min-width: 901px) and (max-width: 1366px) {
+@media (max-width: 1366px) {
   .sidebar {
     width: 240px;
     padding: 22px 14px;
@@ -1029,14 +999,5 @@ td.ok {
 
   .profile-btn {
     max-width: 100%;
-  }
-}
-
-/* ---------- Tombol buka/tutup sidebar di tablet & HP ---------- */
-@media (max-width: 900px) {
-  .sidebar-toggle {
-    position: static;
-    margin-left: auto;
-    flex-shrink: 0;
   }
 }
