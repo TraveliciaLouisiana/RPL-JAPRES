@@ -1,29 +1,36 @@
 /* ===== Halaman Dosen: Jadwal & Penjadwalan =====
    Dasar kalender: /mahasiswa/css/jadwal.css. File ini hanya menambah bagian khusus Dosen. */
 
-/* Baris atas: pilih kelompok, durasi, minggu | jadwal ditentukan + tombol Tetapkan */
+/* Baris atas (SATU baris): kelompok | durasi | minggu | tanggal & jam | Tetapkan + hapus semua.
+   Setiap kontrol lebarnya tetap supaya tidak bergeser saat isinya berubah. */
 .jd-toolbar {
   display: flex;
   align-items: flex-end;
-  justify-content: space-between;
-  gap: 18px;
-  flex-wrap: wrap;
-  padding: 20px 24px;
+  gap: 12px;
+  flex-wrap: nowrap;
+  padding: 16px 20px;
   margin-bottom: 14px;
 }
-.jd-controls { display: flex; gap: 18px; flex-wrap: wrap; align-items: flex-end; }
-.jd-field { display: flex; flex-direction: column; gap: 6px; }
-.jd-field > small { font-size: 13px; color: var(--muted); font-weight: 600; }
+.jd-field { display: flex; flex-direction: column; gap: 6px; flex: none; }
+.jd-field > small { font-size: 12.5px; color: var(--muted); font-weight: 600; white-space: nowrap; }
 .jd-field > small i { color: var(--blue-dark); }
-.jd-field select {
-  min-width: 230px;
+.jd-field select, .jd-field input {
+  width: 100%;
+  height: 40px;
   border: 0;
   background: var(--pale);
   border-radius: 10px;
-  padding: 10px 12px;
+  padding: 0 10px;
   font-weight: 600;
   color: var(--ink);
 }
+.jd-w-group { width: 130px; }
+.jd-w-dur { width: 112px; }
+.jd-w-when { width: 196px; }
+.jd-field input:focus-visible, .jd-field select:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; }
+.jd-actions { display: flex; gap: 8px; margin-left: auto; flex: none; }
+.jd-actions .primary-btn { height: 40px; padding: 0 16px; white-space: nowrap; }
+.soft-btn.jd-icon { width: 40px; height: 40px; padding: 0; display: grid; place-items: center; }
 .jd-duration {
   display: inline-block;
   background: var(--blue);
@@ -43,14 +50,15 @@
 }
 .jd-field select#durationSelect option { background: #fff; color: var(--ink); font-weight: 500; }
 .jd-field select#durationSelect:disabled { background: #b9c7d6; cursor: not-allowed; }
-.jd-week { display: inline-flex; align-items: center; gap: 6px; background: var(--pale); border-radius: 10px; padding: 4px; }
-.jd-week b { font-size: 14.5px; padding: 0 6px; white-space: nowrap; }
+/* Minggu: lebar tetap, teks di tengah, angka sama lebar -> panah tidak bergeser tiap ganti minggu */
+.jd-week { display: inline-flex; align-items: center; gap: 4px; height: 40px; background: var(--pale); border-radius: 10px; padding: 4px; }
+.jd-week b { width: 140px; text-align: center; font-size: 14px; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .icon-btn {
   border: 0;
   background: #fff;
   color: var(--blue-dark);
-  width: 34px;
-  height: 34px;
+  width: 32px;
+  height: 32px;
   border-radius: 8px;
 }
 .icon-btn:hover { background: #dfeaff; }

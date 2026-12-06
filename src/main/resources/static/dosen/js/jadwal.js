@@ -13,16 +13,17 @@
    Server tetap memeriksa ulang bentrok saat "Tetapkan Jadwal Presentasi" (lihat AturanJadwal.java).
    ===================================================================== */
 
-const FILTER = { class: true, presentation: true, free: true, busy: true };
+const FILTER = { class: true, presentation: true, free: true, busy: true, extra: true };
 const NAMA_HARI = ["Senin", "Selasa", "Rabu", "Kamis", "Jumat"];
 const BULAN = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+const BULAN_PENDEK = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];   // label minggu di toolbar
 
 /* ----- Pengaturan kalender (sama dengan halaman mahasiswa) ----- */
 const HOUR_PX = 72;
 let START_H = 7, END_H = 18;
 const MIN_CARD_PX = 30;
 const COMPACT_PX = 56;
-const SNAP_MIN = 15;          // klik di kalender dibulatkan ke kelipatan 15 menit
+const SNAP_MIN = 1;          // klik di kalender dibulatkan ke kelipatan 1 menit
 
 /* ----- Status halaman ----- */
 let KEL = null;               // GET /api/dosen/kelompok?tb=...   (daftar kelompok + jadwal masing-masing)
@@ -123,7 +124,7 @@ function renderToolbar() {
   const groups = urutKelompok();
   const sel = document.getElementById("groupSelect");
   sel.innerHTML = groups.length
-    ? groups.map(g => `<option value="${esc(g.id)}" ${g.id === selGroup ? "selected" : ""}>Kelompok ${esc(g.nomor)} (${g.anggota.length} Mahasiswa)${g.jadwal ? " ✓" : ""}</option>`).join("")
+    ? groups.map(g => `<option value="${esc(g.id)}" ${g.id === selGroup ? "selected" : ""}>Kelompok ${esc(g.nomor)}${g.jadwal ? " ✓" : ""}</option>`).join("")
     : `<option>Belum ada kelompok</option>`;
   sel.disabled = !groups.length;
 
@@ -132,7 +133,7 @@ function renderToolbar() {
   const durSel = document.getElementById("durationSelect"), terkunciDur = JD.jumlahPresentasi > 0;
   const pilihanDur = [...new Set([...Array(DURASI_MAKS / 5)].map((_, i) => (i + 1) * 5).concat(durasi()))].sort((a, b) => a - b);
   durSel.innerHTML = pilihanDur.map(m =>
-    `<option value="${m}" ${m === durasi() ? "selected" : ""}>${m % 60 === 0 ? `${m / 60} jam` : m > 60 ? `${Math.floor(m / 60)} jam ${m % 60} menit` : `${m} menit`}</option>`).join("");
+    `<option value="${m}" ${m === durasi() ? "selected" : ""}>${m} menit</option>`).join("");
   durSel.disabled = terkunciDur;
   const hapusBtn = document.getElementById("hapusSemuaBtn");
   hapusBtn.disabled = !terkunciDur;               // tidak ada jadwal = tidak ada yang dihapus
@@ -140,25 +141,26 @@ function renderToolbar() {
   durSel.title = terkunciDur
     ? `Durasi tidak dapat diubah: sudah ada ${JD.jumlahPresentasi} jadwal presentasi. Hapus jadwal tersebut dulu.`
     : "Durasi presentasi, berlaku untuk semua kelompok";
-  const senin = JD.tanggal[0], jumat = JD.tanggal[4];
-  document.getElementById("weekText").textContent = `${tglPanjang(senin).replace(/ \d{4}$/, "")} – ${tglPanjang(jumat)}`;
+  // Label minggu dengan bulan 3 huruf, mis. "30 Nov – 4 Des 2026" (lebar kotaknya tetap, lihat jadwal.css)
+  const pendek = iso => { const d = new Date(iso + "T00:00:00"); return `${d.getDate()} ${BULAN_PENDEK[d.getMonth()]}`; };
+  document.getElementById("weekText").textContent = `${pendek(JD.tanggal[0])} – ${pendek(JD.tanggal[4])} ${JD.tanggal[4].slice(0, 4)}`;
 
+  // Input tanggal & jam mulai: menampilkan slot yang dipilih (dari klik kalender atau diketik),
+  // atau jadwal kelompok yang sudah ada bila belum memilih slot baru
   const g = groupById(selGroup);
-  const picked = document.getElementById("pickedText"), btn = document.getElementById("setBtn");
+  const slot = document.getElementById("slotInput"), btn = document.getElementById("setBtn");
   if (pick) {
-    picked.textContent = `${NAMA_HARI[pick.day]}, ${fmtMin(pick.start)} – ${fmtMin(pick.start + durasi())}`;
+    slot.value = `${JD.tanggal[pick.day]}T${fmtMin(pick.start)}`;
+    slot.title = `${NAMA_HARI[pick.day]}, ${fmtMin(pick.start)} – ${fmtMin(pick.start + durasi())} (belum disimpan)`;
   } else if (g && g.jadwal) {
-    picked.textContent = `${g.jadwal.tanggal}, ${g.jadwal.mulai} – ${g.jadwal.selesai}`;
+    slot.value = `${isoDariDmy(g.jadwal.tanggal)}T${g.jadwal.mulai}`;
+    slot.title = `Jadwal saat ini: ${g.jadwal.tanggal}, ${g.jadwal.mulai} – ${g.jadwal.selesai}`;
   } else {
-    picked.textContent = "Belum dipilih";
+    slot.value = "";
+    slot.title = "Pilih tanggal dan jam mulai, atau klik jam kosong di kalender";
   }
+  slot.disabled = !g;
   btn.disabled = !pick || !g;
-
-  const hint = document.getElementById("hintText");
-  if (!g) hint.innerHTML = `Belum ada kelompok untuk mata kuliah ini. Buat kelompok di halaman <a href="kelompok.html">Informasi Kelompok</a>.`;
-  else if (pick) hint.innerHTML = `Klik <b>Tetapkan Jadwal Presentasi</b> untuk menyimpan, atau klik jam lain untuk mengganti pilihan.`;
-  else if (g.jadwal) hint.innerHTML = `Kelompok ${esc(g.nomor)} sudah dijadwalkan. Klik jam kosong di kalender untuk memindahkan jadwalnya.`;
-  else hint.innerHTML = `Klik jam kosong (putih) di kalender untuk memilih jam mulai presentasi <b>Kelompok ${esc(g.nomor)}</b>. Arsiran biru = ada anggota atau Anda yang tidak bisa.`;
 }
 
 function renderCalendar() {
@@ -172,7 +174,9 @@ function renderCalendar() {
 
   // rentang jam: lebarkan bila ada jadwal di luar 07:00–18:00
   START_H = 7; END_H = 18;
-  [...JD.kelasDosen, ...JD.presentasi, ...JD.sibuk].forEach(x => {
+  const rentangKegiatan = kegiatan().map(ev => parseRange(ev.time)).filter(r => r && r[1] > r[0])
+    .map(r => ({ mulai: fmtMin(r[0]), selesai: fmtMin(r[1]) }));
+  [...JD.kelasDosen, ...JD.presentasi, ...JD.sibuk, ...rentangKegiatan].forEach(x => {
     START_H = Math.min(START_H, Math.floor(toMin(x.mulai) / 60));
     END_H = Math.min(24, Math.max(END_H, Math.ceil(toMin(x.selesai) / 60)));
   });
@@ -321,20 +325,43 @@ function alasanBentrok(day, start) {
     .map(s => `${s.alasan} (${s.mulai}–${s.selesai})`);
 }
 
+// Cara 1: klik jam kosong di kalender
 function klikKalender(e) {
   const col = e.target.closest(".day-col");
   if (!col || e.target.closest(".event, .slot-pill")) return;
-  const g = groupById(selGroup);
-  if (!g) return;
-  const day = Number(col.dataset.day);
+  if (!groupById(selGroup)) return;
   const y = e.clientY - col.getBoundingClientRect().top;
-  const start = START_H * 60 + Math.floor(y / HOUR_PX * 60 / SNAP_MIN) * SNAP_MIN;
-  if (start + durasi() > END_H * 60) return tolak("Slot tidak dapat dipilih", `Presentasi ${durasi()} menit yang dimulai ${fmtMin(start)} melewati batas kalender (${pad(END_H)}:00).`);
+  pilihSlot(Number(col.dataset.day), START_H * 60 + Math.floor(y / HOUR_PX * 60 / SNAP_MIN) * SNAP_MIN);
+}
 
+// Cara 2: ketik tanggal & jam mulai yang tepat di toolbar ("2026-12-09T10:15")
+async function pilihDariInput(nilai) {
+  const m = /^(\d{4}-\d{2}-\d{2})T(\d{2}:\d{2})/.exec(nilai || "");
+  if (!m) { pick = null; render(); return; }            // input dikosongkan = batal memilih
+  const [, iso, jam] = m;
+  const hari = new Date(iso + "T00:00:00").getDay();
+  if (hari === 0 || hari === 6) {
+    render();                                           // kembalikan isi input
+    return tolak("Tanggal tidak dapat dipilih", "Presentasi hanya dapat dijadwalkan pada hari Senin–Jumat.");
+  }
+  if (!JD.tanggal.includes(iso)) {                      // tanggal di minggu lain: kalender pindah ke minggu itu
+    weekRef = iso; pick = null;
+    try { await muatJadwal(); } catch (e) { return showLoadError(e.message); }
+  }
+  pilihSlot(JD.tanggal.indexOf(iso), toMin(jam));
+}
+
+// Pemeriksaan bersama untuk kedua cara: batas jam kalender, lalu bentrok
+function pilihSlot(day, start) {
+  const tolakSlot = (judul, isi) => { render(); return dialog({ title: judul, body: isi, ok: "Mengerti", cancel: null }); };
+  if (start < START_H * 60 || start + durasi() > END_H * 60) {
+    return tolakSlot("Slot tidak dapat dipilih",
+      `<p>Presentasi ${durasi()} menit yang dimulai ${fmtMin(start)} berada di luar jam kalender (${pad(START_H)}:00–${pad(END_H)}:00).</p>`);
+  }
   const alasan = alasanBentrok(day, start);
   if (alasan.length) {
-    return dialog({ title: `${NAMA_HARI[day]}, ${fmtMin(start)}–${fmtMin(start + durasi())} tidak bisa dipilih`, ok: "Mengerti", cancel: null,
-      body: `<p>Slot ini bentrok dengan:</p><ul class="jd-reasons">${[...new Set(alasan)].map(a => `<li>${esc(a)}</li>`).join("")}</ul>` });
+    return tolakSlot(`${NAMA_HARI[day]}, ${fmtMin(start)}–${fmtMin(start + durasi())} tidak bisa dipilih`,
+      `<p>Slot ini bentrok dengan:</p><ul class="jd-reasons">${[...new Set(alasan)].map(a => `<li>${esc(a)}</li>`).join("")}</ul>`);
   }
   pick = { day, start };
   render();
