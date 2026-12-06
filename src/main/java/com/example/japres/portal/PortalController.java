@@ -57,7 +57,7 @@ public class PortalController {
     @GetMapping("/frs/pilihan")
     public List<MataKuliahPilihan> pilihanFrs(HttpServletRequest request) {
         npm(request);
-        return service.pilihanFrs();
+        return service.pilihanFrs(npm(request));
     }
 
     // menerima daftar kelas pilihan mahasiswa, lalu menyimpannya ke database

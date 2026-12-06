@@ -221,7 +221,7 @@ public class PortalService {
         return n != null && n > 0;
     }
 
-    public List<MataKuliahPilihan> pilihanFrs() {
+    public List<MataKuliahPilihan> pilihanFrs(String npm) {
         // wadah hasil: kunci = kode mata kuliah, isi = data mata kuliah beserta daftar kelasnya
         Map<String, MataKuliahPilihan> hasil = new LinkedHashMap<>();
 
@@ -229,6 +229,7 @@ public class PortalService {
                 SELECT mk.kode_mk, mk.nama_mk, mk.sks, k.id_kelas, k.nama_kelas
                 FROM kelas k
                 JOIN mata_kuliah mk ON mk.kode_mk = k.kode_mk
+                JOIN mahasiswa_mk mm ON mm.kode_mk = k.kode_mk AND mm.npm = ?
                 ORDER BY mk.kode_mk, k.nama_kelas
                 """,
                 rs -> {
@@ -246,7 +247,7 @@ public class PortalService {
                     // tambahkan kelas dari baris ini ke daftar kelas mata kuliah tersebut
                     hasil.get(kode).kelas().add(
                             new KelasPilihan(rs.getString("id_kelas"), rs.getString("nama_kelas")));
-                });
+                },npm);
 
         // ubah isi wadah menjadi list biasa untuk dikirim ke browser
         return new ArrayList<>(hasil.values());
@@ -274,6 +275,16 @@ public class PortalService {
             if (kode.isEmpty()) {
                 throw new ApiException(HttpStatus.NOT_FOUND, "Kelas tidak ditemukan: " + id);
             }
+
+            // mahasiswa hanya boleh memilih kelas dari mata kuliah yang diberikan admin
+            Integer adaMk = jdbc.queryForObject(
+                    "SELECT COUNT(*) FROM mahasiswa_mk WHERE npm = ? AND kode_mk = ?",
+                    Integer.class, npm, kode.get(0));
+            if (adaMk == null || adaMk == 0) {
+                throw new ApiException(HttpStatus.BAD_REQUEST,
+                        "Mata kuliah " + kode.get(0) + " tidak ada di daftar mata kuliah Anda.");
+            }
+
             // add() mengembalikan false kalau kodenya sudah pernah dimasukkan
             if (!kodeDipakai.add(kode.get(0))) {
                 throw new ApiException(HttpStatus.BAD_REQUEST, "Satu mata kuliah hanya boleh dipilih satu kelas.");
