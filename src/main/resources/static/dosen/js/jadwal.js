@@ -66,7 +66,7 @@ const topPx = min => (min - START_H * 60) / 60 * HOUR_PX;
 async function muat() {
   const c = getCourse();
   if (!c) { KEL = null; JD = null; return; }
-  KEL = await api("/dosen/kelompok?tb=" + encodeURIComponent(c.idTugasBesar));
+  KEL = await api("/dosen/kelompok?tb=" + encodeURIComponent(c.idTugasBesar) + "&kelas=" + encodeURIComponent(getKelas()));
   const groups = urutKelompok();
   if (!groupById(selGroup)) {
     // default: kelompok pertama yang belum punya jadwal, atau kelompok pertama

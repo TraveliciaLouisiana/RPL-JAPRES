@@ -52,6 +52,10 @@ public class DosenService {
                 JOIN mata_kuliah mk ON mk.kode_mk = k.kode_mk
                 JOIN tugas_besar tb ON tb.kode_mk = k.kode_mk AND tb.semester = k.semester
                 WHERE k.nid = ?
+                  AND (EXISTS (SELECT 1 FROM konfirmasi_kelas c WHERE c.id_kelas = k.id_kelas)
+                       OR NOT EXISTS (SELECT 1 FROM konfirmasi_kelas c
+                                      JOIN kelas k2 ON k2.id_kelas = c.id_kelas
+                                      WHERE c.nid = k.nid AND k2.semester = k.semester))
                 ORDER BY mk.kode_mk, k.nama_kelas
                 """,
                 (rs, i) -> new BarisMk(rs.getString("id_tugas_besar"), rs.getString("kode_mk"), rs.getString("nama_mk"),
@@ -83,7 +87,20 @@ public class DosenService {
     private record PresentasiRow(String idKelompok, JadwalPresentasi jadwal) {}
 
     public DataKelompok kelompok(String nid, String idTugasBesar) {
+        return kelompok(nid, idTugasBesar, null);
+    }
+
+    /**
+     * kelas = kelas yang dipilih di dropdown sidebar (mis. "A"); null = semua kelas.
+     * Anggota satu kelompok bisa berasal dari kelas berbeda, jadi yang ditampilkan adalah kelompok yang punya
+     * minimal satu anggota dari kelas itu, ditambah kelompok yang masih kosong (agar "Tambah Kelompok" tetap terlihat).
+     */
+    public DataKelompok kelompok(String nid, String idTugasBesar, String kelas) {
         MataKuliah mk = mkDiampu(nid, idTugasBesar);
+        boolean perKelas = kelas != null && !kelas.isBlank();
+        if (perKelas && !mk.kelas().contains(kelas)) {
+            throw new ApiException(HttpStatus.FORBIDDEN, "Anda tidak mengampu kelas " + kelas + " pada mata kuliah ini.");
+        }
 
         List<String[]> daftar = jdbc.query(
                 "SELECT id_kelompok, nama_kelompok FROM kelompok WHERE id_tugas_besar = ? ORDER BY id_kelompok",
@@ -125,8 +142,9 @@ public class DosenService {
 
         List<Kelompok> hasil = new ArrayList<>();
         for (String[] k : daftar) {
-            hasil.add(new Kelompok(k[0], k[1].replaceFirst("(?i)^kelompok\\s*", ""), k[1],
-                    anggota.getOrDefault(k[0], List.of()), jadwal.get(k[0])));
+            List<Anggota> isi = anggota.getOrDefault(k[0], List.of());
+            if (perKelas && !isi.isEmpty() && isi.stream().noneMatch(a -> kelas.equals(a.kelas()))) continue;
+            hasil.add(new Kelompok(k[0], k[1].replaceFirst("(?i)^kelompok\\s*", ""), k[1], isi, jadwal.get(k[0])));
         }
         return new DataKelompok(idTugasBesar, mk.kuota(), cekDikunci(idTugasBesar), hasil);
     }

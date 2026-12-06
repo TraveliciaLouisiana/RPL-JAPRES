@@ -5,7 +5,7 @@ let sibuk = false; // mencegah tombol ditekan dua kali selama permintaan berjala
 
 async function muat() {
   const c = getCourse();
-  DATA = c ? await api("/dosen/kelompok?tb=" + encodeURIComponent(c.idTugasBesar)) : null;
+  DATA = c ? await api("/dosen/kelompok?tb=" + encodeURIComponent(c.idTugasBesar) + "&kelas=" + encodeURIComponent(getKelas())) : null;
 }
 
 async function muatDanGambar() {
@@ -28,7 +28,7 @@ function render() {
   const terisi = groups.reduce((n, g) => n + g.anggota.length, 0);
 
   const head = `<section class="panel dk-head">
-      <div class="dk-course"><span class="chip"><i class="fa-solid fa-book"></i><span><small>Mata Kuliah</small><b>${esc(courseLabel(c))}</b></span></span>
+      <div class="dk-course"><span class="chip"><i class="fa-solid fa-book"></i><span><small>Mata Kuliah</small><b>${esc(activeLabel())}</b></span></span>
         <div class="dk-info"><span class="status-pill ${locked ? "pill-warn" : "pill-ok"}"><i class="fa-solid ${locked ? "fa-lock" : "fa-lock-open"}"></i> ${locked ? "Dikunci" : "Pemilihan dibuka"}</span>
           <span class="dk-stat">${groups.length} kelompok · ${terisi} mahasiswa · kuota ${DATA.kuota} per kelompok</span></div></div>
       <div class="dk-actions">

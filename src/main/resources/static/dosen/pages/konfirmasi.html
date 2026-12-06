@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <title>JAPRES | Konfirmasi Kelas (Dosen)</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="stylesheet" href="/common/global.css">
+  <link rel="stylesheet" href="../css/dosen.css">
+  <link rel="stylesheet" href="../css/konfirmasi.css">
+  <script src="/common/api.js" defer></script>
+  <script src="../js/dosen.js" defer></script>
+  <script src="../js/konfirmasi.js" defer></script>
+</head>
+<!-- Halaman penuh TANPA sidebar: muncul setelah login pertama di semester ini. Hanya diisi SEKALI; sesudahnya dosen tidak bisa membukanya lagi. -->
+<body data-page="konfirmasi" class="onboarding">
+  <main class="main-content">
+    <header class="topbar">
+      <div class="ob-brand"><span class="brand-icon"><i class="fa-solid fa-calendar"></i></span> JAPRES</div>
+      <div class="top-actions">
+        <button class="profile-btn" data-action="profile" aria-haspopup="dialog" title="Lihat profil">
+          <span class="avatar-small"><i class="fa-solid fa-user"></i></span>
+          <span class="who"><strong id="profileName">Dosen</strong><small>Dosen</small></span>
+          <i class="fa-solid fa-chevron-down caret"></i>
+        </button>
+        <button class="ghost-btn" data-action="logout" title="Keluar dari akun"><i class="fa-solid fa-right-from-bracket"></i> Log Out</button>
+      </div>
+    </header>
+
+    <!-- Pesan "gagal dimuat" (diisi dosen.js); #pageContent disembunyikan, tidak dihapus -->
+    <div id="pageMessage"></div>
+    <div id="pageContent">
+      <section class="ob-card">
+        <h1 class="ob-title">Konfirmasi kelas yang Anda ajar</h1>
+        <p class="ob-hint" id="hint"></p>
+
+        <!-- Satu dropdown per mata kuliah (diisi konfirmasi.js dari GET /api/dosen/atur) -->
+        <div class="ob-fields" id="fields"></div>
+
+        <div class="ob-actions">
+          <button type="button" class="primary-btn" id="saveBtn">Konfirmasi &amp; Lanjut ke Dasbor</button>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
