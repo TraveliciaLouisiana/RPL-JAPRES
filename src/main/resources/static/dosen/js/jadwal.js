@@ -123,6 +123,9 @@ function renderToolbar() {
   durSel.innerHTML = pilihanDur.map(m =>
     `<option value="${m}" ${m === durasi() ? "selected" : ""}>${m % 60 === 0 ? `${m / 60} jam` : m > 60 ? `${Math.floor(m / 60)} jam ${m % 60} menit` : `${m} menit`}</option>`).join("");
   durSel.disabled = terkunciDur;
+  const hapusBtn = document.getElementById("hapusSemuaBtn");
+  hapusBtn.disabled = !terkunciDur;               // tidak ada jadwal = tidak ada yang dihapus
+  hapusBtn.title = terkunciDur ? `Hapus ${JD.jumlahPresentasi} jadwal presentasi semua kelompok` : "Belum ada jadwal presentasi";
   durSel.title = terkunciDur
     ? `Durasi tidak dapat diubah: sudah ada ${JD.jumlahPresentasi} jadwal presentasi. Hapus jadwal tersebut dulu.`
     : "Durasi presentasi, berlaku untuk semua kelompok";
@@ -373,6 +376,39 @@ async function simpanDurasi(teks) {
   } finally { sibuk = false; }
 }
 
+/* ----- Hapus semua jadwal presentasi (semua kelompok, semua kelas) ----- */
+async function hapusSemua() {
+  const c = getCourse();
+  if (!c || !JD || sibuk || !JD.jumlahPresentasi) return;
+  // Halaman ini hanya memuat kelompok kelas yang dipilih, jadi daftar untuk peringatan diambil untuk semua kelas
+  let daftar = [];
+  try {
+    const semua = await api("/dosen/kelompok?tb=" + encodeURIComponent(c.idTugasBesar));
+    daftar = semua.kelompok.filter(k => k.jadwal).sort((a, b) => Number(a.nomor) - Number(b.nomor));
+  } catch (e) { return tolak("Daftar jadwal gagal dimuat", e.message); }
+  if (!daftar.length) { await muatDanGambar(); return; }
+
+  const terkunci = KEL && KEL.dikunci;
+  dialog({
+    title: `Hapus semua jadwal presentasi ${c.singkatan}?`, ok: `Ya, hapus ${daftar.length} jadwal`, danger: true,
+    body: `<p><b>${daftar.length} jadwal presentasi</b> dari semua kelompok (semua kelas) akan dihapus permanen dan tidak dapat dikembalikan:</p>
+      <ul class="jd-reasons">${daftar.map(k => `<li>Kelompok ${esc(k.nomor)}: ${esc(k.jadwal.tanggal)}, ${esc(k.jadwal.mulai)}–${esc(k.jadwal.selesai)} · R. ${esc(k.jadwal.ruangan)}</li>`).join("")}</ul>
+      <p class="hint warn">Semua kelompok perlu dijadwalkan ulang.${terkunci ? " Kelompok sedang dikunci, jadi mahasiswa akan langsung melihat bahwa jadwalnya belum ditetapkan." : ""}</p>`,
+    onOk: async () => {
+      sibuk = true;
+      try {
+        const res = await api(`/dosen/tugas-besar/${encodeURIComponent(c.idTugasBesar)}/presentasi`, { method: "DELETE" });
+        pick = null;
+        await muat(); render();
+        showToast(`${res.dihapus} jadwal presentasi dihapus`);
+      } catch (e) {
+        try { await muat(); render(); } catch { }
+        tolak("Jadwal tidak dapat dihapus", e.message);
+      } finally { sibuk = false; }
+    }
+  });
+}
+
 /* ----- Popup slot: Edit Slot / Remove Slot ----- */
 function openSlot(p) {
   slotOpen = p;
@@ -419,6 +455,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   document.querySelector(".cal-body").addEventListener("click", klikKalender);
   document.getElementById("setBtn").addEventListener("click", tetapkan);
   document.getElementById("durationSelect").addEventListener("change", e => simpanDurasi(e.target.value));
+  document.getElementById("hapusSemuaBtn").addEventListener("click", hapusSemua);
   document.getElementById("editSlot").addEventListener("click", editSlot);
   document.getElementById("removeSlot").addEventListener("click", removeSlot);
   document.getElementById("groupSelect").addEventListener("change", e => { selGroup = e.target.value; pick = null; muatDanGambar(muatJadwal); });

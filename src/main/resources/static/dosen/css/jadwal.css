@@ -55,10 +55,15 @@
 }
 .icon-btn:hover { background: #dfeaff; }
 
-.jd-decide { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
-.jd-picked { display: flex; flex-direction: column; text-align: right; }
-.jd-picked small { font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
-.jd-picked b { color: var(--blue-dark); font-size: 15.5px; }
+/* Layar sempit: boleh turun baris supaya tidak terpotong */
+@media (max-width: 1100px) {
+  .jd-toolbar { flex-wrap: wrap; }
+  .jd-actions { margin-left: 0; }
+}
+
+.soft-btn.jd-danger { color: var(--danger); background: var(--danger-bg); }
+.soft-btn.jd-danger:hover { background: #fbd9d7; }
+.soft-btn.jd-danger:disabled { opacity: .45; cursor: not-allowed; }
 
 .jd-hint { margin: -4px 0 12px; color: var(--muted); font-size: 14.5px; }
 .jd-hint b { color: var(--ink); }
