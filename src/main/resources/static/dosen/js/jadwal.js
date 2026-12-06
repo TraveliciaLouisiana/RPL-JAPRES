@@ -396,25 +396,47 @@ async function simpanDurasi(c, menit) {
   }
 }
 
-/* ----- Popup slot: Edit Slot / Remove Slot ----- */
-function openSlot(p) {
-  slotOpen = p;
-  const g = groupById(p.idKelompok);
-  const c = getCourse();
-  document.getElementById("slotTime").textContent = `${p.mulai}–${p.selesai}`;
-  document.getElementById("slotTitle").textContent = `${c.singkatan} Presentasi Kelompok ${p.nomor}`;
-  document.getElementById("slotBody").innerHTML =
-    `<p>Tanggal: ${esc(p.hari)}, ${esc(tglPanjang(p.tanggal))}</p><p>Tempat: Ruang ${esc(p.ruangan)}</p>` +
-    (g ? `<p>Anggota: ${g.anggota.length ? g.anggota.map(a => esc(a.nama)).join(", ") : "belum ada"}</p>` : "");
-  openModal("slotModal");
-}
+  /* ----- Popup slot: Edit Slot / Remove Slot ----- */
+  function openSlot(p) {
+    slotOpen = p;
 
-async function editSlot() {
-  const p = slotOpen; closeModal("slotModal"); if (!p) return;
-  selGroup = p.idKelompok; pick = null;
-  await muatDanGambar(muatJadwal);
-  showToast(`Pilih jam baru untuk Kelompok ${p.nomor}`);
-}
+    const g = groupById(p.idKelompok);
+    const c = getCourse();
+
+    document.getElementById("slotTime").textContent =
+      `${p.mulai} - ${p.selesai}`;
+
+    document.getElementById("slotTitle").textContent =
+      `${c.singkatan} - Presentasi Kelompok ${p.nomor}`;
+
+    document.getElementById("slotBody").innerHTML = `
+      <div class="slot-detail-row">
+        <div>
+          <small>Tanggal</small>
+          <p>${esc(p.hari)}, ${esc(tglPanjang(p.tanggal))}</p>
+        </div>
+      </div>
+
+      <div class="slot-detail-row">
+        <div>
+          <small>Tempat</small>
+          <p>Ruang ${esc(p.ruangan)}</p>
+        </div>
+      </div>
+
+      <div class="slot-detail-row">
+        <div>
+          <small>Anggota Kelompok</small>
+          <p>${g && g.anggota.length
+            ? g.anggota.map(a => esc(a.nama)).join(", ")
+            : "Belum ada anggota"}</p>
+        </div>
+      </div>
+    `;
+
+    openModal("slotModal");
+  }
+
 
 function removeSlot() {
   const p = slotOpen; closeModal("slotModal"); if (!p) return;
@@ -442,7 +464,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   document.querySelector(".cal-body").addEventListener("click", klikKalender);
   document.getElementById("setBtn").addEventListener("click", tetapkan);
   document.getElementById("durationBtn").addEventListener("click", ubahDurasi);
-  document.getElementById("editSlot").addEventListener("click", editSlot);
+
   document.getElementById("removeSlot").addEventListener("click", removeSlot);
   document.getElementById("groupSelect").addEventListener("change", e => { selGroup = e.target.value; pick = null; muatDanGambar(muatJadwal); });
   document.getElementById("prevWeek").addEventListener("click", () => { weekRef = geserHari(JD.tanggal[0], -7); pick = null; muatDanGambar(muatJadwal); });

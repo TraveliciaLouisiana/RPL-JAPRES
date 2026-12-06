@@ -207,14 +207,125 @@
   max-width: 380px;
   padding: 14px 16px 16px;
 }
-.slot-modal .modal-close { color: #fff; }
-.slot-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; background: #fff; color: var(--blue-dark); border-radius: 999px; padding: 3px 10px; margin-right: 34px; font-weight: 700; font-size: 13px; }
-.slot-top .ev-badge { margin: 0; padding: 0; background: transparent; }
-.slot-modal h2 { color: #fff; margin: 10px 0 6px; font-size: 20px; }
-#slotBody p { margin: 2px 0; font-size: 14.5px; }
-.slot-actions { display: flex; justify-content: space-between; margin-top: 14px; }
-.slot-btn { border: 0; background: #fff; color: var(--blue-dark); border-radius: 999px; padding: 5px 14px; font-weight: 700; font-size: 13px; }
-.slot-btn:hover { background: #e6f4ff; }
+
+
+/* ===== Popup informasi jadwal presentasi ===== */
+
+.slot-modal {
+  background: var(--blue);
+  color: #fff;
+  width: min(460px, calc(100vw - 32px));
+  max-width: 460px;
+  padding: 22px 24px;
+  border-radius: 18px;
+  box-sizing: border-box;
+}
+
+/* Bagian atas: label dan waktu */
+.slot-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: rgba(255, 255, 255, .16);
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-right: 30px;
+}
+
+.slot-label {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .06em;
+  color: #fff;
+}
+
+.slot-top #slotTime {
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Judul popup */
+.slot-modal h2 {
+  color: #fff;
+  font-size: 23px;
+  line-height: 1.35;
+  font-weight: 800;
+  text-align: center;
+  margin: 20px 0;
+}
+
+/* Informasi tanggal, tempat, anggota */
+.slot-details {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: rgba(255, 255, 255, .12);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.slot-detail-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+}
+
+.slot-detail-row > i {
+  width: 18px;
+  flex-shrink: 0;
+  font-size: 17px;
+  color: #fff;
+  margin-top: 3px;
+}
+
+.slot-detail-row small {
+  display: block;
+  color: rgba(255, 255, 255, .8);
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.slot-detail-row p {
+  color: #fff;
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Tombol hapus jadwal */
+.slot-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 18px;
+}
+
+.slot-btn {
+  border: 0;
+  border-radius: 999px;
+  padding: 9px 18px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.delete-slot-btn {
+  background: #fff;
+  color: #c03939;
+}
+
+.delete-slot-btn:hover {
+  background: #ffe8e8;
+}
+
+.slot-modal .modal-close {
+  color: #fff;
+  font-size: 27px;
+}
+
 
 .jd-reasons { margin: 6px 0 0; padding-left: 20px; color: #3e4856; line-height: 1.6; }
 
