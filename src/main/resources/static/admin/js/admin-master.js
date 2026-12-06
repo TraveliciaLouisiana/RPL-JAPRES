@@ -1,0 +1,216 @@
+/* halaman data master admin
+view = kolom yang tampil di tabel
+form = isian di modal tambah data
+key di form harus sama dengan nama kolom di server */
+
+const JENIS = {
+    "mahasiswa": {
+        label: "Mahasiswa", kunci: "npm",
+        view: [
+            { key: "npm", label: "NPM" },
+            { key: "nama", label: "Nama Mahasiswa" },
+            { key: "email", label: "Email" },
+            { tetap: "Informatika", label: "Program Studi" }, // tabel mahasiswa nggak punya kolom prodi
+        ],
+        form: [
+            { key: "npm", label: "NPM", placeholder: "10 digit angka" },
+            { key: "nama", label: "Nama" },
+            { key: "email", label: "Email", type: "email" },
+            { key: "password", label: "Password", type: "password" },
+            { key: "id_admin", label: "ID Admin", placeholder: "ADM001" },
+        ],
+    },
+    "dosen": {
+        label: "Dosen", kunci: "nid",
+        view: [
+            { key: "nid", label: "NID" },
+            { key: "nama", label: "Nama Dosen" },
+            { key: "email", label: "Email" },
+        ],
+        form: [
+            { key: "nid", label: "NID" },
+            { key: "nama", label: "Nama" },
+            { key: "email", label: "Email", type: "email" },
+            { key: "password", label: "Password", type: "password" },
+            { key: "id_admin", label: "ID Admin", placeholder: "ADM001" },
+        ],
+    },
+    "mata-kuliah": {
+        label: "Mata Kuliah", kunci: "kode_mk",
+        view: [
+            { key: "kode_mk", label: "Kode MK" },
+            { key: "nama_mk", label: "Nama Mata Kuliah" },
+            { key: "sks", label: "SKS" },
+        ],
+        form: [
+            { key: "kode_mk", label: "Kode MK", placeholder: "AIF233101" },
+            { key: "nama_mk", label: "Nama Mata Kuliah" },
+            { key: "sks", label: "SKS", placeholder: "1 sampai 9" },
+        ],
+    },
+    "jadwal-kuliah": {
+        label: "Jadwal Kuliah", kunci: "id_jadwal_kuliah",
+        view: [
+            { key: "id_jadwal_kuliah", label: "ID Jadwal" },
+            { key: "hari", label: "Hari" },
+            { key: "ruangan", label: "Ruangan" },
+            { key: "jam_mulai", label: "Jam Mulai" },
+            { key: "jam_selesai", label: "Jam Selesai" },
+            { key: "id_kelas", label: "ID Kelas" },
+        ],
+        form: [
+            { key: "id_jadwal_kuliah", label: "ID Jadwal", placeholder: "JK025" },
+            { key: "hari", label: "Hari", placeholder: "Senin sampai Jumat" },
+            { key: "ruangan", label: "Ruangan", placeholder: "9211" },
+            { key: "jam_mulai", label: "Jam Mulai", placeholder: "HH:MM" },
+            { key: "jam_selesai", label: "Jam Selesai", placeholder: "HH:MM" },
+            { key: "id_kelas", label: "ID Kelas", placeholder: "AIF233101-A" },
+        ],
+    },
+    "jadwal-ujian": {
+        label: "Jadwal Ujian", kunci: "id_jadwal_ujian",
+        view: [
+            { key: "id_jadwal_ujian", label: "ID Jadwal" },
+            { key: "jenis_ujian", label: "Jenis" },
+            { key: "tanggal_ujian", label: "Tanggal" },
+            { key: "jam_mulai", label: "Jam Mulai" },
+            { key: "jam_selesai", label: "Jam Selesai" },
+            { key: "id_kelas", label: "ID Kelas" },
+        ],
+        form: [
+            { key: "id_jadwal_ujian", label: "ID Jadwal", placeholder: "JU025" },
+            { key: "jenis_ujian", label: "Jenis Ujian", placeholder: "UTS atau UAS" },
+            { key: "tanggal_ujian", label: "Tanggal", placeholder: "DD/MM/YYYY" },
+            { key: "jam_mulai", label: "Jam Mulai", placeholder: "HH:MM" },
+            { key: "jam_selesai", label: "Jam Selesai", placeholder: "HH:MM" },
+            { key: "id_kelas", label: "ID Kelas", placeholder: "AIF233101-A" },
+        ],
+    },
+};
+
+let jenis = "mahasiswa";
+let daftar = []; // data dari server, dipake buat search
+
+const tabs = document.querySelectorAll(".tab");
+const cari = document.getElementById("searchInput");
+const judul = document.getElementById("masterTitle");
+const thead = document.getElementById("masterHead");
+const tbody = document.getElementById("masterBody");
+const formTambah = document.getElementById("addForm");
+const fieldsWrap = document.getElementById("addFields");
+const formMsg = document.getElementById("addMsg");
+
+/* pilih tab */
+
+tabs.forEach(tab => tab.addEventListener("click", () => {
+    jenis = tab.dataset.jenis;
+    tabs.forEach(t => t.classList.toggle("active", t === tab));
+    cari.value = "";
+    muatData();
+}));
+
+/* ambil dan tampilin data */
+
+async function muatData() {
+    tbody.innerHTML = `<tr><td class="empty-row" colspan="9">Memuat data...</td></tr>`;
+    try {
+        daftar = await api(`/admin/${jenis}`);
+        render();
+    } catch (e) {
+        showToast(e.message);
+    }
+}
+
+// search jalan di browser, nggak perlu nanya server tiap ngetik
+cari.addEventListener("input", render);
+
+function render() {
+    const cfg = JENIS[jenis];
+    const kata = cari.value.trim().toLowerCase();
+    const tampil = daftar.filter(row => Object.values(row).join(" ").toLowerCase().includes(kata));
+
+    judul.textContent = `Data ${cfg.label}`;
+    thead.innerHTML = `<tr>${cfg.view.map(c => `<th>${esc(c.label)}</th>`).join("")}<th></th></tr>`;
+
+    if (!tampil.length) {
+        tbody.innerHTML = `<tr><td class="empty-row" colspan="${cfg.view.length + 1}">Data nggak ketemu.</td></tr>`;
+        return;
+    }
+
+    tbody.innerHTML = tampil.map(row => `
+    <tr>
+    ${cfg.view.map(c => `<td>${esc(c.tetap ?? row[c.key])}</td>`).join("")}
+    <td class="aksi"><button class="link-btn danger-link" type="button" data-hapus="${esc(row[cfg.kunci])}">Hapus</button></td>
+    </tr>`).join("");
+}
+
+/* hapus */
+
+// event delegation: satu listener di tbody, jadi tombol di baris baru juga jalan
+tbody.addEventListener("click", e => {
+    const btn = e.target.closest("[data-hapus]");
+    if (!btn) return;
+
+    const kunci = btn.dataset.hapus;
+    dialog({
+        title: "Hapus data?",
+        body: `<p>Data <b>${esc(kunci)}</b> bakal dihapus dan nggak bisa dikembalikan.</p>`,
+        ok: "Ya, hapus",
+        danger: true,
+        onOk: () => hapusData(kunci),
+    });
+});
+
+async function hapusData(kunci) {
+    try {
+        await api(`/admin/${jenis}/${encodeURIComponent(kunci)}`, { method: "DELETE" });
+        showToast("Data berhasil dihapus");
+        await muatData();
+    } catch (e) {
+        showToast(e.message); // misal: data masih dipake tabel lain
+    }
+}
+
+/* tambah data */
+
+document.getElementById("addBtn").addEventListener("click", () => {
+    const cfg = JENIS[jenis];
+    document.getElementById("addTitle").textContent = `Tambah ${cfg.label}`;
+    formMsg.classList.add("hidden");
+
+    fieldsWrap.innerHTML = cfg.form.map(f => `
+    <label>${esc(f.label)}
+    <input name="${f.key}" type="${f.type || "text"}" placeholder="${esc(f.placeholder || "")}" required>
+    </label>`).join("");
+
+    openModal("addModal");
+});
+
+formTambah.addEventListener("submit", async e => {
+    e.preventDefault();
+
+    const cfg = JENIS[jenis];
+    const data = new FormData(formTambah);
+    const isian = {};
+    cfg.form.forEach(f => (isian[f.key] = String(data.get(f.key) ?? "").trim()));
+
+    try {
+        await api(`/admin/${jenis}`, { method: "POST", body: isian });
+        closeModal("addModal");
+        formTambah.reset();
+        showToast("Data berhasil ditambahkan");
+        await muatData();
+    } catch (err) {
+        formMsg.textContent = err.message; // pesan error ditampilin di dalam modal
+        formMsg.classList.remove("hidden");
+    }
+});
+
+/* mulai */
+
+async function mulai() {
+    if (!(await cekLogin())) return;
+    muatData();
+}
+
+mulai();
