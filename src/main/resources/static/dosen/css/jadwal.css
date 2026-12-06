@@ -3,20 +3,31 @@
 
 /* Baris atas: pilih kelompok, durasi, minggu | jadwal ditentukan + tombol Tetapkan */
 .jd-toolbar {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 18px;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
   padding: 20px 24px;
   margin-bottom: 14px;
 }
-.jd-controls { display: flex; gap: 18px; flex-wrap: wrap; align-items: flex-end; }
+
+
+.jd-controls {
+  display: flex;
+  gap: 12px;
+  flex-wrap: nowrap;
+  align-items: flex-end;
+  min-width: 0;
+}
+
 .jd-field { display: flex; flex-direction: column; gap: 6px; }
 .jd-field > small { font-size: 13px; color: var(--muted); font-weight: 600; }
 .jd-field > small i { color: var(--blue-dark); }
+
 .jd-field select {
-  min-width: 230px;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
   border: 0;
   background: var(--pale);
   border-radius: 10px;
@@ -24,6 +35,7 @@
   font-weight: 600;
   color: var(--ink);
 }
+
 .jd-duration {
   display: inline-flex;
   align-items: center;
@@ -39,7 +51,33 @@
 }
 .jd-duration:hover { background: #008fc9; }
 .jd-duration i { font-size: 12px; opacity: .85; }
-.jd-week { display: inline-flex; align-items: center; gap: 6px; background: var(--pale); border-radius: 10px; padding: 4px; }
+
+/* Navigasi minggu: panah kiri, tanggal, panah kanan tetap sejajar */
+.jd-week {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  gap: 6px;
+  width: 100%;
+  box-sizing: border-box;
+  background: var(--pale);
+  border-radius: 10px;
+  padding: 4px;
+}
+
+.jd-week b {
+  font-size: 14.5px;
+  padding: 0 6px;
+  white-space: nowrap;
+  flex: 1;
+  text-align: center;
+}
+
+.jd-week .icon-btn {
+  flex-shrink: 0;
+}
+
 .jd-week b { font-size: 14.5px; padding: 0 6px; white-space: nowrap; }
 .icon-btn {
   border: 0;
@@ -51,8 +89,43 @@
 }
 .icon-btn:hover { background: #dfeaff; }
 
-.jd-decide { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
-.jd-picked { display: flex; flex-direction: column; text-align: right; }
+/* Status jadwal dan tombol selalu sejajar */
+/* Status jadwal dan tombol selalu sejajar */
+.jd-decide {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+}
+
+/* Informasi status jadwal */
+.jd-picked {
+  display: flex;
+  flex-direction: column;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+/* Teks status tidak membuat tombol bergeser */
+.jd-picked b {
+  white-space: nowrap;
+  font-size: 14.5px;
+}
+
+/* Tombol tidak mengecil atau turun */
+.jd-decide .primary-btn {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+/* Tombol tidak boleh mengecil atau turun baris */
+.jd-decide .primary-btn {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
 .jd-picked small { font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
 .jd-picked b { color: var(--blue-dark); font-size: 15.5px; }
 
@@ -144,3 +217,28 @@
 .slot-btn:hover { background: #e6f4ff; }
 
 .jd-reasons { margin: 6px 0 0; padding-left: 20px; color: #3e4856; line-height: 1.6; }
+
+/* Filter kalender: checkbox biasa + teks. Tanpa lingkaran warna, dan chip tidak berubah abu-abu saat di-uncheck */
+#filters .filter-chip { gap: 8px; }
+#filters .filter-chip input {
+  position: static;
+  opacity: 1;
+  pointer-events: auto;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--blue);
+  cursor: pointer;
+}
+
+#filters .filter-chip,
+#filters .filter-chip.off {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0;
+  color: var(--ink);
+  opacity: 1;
+  gap: 8px;
+}

@@ -344,10 +344,12 @@ public class DosenService {
 
     /**
      * Semua rentang waktu ketika presentasi kelompok {@code idKelompok} TIDAK boleh dijadwalkan, antara {@code dari} dan {@code sampai}:
-     *  - jadwal mengajar dan mengawas ujian Dosen,
-     *  - kuliah dan ujian setiap anggota kelompok,
+     *  - jadwal mengajar Dosen (mata kuliah LAIN) dan jadwal mengawas ujian Dosen,
+     *  - kuliah (mata kuliah LAIN) dan ujian setiap anggota kelompok,
      *  - presentasi lain: kelompok lain di tugas besar yang sama, presentasi lain Dosen ini,
      *    dan presentasi anggota kelompok di mata kuliah lain.
+     * Jam kuliah mata kuliah tugas besar ini sendiri BOLEH dipakai presentasi (presentasi menggantikan sesi kuliah),
+     * jadi kelas mata kuliah itu tidak dihitung, baik untuk Dosen maupun anggota kelompok.
      * Presentasi kelompok itu sendiri tidak dihitung (supaya "Edit Slot" bisa memindahkannya).
      * Jadwal kuliah (per hari) hanya diambil dari kelas pada {@code semester} tugas besar ini,
      * supaya kelas semester lalu tidak ikut menghalangi.
@@ -364,11 +366,12 @@ public class DosenService {
                 JOIN jadwal_kuliah jk ON jk.id_kelas = k.id_kelas
                 JOIN mata_kuliah mk   ON mk.kode_mk = k.kode_mk
                 WHERE k.nid = ? AND k.semester = ?
+                  AND k.kode_mk <> (SELECT kode_mk FROM tugas_besar WHERE id_tugas_besar = ?)
                 """, rs -> {
             tambahMingguan(hasil, dari, sampai, rs.getString("hari"),
                     rs.getObject("jam_mulai", LocalTime.class), rs.getObject("jam_selesai", LocalTime.class),
                     "jadwal mengajar Anda (" + rs.getString("nama_mk") + " kelas " + rs.getString("nama_kelas") + ")");
-        }, nid, semester);
+        }, nid, semester, idTugasBesar);
 
         // jadwal mengawas ujian Dosen
         jdbc.query("""
@@ -390,11 +393,12 @@ public class DosenService {
                 JOIN jadwal_kuliah jk ON jk.id_kelas = k.id_kelas
                 JOIN mata_kuliah mk   ON mk.kode_mk = k.kode_mk
                 WHERE ak.id_kelompok = ? AND k.semester = ?
+                  AND k.kode_mk <> (SELECT kode_mk FROM tugas_besar WHERE id_tugas_besar = ?)
                 """, rs -> {
             tambahMingguan(hasil, dari, sampai, rs.getString("hari"),
                     rs.getObject("jam_mulai", LocalTime.class), rs.getObject("jam_selesai", LocalTime.class),
                     "kuliah " + rs.getString("nama") + " (" + rs.getString("nama_mk") + ")");
-        }, kel, semester);
+        }, kel, semester, idTugasBesar);
 
         // ujian setiap anggota kelompok
         jdbc.query("""
@@ -461,6 +465,8 @@ public class DosenService {
                 """, Integer.class);
         return String.format("PR%03d", (maks == null ? 0 : maks) + 1);
     }
+
+    // ------------------------------------------------------------------ HELPER
 
     private String tugasBesarDariKelompok(String idKelompok) {
         List<String> tb = jdbc.queryForList("SELECT id_tugas_besar FROM kelompok WHERE id_kelompok = ?", String.class, idKelompok);
