@@ -121,4 +121,46 @@ public class DosenController {
         service.aturKunci(nid(request), idTugasBesar, body.dikunci());
         return ResponseEntity.noContent().build();
     }
+
+    public record KuotaRequest(Integer kuota) {}
+
+    /** Ubah kuota anggota per kelompok: {"kuota": 4}. Tidak boleh kurang dari kelompok terbesar. */
+    @PutMapping("/tugas-besar/{id}/kuota")
+    public ResponseEntity<Void> kuota(@PathVariable("id") String idTugasBesar, @RequestBody KuotaRequest body,
+                                      HttpServletRequest request) {
+        if (body == null || body.kuota() == null) {
+            throw new ApiException(HttpStatus.BAD_REQUEST, "Kuota wajib diisi.");
+        }
+        service.aturKuota(nid(request), idTugasBesar, body.kuota());
+        return ResponseEntity.noContent().build();
+    }
+
+    /** Mahasiswa yang mengambil mata kuliah ini, beserta kelompoknya (untuk "Tambah Anggota"). */
+    @GetMapping("/peserta")
+    public List<Peserta> peserta(@RequestParam("tb") String idTugasBesar, HttpServletRequest request) {
+        return service.peserta(nid(request), idTugasBesar);
+    }
+
+    /** Hapus kelompok beserta keanggotaan dan jadwal presentasinya (hanya sebelum dikunci). */
+    @DeleteMapping("/kelompok/{id}")
+    public ResponseEntity<Void> hapusKelompok(@PathVariable("id") String idKelompok, HttpServletRequest request) {
+        service.hapusKelompok(nid(request), idKelompok);
+        return ResponseEntity.noContent().build();
+    }
+
+    /** Masukkan mahasiswa ke kelompok, atau pindahkan dari kelompok lain (hanya sebelum dikunci, kuota dicek). */
+    @PutMapping("/kelompok/{id}/anggota/{npm}")
+    public ResponseEntity<Void> masukkanAnggota(@PathVariable("id") String idKelompok, @PathVariable("npm") String npm,
+                                                HttpServletRequest request) {
+        service.masukkanAnggota(nid(request), idKelompok, npm);
+        return ResponseEntity.noContent().build();
+    }
+
+    /** Keluarkan mahasiswa dari kelompok (hanya sebelum dikunci). */
+    @DeleteMapping("/kelompok/{id}/anggota/{npm}")
+    public ResponseEntity<Void> keluarkanAnggota(@PathVariable("id") String idKelompok, @PathVariable("npm") String npm,
+                                                 HttpServletRequest request) {
+        service.keluarkanAnggota(nid(request), idKelompok, npm);
+        return ResponseEntity.noContent().build();
+    }
 }
