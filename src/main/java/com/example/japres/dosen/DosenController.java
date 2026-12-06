@@ -104,6 +104,16 @@ public class DosenController {
         return ResponseEntity.noContent().build();
     }
 
+    public record DurasiRequest(int menit) {}
+
+    /** Atur durasi presentasi (berlaku untuk semua kelompok tugas besar ini): {"menit": 30} */
+    @PutMapping("/tugas-besar/{id}/durasi")
+    public ResponseEntity<Void> durasi(@PathVariable("id") String idTugasBesar, @RequestBody DurasiRequest body,
+                                       HttpServletRequest request) {
+        service.aturDurasi(nid(request), idTugasBesar, body.menit());
+        return ResponseEntity.noContent().build();
+    }
+
     /** Kunci / buka kunci kelompok: {"dikunci": true} */
     @PutMapping("/tugas-besar/{id}/kunci")
     public ResponseEntity<Void> kunci(@PathVariable("id") String idTugasBesar, @RequestBody KunciRequest body,

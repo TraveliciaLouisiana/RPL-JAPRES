@@ -25,7 +25,11 @@
   color: var(--ink);
 }
 .jd-duration {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  cursor: pointer;
   background: var(--blue);
   color: #fff;
   border-radius: 10px;
@@ -33,6 +37,8 @@
   font-weight: 700;
   font-size: 15px;
 }
+.jd-duration:hover { background: #008fc9; }
+.jd-duration i { font-size: 12px; opacity: .85; }
 .jd-week { display: inline-flex; align-items: center; gap: 6px; background: var(--pale); border-radius: 10px; padding: 4px; }
 .jd-week b { font-size: 14.5px; padding: 0 6px; white-space: nowrap; }
 .icon-btn {

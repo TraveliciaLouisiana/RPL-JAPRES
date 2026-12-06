@@ -186,6 +186,35 @@ public class DosenService {
         jdbc.update("UPDATE tugas_besar SET dikunci = ? WHERE id_tugas_besar = ?", dikunci, idTugasBesar);
     }
 
+    /**
+     * Mengatur durasi presentasi (menit) untuk SEMUA kelompok pada tugas besar ini.
+     * Jam selesai presentasi yang sudah tersimpan dihitung dari durasi lama, jadi perubahan ditolak (409)
+     * selama masih ada kelompok yang sudah dijadwalkan; hapus dulu lewat "Remove Slot".
+     */
+    @Transactional
+    public void aturDurasi(String nid, String idTugasBesar, int menit) {
+        MataKuliah mk = mkDiampu(nid, idTugasBesar);
+        String tolak = AturanJadwal.cekDurasi(menit);
+        if (tolak != null) {
+            throw new ApiException(HttpStatus.BAD_REQUEST, tolak);
+        }
+        if (menit == mk.durasi()) {
+            return;                                     // tidak ada yang berubah
+        }
+
+        kunciTugasBesar(idTugasBesar);                  // FOR UPDATE: bergantian dengan simpanPresentasi
+        Integer terjadwal = jdbc.queryForObject("""
+                SELECT COUNT(*) FROM presentasi p
+                JOIN kelompok kl ON kl.id_kelompok = p.id_kelompok
+                WHERE kl.id_tugas_besar = ?
+                """, Integer.class, idTugasBesar);
+        if (terjadwal != null && terjadwal > 0) {
+            throw new ApiException(HttpStatus.CONFLICT, terjadwal + " kelompok sudah punya jadwal presentasi dengan durasi "
+                    + mk.durasi() + " menit. Hapus jadwal tersebut dulu (Remove Slot) sebelum mengubah durasi.");
+        }
+        jdbc.update("UPDATE tugas_besar SET durasi_presentasi = ? WHERE id_tugas_besar = ?", menit, idTugasBesar);
+    }
+
     // JADWAL & PENJADWALAN
 
     /**
@@ -432,8 +461,6 @@ public class DosenService {
                 """, Integer.class);
         return String.format("PR%03d", (maks == null ? 0 : maks) + 1);
     }
-
-    // ------------------------------------------------------------------ HELPER
 
     private String tugasBesarDariKelompok(String idKelompok) {
         List<String> tb = jdbc.queryForList("SELECT id_tugas_besar FROM kelompok WHERE id_kelompok = ?", String.class, idKelompok);

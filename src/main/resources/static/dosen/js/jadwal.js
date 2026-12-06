@@ -337,6 +337,37 @@ async function simpan(g, tgl, mulai, ruangan) {
   } finally { sibuk = false; }
 }
 
+/* ----- Atur durasi presentasi (berlaku untuk SEMUA kelompok mata kuliah ini) ----- */
+function ubahDurasi() {
+  const c = getCourse();
+  if (!c || !JD) return;
+  dialog({
+    title: "Atur durasi presentasi",
+    ok: "Simpan",
+    body: `<p>Durasi ini berlaku untuk <b>semua kelompok</b> ${esc(c.singkatan)}.</p>
+      <div class="edit-form"><label>Durasi (menit, kelipatan 5, antara 10 dan 120)
+        <input id="durInput" type="number" min="10" max="120" step="5" value="${durasi()}"></label></div>
+      <p class="hint">Jadwal yang sudah ditetapkan harus dihapus dulu (Remove Slot) sebelum durasi diubah.</p>`,
+    onOk: () => simpanDurasi(c, Number(document.getElementById("durInput").value))
+  });
+  setTimeout(() => document.getElementById("durInput")?.select(), 30);
+}
+
+async function simpanDurasi(c, menit) {
+  if (!Number.isInteger(menit) || menit < 10 || menit > 120 || menit % 5 !== 0)
+    return tolak("Durasi tidak valid", "Isi durasi antara 10 dan 120 menit, dalam kelipatan 5.");
+  if (menit === durasi()) return;
+  try {
+    await api(`/dosen/tugas-besar/${encodeURIComponent(c.idTugasBesar)}/durasi`, { method: "PUT", body: { menit } });
+    pick = null;                       // slot yang sempat dipilih dihitung dari durasi lama
+    await muat(); render();
+    showToast(`Durasi presentasi diubah menjadi ${menit} menit`);
+  } catch (e) {
+    if (e.status === 401) { location.href = LOGIN_URL; return; }
+    tolak("Durasi tidak dapat diubah", e.message);
+  }
+}
+
 /* ----- Popup slot: Edit Slot / Remove Slot ----- */
 function openSlot(p) {
   slotOpen = p;
@@ -382,6 +413,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   document.querySelectorAll("#filters input").forEach(i => i.addEventListener("change", () => { FILTER[i.dataset.filter] = i.checked; applyFilter(); }));
   document.querySelector(".cal-body").addEventListener("click", klikKalender);
   document.getElementById("setBtn").addEventListener("click", tetapkan);
+  document.getElementById("durationBtn").addEventListener("click", ubahDurasi);
   document.getElementById("editSlot").addEventListener("click", editSlot);
   document.getElementById("removeSlot").addEventListener("click", removeSlot);
   document.getElementById("groupSelect").addEventListener("change", e => { selGroup = e.target.value; pick = null; muatDanGambar(muatJadwal); });

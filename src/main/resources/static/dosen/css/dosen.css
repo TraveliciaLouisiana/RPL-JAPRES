@@ -110,3 +110,15 @@
   body.sidebar-collapsed .course-picker-text { display: none; }
   body.sidebar-collapsed .course-picker { justify-content: center; padding: 10px; }
 }
+
+/* ===== Container isi halaman =====
+   Isi halaman dibatasi lebarnya dan diletakkan di tengah area konten (di sebelah sidebar).
+   Tanpa ini, saat zoom browser dikecilkan (Ctrl -) atau layar sangat lebar, isi halaman ikut melebar
+   mengisi seluruh layar sehingga tombol, kolom, dan menu terlihat renggang dan tidak proporsional.
+   Dengan batas 1280px, tata letak tetap sama seperti di layar biasa, hanya ada ruang kosong di kiri-kanan. */
+.main-content > * {
+  width: 100%;
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+}
