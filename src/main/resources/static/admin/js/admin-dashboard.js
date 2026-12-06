@@ -1,6 +1,6 @@
 /* dashboard admin */
 
-// ini card angka dan riwayat import, semuanya dari database
+// card number dan riwayat import, semuanya dari database
 async function mulai() {
     if (!(await cekLogin())) return;
 
@@ -16,7 +16,6 @@ async function mulai() {
     }
 }
 
-// angka di card naik pelan-pelan.
 function naikkanAngka(el, akhir) {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
         el.textContent = akhir;
@@ -28,7 +27,7 @@ function naikkanAngka(el, akhir) {
 
     const frame = now => {
         const t = Math.min((now - awal) / durasi, 1);
-        const ease = 1 - Math.pow(1 - t, 3);   // ease-out: cepat di awal, pelan di akhir
+        const ease = 1 - Math.pow(1 - t, 3);
         el.textContent = Math.round(akhir * ease);
         if (t < 1) requestAnimationFrame(frame);
     };

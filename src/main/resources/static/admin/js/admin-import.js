@@ -1,18 +1,41 @@
 /* halaman import data admin */
 
-// tiap tab punya kolom wajibnya sendiri. nama kolom sama dengan header di template excel.
-// key-nya sama dengan kode di JenisData (server).
 const JENIS = {
-    "mahasiswa": { label: "Data Mahasiswa", kolom: ["NPM", "Nama", "Email", "Password", "ID_Admin"] },
-    "dosen": { label: "Data Dosen", kolom: ["NID", "Nama", "Email", "Password", "ID_Admin"] },
-    "mata-kuliah": { label: "Data Mata Kuliah", kolom: ["Kode_MK", "Nama_MK", "SKS"] },
-    "jadwal-ujian": { label: "Jadwal Ujian", kolom: ["ID_Jadwal_Ujian", "Jenis_Ujian", "Tanggal_Ujian", "Jam_Mulai", "Jam_Selesai", "ID_Kelas"] },
-    "jadwal-kuliah": { label: "Jadwal Kuliah", kolom: ["ID_Jadwal_Kuliah", "Hari", "Ruangan", "Jam_Mulai", "Jam_Selesai", "ID_Kelas"] },
+    "mata-kuliah": {
+        label: "Data Mata Kuliah",
+        kolom: ["Kode_MK", "Nama_MK", "SKS"],
+        contoh: ["AIF233101", "Rekayasa Perangkat Lunak", "3"],
+    },
+    "dosen": {
+        label: "Data Dosen",
+        kolom: ["NID", "Nama", "Email"],
+        contoh: ["NID001", "Dr. Haryanto Wijaya, M.T.", "haryanto.wijaya@unpar.ac.id"],
+    },
+    "kelas": {
+        label: "Data Kelas",
+        kolom: ["Kode_MK", "Nama_Kelas", "Semester"],
+        contoh: ["AIF233101", "A", "Ganjil 2026/2027"],
+    },
+    "mahasiswa": {
+        label: "Data Mahasiswa",
+        kolom: ["NPM", "Nama", "Email", "Kode_MK"],
+        contoh: ["6182401101", "Aditya Pratama", "aditya.pratama@student.unpar.ac.id", "AIF233101"],
+    },
+    "jadwal-kuliah": {
+        label: "Jadwal Kuliah",
+        kolom: ["ID_Jadwal_Kuliah", "Hari", "Ruangan", "Jam_Mulai", "Jam_Selesai", "ID_Kelas"],
+        contoh: ["JK001", "Senin", "9211", "14:50", "16:30", "AIF233101-A"],
+    },
+    "jadwal-ujian": {
+        label: "Jadwal Ujian",
+        kolom: ["ID_Jadwal_Ujian", "Jenis_Ujian", "Tanggal_Ujian", "Jam_Mulai", "Jam_Selesai", "ID_Kelas"],
+        contoh: ["JU001", "UTS", "12/10/2026", "08:00", "10:00", "AIF233101-A"],
+    },
 };
 
-const MAX_BYTES = 10 * 1024 * 1024;   // batas file 10 MB
+const MAX_BYTES = 10 * 1024 * 1024; // batas file 10 MB
 
-let jenis = "mahasiswa";
+let jenis = "mata-kuliah";
 let fileDipilih = null;
 
 const tabs = document.querySelectorAll(".tab");
@@ -28,7 +51,7 @@ const hint = document.getElementById("kolomHint");
 tabs.forEach(tab => tab.addEventListener("click", () => {
     jenis = tab.dataset.jenis;
     tabs.forEach(t => t.classList.toggle("active", t === tab));
-    reset();   // ganti tab = pilihan file dan hasil sebelumnya dihapus
+    reset(); // ganti tab = pilihan file dan hasil sebelumnya dihapus
 }));
 
 /* pilih file */
@@ -61,11 +84,13 @@ function pilihFile(file) {
 
 /* template */
 
-// template cuma isinya baris header. admin tinggal ngisi di bawahnya.
+// sheet "Data" isinya cuma header (ini yang diisi dan diimpor).
+// sheet "Contoh" isinya header plus satu baris contoh, cuma buat dibaca.
 document.getElementById("templateBtn").addEventListener("click", () => {
-    const ws = XLSX.utils.aoa_to_sheet([JENIS[jenis].kolom]);
+    const cfg = JENIS[jenis];
     const wb = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(wb, ws, "Sheet1");
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([cfg.kolom]), "Data");
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([cfg.kolom, cfg.contoh]), "Contoh");
     XLSX.writeFile(wb, `template_${jenis}.xlsx`);
 });
 
@@ -80,7 +105,7 @@ tombolImport.addEventListener("click", async () => {
         const hasil = await api(`/admin/${jenis}/impor`, { method: "POST", body: { rows } });
 
         tampilkanHasil(hasil);
-        if (!hasil.errors.length) clearFile();   // kalau sukses, pilihan file dibersihin
+        if (!hasil.errors.length) clearFile(); // kalau sukses, pilihan file dibersihin
         showToast(hasil.errors.length ? "Import dibatalkan" : "Import selesai");
     } catch (e) {
         tampilkanHasil({ berhasil: 0, duplikat: 0, errors: [e.message] });
@@ -89,7 +114,7 @@ tombolImport.addEventListener("click", async () => {
     }
 });
 
-// baca sheet pertama jadi array of object. nama header diubah ke huruf kecil biar cocok sama database.
+// baca sheet pertama ("Data") jadi array of object. nama header diubah ke huruf kecil biar cocok sama database
 async function bacaExcel(file) {
     const wb = XLSX.read(await file.arrayBuffer(), { type: "array" });
     const aoa = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, raw: false, defval: "" });
@@ -152,7 +177,8 @@ function clearFile() {
 function reset() {
     clearFile();
     hasilPanel.classList.add("hidden");
-    hint.textContent = `Kolom wajib di sheet pertama: ${JENIS[jenis].kolom.join(", ")}`;
+    const cfg = JENIS[jenis];
+    hint.innerHTML = `Kolom wajib: <b>${cfg.kolom.join(", ")}</b><br>Contoh baris: <span class="contoh">${cfg.contoh.join(" | ")}</span>`;
 }
 
 /* mulai */

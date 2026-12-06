@@ -6,23 +6,27 @@ import org.springframework.http.HttpStatus;
 import java.util.List;
 
 /**
- * daftar tabel yang bisa diurus admin.
+ * daftar data yang bisa diurus admin.
  * kode = bagian URL, contoh /api/admin/mata-kuliah
- * kolom = nama kolom di database, sama dengan header excel tapi huruf kecil
+ * kolom = kolom yang ada di template excel (huruf kecil).
+ * id_admin dan password nggak ada di sini, karena diisi otomatis sama server.
  *
- * kenapa pake enum? nama tabel di SQL dibikin dari sini, bukan dari input user.
- * jadi nggak ada celah SQL injection lewat nama tabel.
+ * urutan impor yang aman: mata-kuliah -> dosen -> kelas -> mahasiswa -> jadwal-kuliah -> jadwal-ujian
  */
 public enum JenisData {
 
     MAHASISWA("mahasiswa", "mahasiswa", "npm", "Data Mahasiswa",
-            List.of("npm", "nama", "email", "password", "id_admin")),
+            List.of("npm", "nama", "email", "kode_mk")),
 
     DOSEN("dosen", "dosen", "nid", "Data Dosen",
-            List.of("nid", "nama", "email", "password", "id_admin")),
+            List.of("nid", "nama", "email")),
 
     MATA_KULIAH("mata-kuliah", "mata_kuliah", "kode_mk", "Data Mata Kuliah",
             List.of("kode_mk", "nama_mk", "sks")),
+
+    // id_kelas dibikin otomatis dari kode_mk + nama_kelas, contoh AIF233101-A
+    KELAS("kelas", "kelas", "id_kelas", "Data Kelas",
+            List.of("kode_mk", "nama_kelas", "semester", "nid")),
 
     JADWAL_KULIAH("jadwal-kuliah", "jadwal_kuliah", "id_jadwal_kuliah", "Jadwal Kuliah",
             List.of("id_jadwal_kuliah", "hari", "ruangan", "jam_mulai", "jam_selesai", "id_kelas")),

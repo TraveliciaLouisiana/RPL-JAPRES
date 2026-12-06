@@ -2,8 +2,8 @@ package com.example.japres.admin;
 
 import com.example.japres.admin.AdminModels.HasilImport;
 import com.example.japres.admin.AdminModels.ImportRequest;
-import com.example.japres.admin.AdminModels.Riwayat;
 import com.example.japres.admin.AdminModels.Ringkasan;
+import com.example.japres.admin.AdminModels.Riwayat;
 import com.example.japres.auth.SessionUser;
 import com.example.japres.common.ApiException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -21,7 +21,8 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * semua endpoint halaman admin. setiap method ngecek dulu: harus login sebagai admin.
+ * semua endpoint halaman admin. setiap method ngecek dulu: harus login sebagai
+ * admin.
  */
 @RestController
 @RequestMapping("/api/admin")
@@ -38,6 +39,11 @@ public class AdminController {
         SessionUser.wajib(request, "admin");
     }
 
+    // id admin yang lagi login, dipakai buat ngisi id_admin di data yang dibikin
+    private static String adminId(HttpServletRequest request) {
+        return SessionUser.wajib(request, "admin").id();
+    }
+
     @GetMapping("/ringkasan")
     public Ringkasan ringkasan(HttpServletRequest request) {
         wajibAdmin(request);
@@ -50,7 +56,7 @@ public class AdminController {
         return service.riwayat();
     }
 
-    // GET /api/admin/mahasiswa, /api/admin/dosen, dst
+    // GET /api/admin/mahasiswa, /api/admin/kelas, dst
     @GetMapping("/{jenis}")
     public List<Map<String, Object>> daftar(@PathVariable("jenis") String jenis, HttpServletRequest request) {
         wajibAdmin(request);
@@ -61,8 +67,7 @@ public class AdminController {
     public ResponseEntity<Void> tambah(@PathVariable("jenis") String jenis,
             @RequestBody Map<String, String> isian,
             HttpServletRequest request) {
-        wajibAdmin(request);
-        service.tambah(JenisData.dari(jenis), isian);
+        service.tambah(JenisData.dari(jenis), isian, adminId(request));
         return ResponseEntity.status(HttpStatus.CREATED).build();
     }
 
@@ -79,10 +84,10 @@ public class AdminController {
     public HasilImport impor(@PathVariable("jenis") String jenis,
             @RequestBody ImportRequest body,
             HttpServletRequest request) {
-        wajibAdmin(request);
+        String adminId = adminId(request);
         if (body == null || body.rows() == null || body.rows().isEmpty()) {
             throw new ApiException(HttpStatus.BAD_REQUEST, "file nggak berisi data.");
         }
-        return service.impor(JenisData.dari(jenis), body.rows());
+        return service.impor(JenisData.dari(jenis), body.rows(), adminId);
     }
 }

@@ -1,7 +1,4 @@
-/* halaman data master admin
-view = kolom yang tampil di tabel
-form = isian di modal tambah data
-key di form harus sama dengan nama kolom di server */
+/* halaman data master admin */
 
 const JENIS = {
     "mahasiswa": {
@@ -10,14 +7,14 @@ const JENIS = {
             { key: "npm", label: "NPM" },
             { key: "nama", label: "Nama Mahasiswa" },
             { key: "email", label: "Email" },
-            { tetap: "Informatika", label: "Program Studi" }, // tabel mahasiswa nggak punya kolom prodi
+            { key: "mk_diambil", label: "Mata Kuliah" },
+            { key: "kelas_dipilih", label: "Kelas Dipilih" }, // dari FRS, dipilih mahasiswa sendiri
         ],
         form: [
             { key: "npm", label: "NPM", placeholder: "10 digit angka" },
             { key: "nama", label: "Nama" },
             { key: "email", label: "Email", type: "email" },
-            { key: "password", label: "Password", type: "password" },
-            { key: "id_admin", label: "ID Admin", placeholder: "ADM001" },
+            { key: "kode_mk", label: "Kode Mata Kuliah", placeholder: "AIF233101" },
         ],
     },
     "dosen": {
@@ -31,8 +28,6 @@ const JENIS = {
             { key: "nid", label: "NID" },
             { key: "nama", label: "Nama" },
             { key: "email", label: "Email", type: "email" },
-            { key: "password", label: "Password", type: "password" },
-            { key: "id_admin", label: "ID Admin", placeholder: "ADM001" },
         ],
     },
     "mata-kuliah": {
@@ -46,6 +41,22 @@ const JENIS = {
             { key: "kode_mk", label: "Kode MK", placeholder: "AIF233101" },
             { key: "nama_mk", label: "Nama Mata Kuliah" },
             { key: "sks", label: "SKS", placeholder: "1 sampai 9" },
+        ],
+    },
+    "kelas": {
+        label: "Kelas", kunci: "id_kelas",
+        view: [
+            { key: "id_kelas", label: "ID Kelas" },
+            { key: "kode_mk", label: "Kode MK" },
+            { key: "nama_kelas", label: "Kelas" },
+            { key: "semester", label: "Semester" },
+            { key: "nama_dosen", label: "Dosen Pengampu" },
+        ],
+        form: [
+            { key: "kode_mk", label: "Kode MK", placeholder: "AIF233101" },
+            { key: "nama_kelas", label: "Nama Kelas", placeholder: "A atau B" },
+            { key: "semester", label: "Semester", placeholder: "Ganjil 2026/2027" },
+            { key: "nid", label: "NID Dosen Pengampu", placeholder: "NID001" },
         ],
     },
     "jadwal-kuliah": {
@@ -89,7 +100,7 @@ const JENIS = {
 };
 
 let jenis = "mahasiswa";
-let daftar = []; // data dari server, dipake buat search
+let daftar = []; // data dari server, dipake buat search dan render ulang
 
 const tabs = document.querySelectorAll(".tab");
 const cari = document.getElementById("searchInput");
@@ -109,7 +120,7 @@ tabs.forEach(tab => tab.addEventListener("click", () => {
     muatData();
 }));
 
-/* ambil dan tampilin data */
+/* ambil dan tampilkan data */
 
 async function muatData() {
     tbody.innerHTML = `<tr><td class="empty-row" colspan="9">Memuat data...</td></tr>`;
@@ -139,8 +150,8 @@ function render() {
 
     tbody.innerHTML = tampil.map(row => `
     <tr>
-    ${cfg.view.map(c => `<td>${esc(c.tetap ?? row[c.key])}</td>`).join("")}
-    <td class="aksi"><button class="link-btn danger-link" type="button" data-hapus="${esc(row[cfg.kunci])}">Hapus</button></td>
+        ${cfg.view.map(c => `<td>${esc(row[c.key])}</td>`).join("")}
+        <td class="aksi"><button class="link-btn danger-link" type="button" data-hapus="${esc(row[cfg.kunci])}">Hapus</button></td>
     </tr>`).join("");
 }
 
@@ -180,7 +191,7 @@ document.getElementById("addBtn").addEventListener("click", () => {
 
     fieldsWrap.innerHTML = cfg.form.map(f => `
     <label>${esc(f.label)}
-    <input name="${f.key}" type="${f.type || "text"}" placeholder="${esc(f.placeholder || "")}" required>
+        <input name="${f.key}" type="${f.type || "text"}" placeholder="${esc(f.placeholder || "")}" required>
     </label>`).join("");
 
     openModal("addModal");

@@ -1,60 +1,15 @@
-/* JAPRES: style khusus admin
-sidebar, topbar, tombol dasar, modal, dan toast udah ada di common/global.css.
-file ini cuma nambahin yang belum ada di sana.
+/* style halaman admin */
 
-daftar isi:
-1. judul dan animasi masuk
-2. dashboard (card angka)
-3. tabs
-4. import (dropzone)
-5. data master (search dan form)
-6. laporan import
-7. badge dan tabel
-8. micro interaction
-9. responsive
-*/
-
-
-/* 1. judul */
-
+/* judul besar di atas konten */
 .page-title {
     font-size: 24px;
     font-weight: 700;
     margin: 4px 0 22px;
 }
 
-/* nama admin di pojok kanan atas */
-.who-admin {
-    display: grid;
-    text-align: right;
-    line-height: 1.25;
-}
-
-.who-admin strong {
-    font-size: 15px;
-}
-
-.who-admin small {
-    font-size: 13px;
-    color: var(--muted);
-}
-
-/* elemen naik pelan pas halaman dibuka */
+/* ini buat elemen naik pelan pas halaman dibuka*/
 .reveal {
     animation: naik .4s ease both;
-}
-
-/* kartu dashboard masuknya bergantian, biar nggak barengan */
-.stat-grid .reveal:nth-child(2) {
-    animation-delay: .06s;
-}
-
-.stat-grid .reveal:nth-child(3) {
-    animation-delay: .12s;
-}
-
-.stat-grid .reveal:nth-child(4) {
-    animation-delay: .18s;
 }
 
 @keyframes naik {
@@ -69,48 +24,7 @@ daftar isi:
     }
 }
 
-
-/* 2. dashboard */
-
-/* 4 kartu sejajar. dipake di admin-dashboard.html */
-.stat-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 16px;
-    margin-bottom: 20px;
-}
-
-.stat-card {
-    background: var(--white);
-    border-radius: 16px;
-    padding: 20px 22px;
-    box-shadow: 0 1px 2px #182a4510;
-    display: grid;
-    gap: 8px;
-    transition: transform .2s ease, box-shadow .2s ease;
-}
-
-.stat-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 22px #14243b14;
-}
-
-.stat-label {
-    color: var(--muted);
-    font-size: 14px;
-}
-
-/* angka besar. tabular-nums biar angkanya lurus pas lagi naik */
-.stat-num {
-    font-size: 34px;
-    font-weight: 700;
-    font-variant-numeric: tabular-nums;
-}
-
-
-/* 3. tabs */
-
-/* bar tab. dipake di admin-import dan admin-master */
+/* bar tab, ini dipake di halaman import dan data master */
 .tabs {
     display: flex;
     gap: 4px;
@@ -144,7 +58,7 @@ daftar isi:
     background: var(--pale);
 }
 
-/* garis biru di bawah tab aktif. lebarnya tumbuh dari tengah */
+/* ini buat bikin garis biru di bawah tab yang aktif */
 .tab::after {
     content: "";
     position: absolute;
@@ -162,180 +76,13 @@ daftar isi:
     transform: scaleX(1);
 }
 
-
-/* 4. import (dropzone) */
-
-/* area upload. dipake di admin-import.html */
-.dropzone {
-    border: 2px dashed #cfe0f3;
-    border-radius: 16px;
-    padding: 44px 20px;
-    text-align: center;
-    background: #fbfdff;
-    display: grid;
-    justify-items: center;
-    gap: 12px;
-    transition: border-color .2s ease, background .2s ease, transform .2s ease;
-}
-
-.dropzone p {
-    font-weight: 600;
-    margin: 0;
-}
-
-/* class ini ditambah dan dihapus sama admin-import.js waktu file lewat di atas area */
-.dropzone.dragover {
-    border-color: var(--blue);
-    background: #eef8ff;
-    transform: scale(1.01);
-}
-
-/* nama file yang dipilih, atau teks "Belum ada file dipilih" */
-.file-name {
-    font-size: 14px;
-    color: var(--muted);
-    min-height: 20px;
-}
-
-/* tombol Unduh Template di kiri, Import File di kanan */
-.import-footer {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    margin-top: 18px;
-}
-
-/* tombol Import File nggak aktif sebelum ada file */
-.primary-btn:disabled {
-    opacity: .45;
-    cursor: not-allowed;
-}
-
-
-/*  5. data master (search dan form) */
-
-/* baris search di atas tabel, tombol Tambah Data di kanan */
-.search-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    flex-wrap: wrap;
-    margin-bottom: 16px;
-}
-
-.search-input {
-    width: 300px;
-    max-width: 100%;
-    padding: 11px 14px;
-    border: 1px solid #d5deea;
-    border-radius: 11px;
-    background: #fff;
-    transition: border-color .2s ease, box-shadow .2s ease;
-}
-
-.search-input:focus,
-.edit-form input:focus {
-    outline: none;
-    border-color: var(--blue);
-    box-shadow: 0 0 0 3px #08a8e822;
-}
-
-/* kolom aksi di tiap baris tabel, isinya tombol Hapus */
-.aksi {
-    text-align: right;
-}
-
-.danger-link {
-    color: var(--danger);
-}
-
-/* input di modal tambah data. label-nya udah diatur di global.css (.edit-form label) */
-.edit-form input {
-    width: 100%;
-    padding: 12px;
-    border: 1px solid #d5deea;
-    border-radius: 10px;
-    background: #fff;
-    transition: border-color .2s ease, box-shadow .2s ease;
-}
-
-
-/* 6. laporan import */
-
-/* tiga kartu ringkasan: berhasil, duplikat, gagal */
-.result-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-    margin: 14px 0;
-}
-
-.result-card {
-    border-radius: 12px;
-    padding: 16px;
-    display: grid;
-    gap: 4px;
-}
-
-.result-card small {
-    font-size: 13px;
-}
-
-.result-card strong {
-    font-size: 24px;
-}
-
-.result-card.ok {
-    background: var(--ok-bg);
-    color: var(--ok);
-}
-
-.result-card.warn {
-    background: var(--warn-bg);
-    color: var(--warn);
-}
-
-.result-card.bad {
-    background: var(--danger-bg);
-    color: var(--danger);
-}
-
-.result-note {
-    color: var(--ok);
-    font-weight: 600;
-}
-
-/* kotak merah kalau import dibatalkan. isinya daftar baris yang error */
-.error-box {
-    background: var(--danger-bg);
-    border-radius: 12px;
-    padding: 16px;
-    color: #7a2119;
-}
-
-.error-box p {
-    margin: 0 0 8px;
-}
-
-.error-box ul {
-    max-height: 240px;
-    overflow-y: auto;
-    margin: 0;
-    padding-left: 20px;
-    line-height: 1.7;
-}
-
-
-/* 7. badge dan tabel */
-
+/* ini itu kayak judul kecil di dalem panelnya, contoh "Riwayat Import" */
 .panel h2 {
     font-size: 18px;
     margin-bottom: 16px;
 }
 
-/* status di riwayat import */
+/* ini buat status di riwayat import */
 .badge {
     display: inline-block;
     font-size: 13px;
@@ -354,14 +101,14 @@ daftar isi:
     color: #a4283a;
 }
 
-/* teks "Memuat data..." atau "Data nggak ketemu" */
+/* ini buat kayak "Memuat data..." atau "Data nggak ketemu" */
 .empty-row {
     text-align: center;
     color: var(--muted);
     padding: 24px !important;
 }
 
-/* baris tabel nyala tipis waktu di-hover */
+/* ini biar bikin baris tabel nyala tipis waktu dihover */
 .data-table tbody tr {
     transition: background .15s ease;
 }
@@ -370,12 +117,11 @@ daftar isi:
     background: #f8fbff;
 }
 
-
-/*  8. micro interaction */
-
+/* micro interaction. sengaja cuma di elemen tertentu biar nggak ganggu gaya halaman lain */
 .primary-btn,
 .soft-btn,
-.logout-btn {
+.logout-btn,
+.profile-btn {
     transition: transform .12s ease, background .2s ease, box-shadow .2s ease;
 }
 
@@ -385,7 +131,7 @@ daftar isi:
     transform: scale(.97);
 }
 
-/* menu nyamping dikit waktu di-hover */
+/* menu nyamping geser dikit waktu dihover */
 .nav-link {
     transition: background .2s ease, color .2s ease, transform .2s ease;
 }
@@ -394,7 +140,6 @@ daftar isi:
     transform: translateX(3px);
 }
 
-/* modal muncul dengan sedikit naik dan membesar */
 .modal-backdrop:not(.hidden) .modal {
     animation: muncul .2s ease both;
 }
@@ -411,12 +156,12 @@ daftar isi:
     }
 }
 
-/* toast masuk dari bawah */
+/* ini toast masuk dari bawah */
 .toast:not(.hidden) {
     animation: naik .25s ease both;
 }
 
-/* kalau user minta gerakan dikurangin di pengaturan OS, semua animasi dimatiin */
+/* kalau setting OS minta gerakan dikurangin, semua animasi dimatiin */
 @media (prefers-reduced-motion: reduce) {
 
     *,
@@ -424,29 +169,5 @@ daftar isi:
     *::after {
         animation: none !important;
         transition: none !important;
-    }
-}
-
-
-/* 9. responsive */
-
-@media (max-width: 900px) {
-    .stat-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .result-grid {
-        grid-template-columns: 1fr;
-    }
-}
-
-@media (max-width: 600px) {
-    .search-input {
-        width: 100%;
-    }
-
-    .import-footer {
-        flex-direction: column-reverse;
-        align-items: stretch;
     }
 }
