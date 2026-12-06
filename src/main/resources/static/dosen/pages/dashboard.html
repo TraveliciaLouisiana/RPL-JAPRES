@@ -55,11 +55,12 @@
       <!-- Pilihan kelompok, durasi, minggu, dan tombol Tetapkan -->
       <section class="panel jd-toolbar">
         <div class="jd-controls">
-          <label class="jd-field"><small><i class="fa-solid fa-users"></i> Pilih Kelompok</small>
+          <label class="jd-field"><small>Pilih Kelompok</small>
             <select id="groupSelect" aria-label="Pilih kelompok"></select></label>
-          <div class="jd-field"><small><i class="fa-regular fa-clock"></i> Durasi Presentasi</small>
-            <span class="jd-duration" id="durationText" title="Durasi sama untuk semua kelompok; diatur pada tugas besar">-</span></div>
-          <div class="jd-field"><small><i class="fa-regular fa-calendar"></i> Minggu</small>
+
+          <div class="jd-field"><small>Durasi Presentasi</small>
+            <button type="button" class="jd-duration" id="durationBtn" title="Klik untuk mengubah durasi (berlaku untuk semua kelompok)"><span id="durationText">-</span> <i class="fa-solid fa-pen"></i></button></div>
+          <div class="jd-field"><small>Minggu</small>
             <span class="jd-week">
               <button class="icon-btn" id="prevWeek" type="button" aria-label="Minggu sebelumnya"><i class="fa-solid fa-chevron-left"></i></button>
               <b id="weekText">-</b>
@@ -73,10 +74,10 @@
       </section>
 
       <section class="legend" id="filters" aria-label="Filter kalender">
-        <label class="filter-chip"><input type="checkbox" data-filter="class" checked><i class="dot dot-class"></i><span>Jadwal Kelas</span></label>
-        <label class="filter-chip"><input type="checkbox" data-filter="presentation" checked><i class="dot dot-slot"></i><span>Slot Presentasi</span></label>
-        <label class="filter-chip"><input type="checkbox" data-filter="free" checked><i class="dot dot-free"></i><span>Waktu Kosong (Bisa Dipilih)</span></label>
-        <label class="filter-chip"><input type="checkbox" data-filter="busy" checked><i class="dot dot-busy"></i><span>Ada Mahasiswa Bentrok / Tidak Bisa</span></label>
+        <label class="filter-chip"><input type="checkbox" data-filter="class" checked><span>Jadwal Kelas</span></label>
+        <label class="filter-chip"><input type="checkbox" data-filter="presentation" checked><span>Slot Presentasi</span></label>
+        <label class="filter-chip"><input type="checkbox" data-filter="free" checked><span>Waktu Kosong (Bisa Dipilih)</span></label>
+        <label class="filter-chip"><input type="checkbox" data-filter="busy" checked><span>Ada Mahasiswa Bentrok / Tidak Bisa</span></label>
       </section>
 
       <p class="jd-hint" id="hintText"></p>
@@ -103,19 +104,30 @@
       </section>
     </div>
   </main>
-
-  <!-- Popup slot presentasi (klik salah satu "Kel. N") -->
+  
+  <!-- Popup informasi jadwal presentasi -->
   <div class="modal-backdrop hidden" id="slotModal">
     <div class="modal slot-modal" role="dialog" aria-modal="true" aria-labelledby="slotTitle">
-      <div class="slot-top"><span class="ev-badge">PRESENTASI</span><span id="slotTime"></span></div>
-      <h2 id="slotTitle"></h2>
-      <div id="slotBody"></div>
-      <div class="slot-actions">
-        <button class="slot-btn" id="editSlot" type="button">Edit Slot</button>
-        <button class="slot-btn" id="removeSlot" type="button">Remove Slot</button>
+
+      <div class="slot-top">
+        <span class="slot-label">JADWAL PRESENTASI</span>
+        <span id="slotTime"></span>
       </div>
+
+      <h2 id="slotTitle"></h2>
+
+      <div id="slotBody" class="slot-details"></div>
+
+      <div class="slot-actions">
+        <button class="slot-btn delete-slot-btn" id="removeSlot" type="button">
+          Hapus Jadwal
+        </button>
+      </div>
+
       <button class="modal-close" data-close="slotModal" aria-label="Tutup">×</button>
+
     </div>
   </div>
+
 </body>
 </html>

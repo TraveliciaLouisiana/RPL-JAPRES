@@ -112,7 +112,7 @@ function renderToolbar() {
   const groups = urutKelompok();
   const sel = document.getElementById("groupSelect");
   sel.innerHTML = groups.length
-    ? groups.map(g => `<option value="${esc(g.id)}" ${g.id === selGroup ? "selected" : ""}>Kelompok ${esc(g.nomor)} (${g.anggota.length} Mahasiswa)${g.jadwal ? " ✓" : ""}</option>`).join("")
+    ? groups.map(g => `<option value="${esc(g.id)}" ${g.id === selGroup ? "selected" : ""}>Kelompok ${esc(g.nomor)} (${g.anggota.length} Mahasiswa)</option>`).join("")
     : `<option>Belum ada kelompok</option>`;
   sel.disabled = !groups.length;
 
@@ -120,22 +120,44 @@ function renderToolbar() {
   const senin = JD.tanggal[0], jumat = JD.tanggal[4];
   document.getElementById("weekText").textContent = `${tglPanjang(senin).replace(/ \d{4}$/, "")} – ${tglPanjang(jumat)}`;
 
-  const g = groupById(selGroup);
-  const picked = document.getElementById("pickedText"), btn = document.getElementById("setBtn");
-  if (pick) {
-    picked.textContent = `${NAMA_HARI[pick.day]}, ${fmtMin(pick.start)} – ${fmtMin(pick.start + durasi())}`;
-  } else if (g && g.jadwal) {
-    picked.textContent = `Sudah: ${g.jadwal.tanggal}, ${g.jadwal.mulai} – ${g.jadwal.selesai}`;
+  
+const g = groupById(selGroup);
+const picked = document.getElementById("pickedText");
+const btn = document.getElementById("setBtn");
+
+// Tampilkan informasi jadwal atau waktu yang sedang dipilih
+if (pick) {
+  picked.textContent = `${NAMA_HARI[pick.day]}, ${fmtMin(pick.start)} – ${fmtMin(pick.start + durasi())}`;
+} else if (g && g.jadwal) {
+  picked.textContent = `${g.jadwal.tanggal}, ${g.jadwal.mulai} – ${g.jadwal.selesai}`;
+} else {
+  picked.textContent = "Belum dipilih";
+}
+
+  // Ubah teks tombol sesuai kondisi kelompok
+  if (g && g.jadwal) {
+    btn.textContent = "Ubah";
   } else {
-    picked.textContent = "Belum dipilih";
+    btn.textContent = "Tetapkan Jadwal";
   }
+
+  // Tombol hanya aktif jika dosen sudah memilih waktu
   btn.disabled = !pick || !g;
 
+
   const hint = document.getElementById("hintText");
-  if (!g) hint.innerHTML = `Belum ada kelompok untuk mata kuliah ini. Buat kelompok di halaman <a href="kelompok.html">Informasi Kelompok</a>.`;
-  else if (pick) hint.innerHTML = `Klik <b>Tetapkan Jadwal Presentasi</b> untuk menyimpan, atau klik jam lain untuk mengganti pilihan.`;
-  else if (g.jadwal) hint.innerHTML = `Kelompok ${esc(g.nomor)} sudah dijadwalkan. Klik jam kosong di kalender untuk memindahkan jadwalnya.`;
-  else hint.innerHTML = `Klik jam kosong (putih) di kalender untuk memilih jam mulai presentasi <b>Kelompok ${esc(g.nomor)}</b>. Arsiran biru = ada anggota atau Anda yang tidak bisa.`;
+
+  if (!g) {
+    hint.innerHTML = `Belum ada kelompok untuk mata kuliah ini. Buat kelompok di halaman <a href="kelompok.html">Informasi Kelompok</a>.`;
+  } else if (pick && g.jadwal) {
+    hint.innerHTML = `Klik <b>Ubah Jadwal Presentasi</b> untuk mengganti jadwal lama dengan waktu yang dipilih.`;
+  } else if (pick) {
+    hint.innerHTML = `Klik <b>Tetapkan Jadwal Presentasi</b> untuk menyimpan jadwal kelompok.`;
+  } else if (g.jadwal) {
+    hint.innerHTML = `Kelompok ${esc(g.nomor)} sudah dijadwalkan. Klik jam kosong di kalender untuk memilih jadwal pengganti.`;
+  } else {
+    hint.innerHTML = `Klik jam kosong (putih) di kalender untuk memilih jam mulai presentasi <b>Kelompok ${esc(g.nomor)}</b>. Jam kuliah mata kuliah ini juga boleh dipilih. Arsiran biru = ada anggota atau Anda yang tidak bisa.`;
+  }
 }
 
 function renderCalendar() {
@@ -182,11 +204,8 @@ function renderCalendar() {
     const day = dayIndex(k.tanggal); if (day < 0) return;
     const card = makeCard({ badge: "JADWAL KELAS", time: `${k.mulai}–${k.selesai}`, title: k.mataKuliah, sub: `Kelas ${k.kelas} · Ruang ${k.ruangan}` });
     card.classList.add("event", "class-event", "dosen-class");
-    card.addEventListener("click", e => {
-      e.stopPropagation();
-      dialog({ title: k.mataKuliah, ok: "Tutup", cancel: null,
-        body: `<p><b>Jadwal mengajar Anda</b></p><p>${esc(k.hari)}, ${esc(tglPanjang(k.tanggal))}<br>${esc(k.mulai)}–${esc(k.selesai)} WIB · Ruang ${esc(k.ruangan)} · Kelas ${esc(k.kelas)}</p>` });
-    });
+    // kartu tidak punya aksi klik sendiri: klik di atasnya diteruskan ke kolom hari, jadi jam kuliah juga bisa dipilih
+    card.title = `${k.mataKuliah} · Kelas ${k.kelas} · Ruang ${k.ruangan} · ${k.mulai}–${k.selesai}`;
     place(card, day, toMin(k.mulai), toMin(k.selesai), items);
   });
 
@@ -272,7 +291,6 @@ function applyFilter() {
   toggle(".slot-pill", FILTER.presentation);
   toggle(".busy-block", FILTER.busy);
   document.querySelectorAll(".day-col").forEach(c => c.classList.toggle("free", FILTER.free));
-  document.querySelectorAll("#filters .filter-chip").forEach(l => l.classList.toggle("off", !l.querySelector("input").checked));
 }
 
 /* ----- Memilih slot dengan klik di kalender ----- */
@@ -284,7 +302,7 @@ function alasanBentrok(day, start) {
 
 function klikKalender(e) {
   const col = e.target.closest(".day-col");
-  if (!col || e.target.closest(".event, .slot-pill")) return;
+  if (!col || e.target.closest(".slot-pill")) return;
   const g = groupById(selGroup);
   if (!g) return;
   const day = Number(col.dataset.day);
@@ -311,8 +329,12 @@ function tetapkan() {
   const lama = g.jadwal
     ? `<p class="hint warn">Kelompok ${esc(g.nomor)} sudah punya jadwal <b>${esc(g.jadwal.tanggal)}, ${esc(g.jadwal.mulai)}–${esc(g.jadwal.selesai)}</b>. Jadwal lama akan diganti.</p>` : "";
   dialog({
-    title: `Tetapkan jadwal Kelompok ${g.nomor}?`,
-    ok: g.jadwal ? "Ya, ganti jadwal" : "Tetapkan",
+    title: g.jadwal
+      ? `Ubah jadwal Kelompok ${g.nomor}?`
+      : `Tetapkan jadwal Kelompok ${g.nomor}?`,
+
+    ok: g.jadwal ? "Ya, ubah jadwal" : "Tetapkan",
+
     body: `<p>${esc(NAMA_HARI[pick.day])}, ${esc(tglDmy(tgl))} · ${mulai}–${selesai} WIB (${durasi()} menit)</p>${lama}
       <div class="edit-form"><label>Ruangan (kode, maks. 10 karakter)
         <input id="roomInput" maxlength="10" placeholder="Contoh: 9018" value="${esc(g.jadwal ? g.jadwal.ruangan : "")}"></label></div>`,
@@ -329,7 +351,13 @@ async function simpan(g, tgl, mulai, ruangan) {
     await api(`/dosen/kelompok/${encodeURIComponent(g.id)}/presentasi`, { method: "PUT", body: { tanggal: tgl, mulai, ruangan } });
     pick = null;
     await muat(); render();
-    showToast(`Jadwal Kelompok ${g.nomor} ditetapkan`);
+    
+    if (g.jadwal) {
+      showToast(`Jadwal Kelompok ${g.nomor} berhasil diperbarui`);
+    } else {
+      showToast(`Jadwal Kelompok ${g.nomor} berhasil ditetapkan`);
+    }
+
   } catch (e) {
     // ditolak server (mis. bentrok dengan jadwal yang baru ditambahkan): muat ulang lalu tampilkan alasannya
     try { await muat(); render(); } catch { }
@@ -337,25 +365,78 @@ async function simpan(g, tgl, mulai, ruangan) {
   } finally { sibuk = false; }
 }
 
-/* ----- Popup slot: Edit Slot / Remove Slot ----- */
-function openSlot(p) {
-  slotOpen = p;
-  const g = groupById(p.idKelompok);
+/* ----- Atur durasi presentasi (berlaku untuk SEMUA kelompok mata kuliah ini) ----- */
+function ubahDurasi() {
   const c = getCourse();
-  document.getElementById("slotTime").textContent = `${p.mulai}–${p.selesai}`;
-  document.getElementById("slotTitle").textContent = `${c.singkatan} Presentasi Kelompok ${p.nomor}`;
-  document.getElementById("slotBody").innerHTML =
-    `<p>Tanggal: ${esc(p.hari)}, ${esc(tglPanjang(p.tanggal))}</p><p>Tempat: Ruang ${esc(p.ruangan)}</p>` +
-    (g ? `<p>Anggota: ${g.anggota.length ? g.anggota.map(a => esc(a.nama)).join(", ") : "belum ada"}</p>` : "");
-  openModal("slotModal");
+  if (!c || !JD) return;
+  dialog({
+    title: "Atur durasi presentasi",
+    ok: "Simpan",
+    body: `<p>Durasi ini berlaku untuk <b>semua kelompok</b> ${esc(c.singkatan)}.</p>
+      <div class="edit-form"><label>Durasi (menit, kelipatan 5, antara 10 dan 120)
+        <input id="durInput" type="number" min="10" max="120" step="5" value="${durasi()}"></label></div>
+      <p class="hint">Jadwal yang sudah ditetapkan harus dihapus dulu (Remove Slot) sebelum durasi diubah.</p>`,
+    onOk: () => simpanDurasi(c, Number(document.getElementById("durInput").value))
+  });
+  setTimeout(() => document.getElementById("durInput")?.select(), 30);
 }
 
-async function editSlot() {
-  const p = slotOpen; closeModal("slotModal"); if (!p) return;
-  selGroup = p.idKelompok; pick = null;
-  await muatDanGambar(muatJadwal);
-  showToast(`Pilih jam baru untuk Kelompok ${p.nomor}`);
+async function simpanDurasi(c, menit) {
+  if (!Number.isInteger(menit) || menit < 10 || menit > 120 || menit % 5 !== 0)
+    return tolak("Durasi tidak valid", "Isi durasi antara 10 dan 120 menit, dalam kelipatan 5.");
+  if (menit === durasi()) return;
+  try {
+    await api(`/dosen/tugas-besar/${encodeURIComponent(c.idTugasBesar)}/durasi`, { method: "PUT", body: { menit } });
+    pick = null;                       // slot yang sempat dipilih dihitung dari durasi lama
+    await muat(); render();
+    showToast(`Durasi presentasi diubah menjadi ${menit} menit`);
+  } catch (e) {
+    if (e.status === 401) { location.href = LOGIN_URL; return; }
+    tolak("Durasi tidak dapat diubah", e.message);
+  }
 }
+
+  /* ----- Popup slot: Edit Slot / Remove Slot ----- */
+  function openSlot(p) {
+    slotOpen = p;
+
+    const g = groupById(p.idKelompok);
+    const c = getCourse();
+
+    document.getElementById("slotTime").textContent =
+      `${p.mulai} - ${p.selesai}`;
+
+    document.getElementById("slotTitle").textContent =
+      `${c.singkatan} - Presentasi Kelompok ${p.nomor}`;
+
+    document.getElementById("slotBody").innerHTML = `
+      <div class="slot-detail-row">
+        <div>
+          <small>Tanggal</small>
+          <p>${esc(p.hari)}, ${esc(tglPanjang(p.tanggal))}</p>
+        </div>
+      </div>
+
+      <div class="slot-detail-row">
+        <div>
+          <small>Tempat</small>
+          <p>Ruang ${esc(p.ruangan)}</p>
+        </div>
+      </div>
+
+      <div class="slot-detail-row">
+        <div>
+          <small>Anggota Kelompok</small>
+          <p>${g && g.anggota.length
+            ? g.anggota.map(a => esc(a.nama)).join(", ")
+            : "Belum ada anggota"}</p>
+        </div>
+      </div>
+    `;
+
+    openModal("slotModal");
+  }
+
 
 function removeSlot() {
   const p = slotOpen; closeModal("slotModal"); if (!p) return;
@@ -382,7 +463,8 @@ document.addEventListener("DOMContentLoaded", async () => {
   document.querySelectorAll("#filters input").forEach(i => i.addEventListener("change", () => { FILTER[i.dataset.filter] = i.checked; applyFilter(); }));
   document.querySelector(".cal-body").addEventListener("click", klikKalender);
   document.getElementById("setBtn").addEventListener("click", tetapkan);
-  document.getElementById("editSlot").addEventListener("click", editSlot);
+  document.getElementById("durationBtn").addEventListener("click", ubahDurasi);
+
   document.getElementById("removeSlot").addEventListener("click", removeSlot);
   document.getElementById("groupSelect").addEventListener("change", e => { selGroup = e.target.value; pick = null; muatDanGambar(muatJadwal); });
   document.getElementById("prevWeek").addEventListener("click", () => { weekRef = geserHari(JD.tanggal[0], -7); pick = null; muatDanGambar(muatJadwal); });

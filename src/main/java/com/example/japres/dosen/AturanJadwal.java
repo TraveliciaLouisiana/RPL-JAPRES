@@ -23,6 +23,22 @@ public final class AturanJadwal {
 
     public static final int RUANGAN_MAKS = 10;      // presentasi.ruangan VARCHAR(10)
 
+    // batas durasi presentasi yang boleh diatur dosen (menit)
+    public static final int DURASI_MIN = 10;
+    public static final int DURASI_MAKS = 120;
+    public static final int DURASI_KELIPATAN = 5;
+
+    /** Memeriksa durasi presentasi (menit). Mengembalikan pesan penolakan, atau null bila durasi boleh dipakai. */
+    public static String cekDurasi(int menit) {
+        if (menit < DURASI_MIN || menit > DURASI_MAKS) {
+            return "Durasi presentasi harus antara " + DURASI_MIN + " dan " + DURASI_MAKS + " menit.";
+        }
+        if (menit % DURASI_KELIPATAN != 0) {
+            return "Durasi presentasi harus kelipatan " + DURASI_KELIPATAN + " menit.";
+        }
+        return null;
+    }
+
     private static final String[] HARI = {"Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu", "Minggu"};
 
     /**

@@ -21,6 +21,9 @@ public final class DosenModels {
 
     public record DataKelompok(String idTugasBesar, int kuota, boolean dikunci, List<Kelompok> kelompok) {}
 
+    /** Mahasiswa yang mengambil mata kuliah tugas besar ini (untuk memilih anggota). idKelompok null = belum punya kelompok. */
+    public record Peserta(String npm, String nama, String kelas, String idKelompok, String namaKelompok) {}
+
     // ---------------------------------------------------------------- halaman Jadwal & Penjadwalan
     // Semua tanggal di bawah memakai format ISO (2026-12-09) supaya mudah dipetakan ke kolom kalender.
 
