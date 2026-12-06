@@ -71,9 +71,45 @@
   pointer-events: none;               /* klik tetap sampai ke kolom hari -> muncul alasan bentrok */
 }
 
-/* Kartu jadwal mengajar Dosen: gaya kartu kuliah mahasiswa versi netral */
-.dosen-class { --accent: #3b82c4; z-index: 1; }
-.dosen-class .ev-badge { background: #d7ebff; color: var(--blue-dark); }
+/* =====================================================================
+   KARTU MATA KULIAH: gaya "kaca buram" (frosted) + motif halus
+   - Tiap mata kuliah punya 1 warna  (.subject-color-0 ... 9)  -> hanya mengisi variabel --accent
+   - Tiap mata kuliah punya 1 motif  (.pattern-0 ... 3)        -> garis miring / titik / kotak / garis datar
+   - Warna turunan (latar, motif, tulisan) dihitung otomatis dari --accent memakai color-mix(),
+     jadi untuk menambah warna cukup tambah 1 baris --accent.
+   ===================================================================== */
+.class-event {
+    --glow: radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, var(--accent) 30%, transparent), transparent 62%);  /* pendar lembut di pojok kanan atas */
+    --line: color-mix(in srgb, var(--accent) 22%, transparent);                                                          /* warna motif */
+    color: color-mix(in srgb, var(--accent) 38%, #10203a);                                                               /* tulisan: gelap bernuansa warna */
+    background-color: color-mix(in srgb, var(--accent) 13%, rgba(255, 255, 255, .78));                                   /* latar pastel agak transparan */
+    background-image: var(--glow);
+    border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+    border-left: 4px solid var(--accent);                                                                                /* garis aksen di kiri */
+    -webkit-backdrop-filter: blur(6px) saturate(140%);
+    backdrop-filter: blur(6px) saturate(140%);                                                                           /* efek blur */
+    box-shadow: 0 1px 3px rgba(20, 36, 59, .10)
+}
+.class-event .ev-time { border-bottom-color: color-mix(in srgb, var(--accent) 35%, transparent); font-weight: 700 }
+.class-event .ev-title { color: color-mix(in srgb, var(--accent) 30%, #0b1a30) }
+
+/* Motif (4 jenis) */
+.pattern-0 { background-image: repeating-linear-gradient(135deg, var(--line) 0 2px, transparent 2px 9px), var(--glow) }                      /* garis miring */
+.pattern-1 { background-image: radial-gradient(var(--line) 1.6px, transparent 1.9px), var(--glow); background-size: 10px 10px, auto }        /* titik-titik */
+.pattern-2 { background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px), var(--glow); background-size: 12px 12px, 12px 12px, auto }  /* kotak-kotak */
+.pattern-3 { background-image: repeating-linear-gradient(0deg, var(--line) 0 1px, transparent 1px 7px), var(--glow) }                        /* garis datar */
+
+/* 10 warna aksen (bernuansa biru-cyan sesuai tema JAPRES, ditambah beberapa warna pelengkap) */
+.subject-color-0 { --accent: #0ea5e9 }   /* biru langit */
+.subject-color-1 { --accent: #14b8a6 }   /* toska */
+.subject-color-2 { --accent: #6366f1 }   /* nila */
+.subject-color-3 { --accent: #22a06b }   /* hijau mint */
+.subject-color-4 { --accent: #8b5cf6 }   /* ungu */
+.subject-color-5 { --accent: #f08a4b }   /* persik */
+.subject-color-6 { --accent: #e5628a }   /* mawar */
+.subject-color-7 { --accent: #d4a017 }   /* kuning emas */
+.subject-color-8 { --accent: #64748b }   /* abu kebiruan */
+.subject-color-9 { --accent: #c05ccf }   /* fuchsia */
 
 /* Pil "Kel. N: 10.00 – 10.30" (slot presentasi kelompok) */
 .slot-pill {

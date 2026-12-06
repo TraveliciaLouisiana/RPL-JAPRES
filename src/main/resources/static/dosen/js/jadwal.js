@@ -178,10 +178,14 @@ function renderCalendar() {
   }
 
   // 2) jadwal mengajar Dosen
+  // Warna + motif per mata kuliah, sama dengan halaman Jadwal mahasiswa (mahasiswa/js/jadwal.js susunWarna):
+  // nama mata kuliah diurutkan abjad, lalu diberi .subject-color-N dan .pattern-N dari /mahasiswa/css/jadwal.css
+  const urutMk = [...new Set(JD.kelasDosen.map(k => k.mataKuliah))].sort();
   JD.kelasDosen.forEach(k => {
     const day = dayIndex(k.tanggal); if (day < 0) return;
     const card = makeCard({ badge: "JADWAL KELAS", time: `${k.mulai}–${k.selesai}`, title: k.mataKuliah, sub: `Kelas ${k.kelas} · Ruang ${k.ruangan}` });
-    card.classList.add("event", "class-event", "dosen-class");
+    const i = urutMk.indexOf(k.mataKuliah);
+    card.classList.add("event", "class-event", "dosen-class", `subject-color-${i % 10}`, `pattern-${i % 4}`);
     card.addEventListener("click", e => {
       e.stopPropagation();
       dialog({ title: k.mataKuliah, ok: "Tutup", cancel: null,
