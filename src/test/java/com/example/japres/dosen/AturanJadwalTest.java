@@ -24,6 +24,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  *   C3 selesai tidak setelah mulai?           C4a Sabtu?   C4b Minggu?
  *   C5 for: masih ada sibuk?   C6 tanggal sibuk berbeda?   C7 tumpang tindih?
  *   V(G) = 9 + 1 = 10 jalur independen -> P1..P10.
+ *
+ * cekDurasi: 3 keputusan (E1 durasi < 1?, E2 durasi > 240?, E3 sudah ada presentasi?) -> V(G) = 4, jalur D1..D4.
  */
 class AturanJadwalTest {
 
@@ -131,6 +133,31 @@ class AturanJadwalTest {
                 sibuk(RABU, "10:00", "11:00", "Kuliah A"),
                 sibuk(RABU, "10:20", "10:40", "Presentasi Kelompok 4"));
         assertEquals(3, AturanJadwal.cekSlot(RABU, t("10:00"), t("10:30"), "", s).size());
+    }
+
+    // ================================================================ cekDurasi (V(G) = 4)
+
+    @Test // D1: E1 benar -> 0 menit ditolak (nilai batas: 1 menit boleh, lihat D4)
+    void cekDurasi_nol_ditolak() {
+        assertEquals("Durasi presentasi minimal 1 menit.", AturanJadwal.cekDurasi(0, 0));
+    }
+
+    @Test // D2: E1 salah, E2 benar -> 241 menit ditolak (nilai batas: 240 boleh)
+    void cekDurasi_lebihDari240_ditolak() {
+        assertEquals("Durasi presentasi maksimal 240 menit.", AturanJadwal.cekDurasi(241, 0));
+    }
+
+    @Test // D3: E1 salah, E2 salah, E3 benar -> sudah ada jadwal presentasi: ditolak
+    void cekDurasi_sudahAdaPresentasi_ditolak() {
+        assertEquals("Durasi tidak dapat diubah karena sudah ada 2 jadwal presentasi. Hapus jadwal tersebut terlebih dahulu.",
+                AturanJadwal.cekDurasi(40, 2));
+    }
+
+    @Test // D4: semua salah -> boleh; termasuk nilai batas 1 dan 240 menit, dan durasi bebas seperti 37 menit
+    void cekDurasi_belumAdaPresentasi_boleh() {
+        assertEquals(null, AturanJadwal.cekDurasi(1, 0));
+        assertEquals(null, AturanJadwal.cekDurasi(37, 0));
+        assertEquals(null, AturanJadwal.cekDurasi(240, 0));
     }
 
     // ================================================================ pemetaan hari -> tanggal
