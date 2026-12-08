@@ -1,61 +1,62 @@
-
 <!DOCTYPE html>
 <html lang="id">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Login JAPRES</title>
-        <!-- Font Awesome: sumber ikon mata -->
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-        <link rel="stylesheet" href="/mahasiswa/css/login.css">
-        <link rel="stylesheet" href="/common/motion.css">
-        <script src="/common/api.js" defer></script>
-        <script src="/login/login.js" defer></script>
-    </head>
 
-    <body>
-        <main class="container">
-            <section class="loginBox">
-                <header class="loginHeader">
-                    <div class="logoBG">
-                        <img src="/mahasiswa/images/academic-cap.png" class="logo" alt="Logo">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login JAPRES</title>
+    <!-- Font Awesome: sumber ikon mata -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="/login/login.css">
+    <script src="/common/api.js" defer></script>
+    <script src="/login/login.js" defer></script>
+    <link rel="stylesheet" href="/common/motion.css">
+</head>
+
+<body>
+    <main class="container">
+        <section class="loginBox">
+            <header class="loginHeader">
+                <div class="logoBG">
+                    <img src="/mahasiswa/images/logo.jpeg" class="logo" alt="Logo">
+                </div>
+
+                <h1>JAPRES</h1>
+                <p class="namaJapres">Sistem Penjadwalan Presentasi</p>
+            </header>
+
+            <form id="loginForm">
+                <div class="formField">
+                    <label for="email">Email Universitas</label>
+                    <div class="inputBox">
+                        <img src="/mahasiswa/images/email.png" alt="">
+                        <input type="email" id="email" name="email" placeholder="UNPAR Account" required>
                     </div>
+                </div>
 
-                    <h1>JAPRES</h1>
-                    <p class="namaJapres">Sistem Penjadwalan Presentasi</p>
-                </header>
-
-                <form id="loginForm">
-                    <div class="formField">
-                        <label for="email">Email Universitas</label>
-                        <div class="inputBox">
-                            <img src="/mahasiswa/images/email.png" alt="">
-                            <input type="email" id="email" name="email" placeholder="UNPAR Account" required>
-                        </div>
+                <div class="formField">
+                    <div class="fieldPass">
+                        <label for="password">Kata Sandi</label>
                     </div>
-
-                    <div class="formField">
-                        <div class="fieldPass">
-                            <label for="password">Kata Sandi</label>
-                        </div>
-                        <div class="inputBox">
-                            <img src="/mahasiswa/images/padlock.png" alt="">
-                            <input type="password" id="password" name="password" placeholder="Masukkan kata sandi" required>
-                            <button type="button" class="tombolMata" id="tombolMata" aria-label="Tampilkan kata sandi">
-                                <i class="fa-regular fa-eye" id="ikonMata"></i>
-                            </button>
-                        </div>
+                    <div class="inputBox">
+                        <img src="/mahasiswa/images/padlock.png" alt="">
+                        <input type="password" id="password" name="password" placeholder="Masukkan kata sandi" required>
+                        <button type="button" class="tombolMata" id="tombolMata" aria-label="Tampilkan kata sandi">
+                            <i class="fa-regular fa-eye" id="ikonMata"></i>
+                        </button>
                     </div>
+                </div>
 
-                    <button type="submit" class="submitButton">
-                        Masuk ke JAPRES
-                    </button>
-                </form>
-                
-                <p class="footer">
-                    Portal Resmi Akses Dosen &amp; Mahasiswa
-                </p>
-            </section>
-        </main>
-    </body>
+                <button type="submit" class="submitButton">
+                    Masuk ke JAPRES
+                </button>
+            </form>
+
+            <p class="footer">
+                Portal Resmi Akses Dosen &amp; Mahasiswa
+            </p>
+        </section>
+    </main>
+</body>
+
 </html>

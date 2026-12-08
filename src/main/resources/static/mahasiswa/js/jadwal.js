@@ -34,7 +34,7 @@ function buildTimeAxis() {
   for (let h = START_H; h < END_H; h++) {
     const label = document.createElement("div");
     label.className = "time-label";
-    label.textContent = `${pad(h)}.00`;
+    label.textContent = `${pad(h)}:00`;
     col.appendChild(label);
   }
 }
@@ -48,11 +48,11 @@ function ensureRange(startMin, endMin) {
 }
 
 function susunWarna(daftarJadwal) {
-  [...new Set(daftarJadwal.map(j => j.mataKuliah))].sort().forEach((nama, i) => {
-    WARNA[nama] = `subject-color-${i % PALETTE_COUNT} pattern-${i % PATTERN_COUNT}`;
+  [...new Set(daftarJadwal.map(j => j.mataKuliah))].forEach(nama => {
+    WARNA[nama] = "subject-color-0";
   });
 }
-const warnaMataKuliah = nama => WARNA[nama] || "subject-color-0 pattern-0";
+const warnaMataKuliah = nama => WARNA[nama] || "subject-color-0";
 
 function makeCard({ badge, time, title, place, sub }) {
   const card = document.createElement("button");
