@@ -23,7 +23,7 @@ body {
     box-shadow: 0 4px 15px rgba(11, 28, 48, 0.10);
     border-radius: 14px;
     background-color: #FFFFFF;
-    padding: 40px 26px;
+    padding: 20px 26px 40px;
 }
 
 .loginHeader{
@@ -35,16 +35,16 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    width: 52px;
-    height: 52px;
-    margin: 0 auto 15px;
-    background-color: #EFF4FF;
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 0px;
+    background-color: #ffffff;
     border-radius: 12px;
 }
 
 .logo{
-    width: 32px;
-    height: 32px;
+    width: 80px;
+    height: 80px;
 }
 
 .loginBox h1 {
