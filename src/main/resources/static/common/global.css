@@ -88,7 +88,7 @@ ul {
   flex: none;
   width: 46px;
   height: 46px;
-  background: url("/mahasiswa/images/logo.jpeg") center / contain no-repeat;
+  background: url("/images/logo.jpeg") center / contain no-repeat;
 }
 
 .brand-icon i {
