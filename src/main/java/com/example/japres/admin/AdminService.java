@@ -19,17 +19,17 @@ import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 @Service
 public class AdminService {
 
-    // format yang dipake di excel dan di layar: tanggal DD/MM/YYYY, jam H:mm (07:00 atau 7:00 dua-duanya bisa)
+    // format yang dipake di excel dan di layar: tanggal DD/MM/YYYY, jam H:mm (07:00atau 7:00 dua-duanya bisa)
     private static final DateTimeFormatter TANGGAL = DateTimeFormatter.ofPattern("dd/MM/uuuu");
     private static final DateTimeFormatter JAM = DateTimeFormatter.ofPattern("H:mm");
     private static final DateTimeFormatter JAM_TAMPIL = DateTimeFormatter.ofPattern("HH:mm");
@@ -66,14 +66,15 @@ public class AdminService {
         this.jdbc = jdbc;
     }
 
-    // dashboard
+    // DASHBOARD
 
     public Ringkasan ringkasan() {
         return new Ringkasan(hitung("mahasiswa"), hitung("dosen"), hitung("mata_kuliah"),
                 hitung("jadwal_kuliah") + hitung("jadwal_ujian"));
     }
 
-    // nama tabel di sini dari kode sendiri (bukan input user), jadi aman ditempel ke SQL
+    // nama tabel di sini dari kode sendiri (bukan input user), jadi aman ditempel
+    // ke SQL
     private long hitung(String tabel) {
         Long n = jdbc.queryForObject("SELECT COUNT(*) FROM " + tabel, Long.class);
         return n == null ? 0 : n;
@@ -90,7 +91,7 @@ public class AdminService {
                         rs.getString("status"), rs.getInt("berhasil"), rs.getInt("duplikat")));
     }
 
-    // data master
+    // DATA MASTER
 
     public List<Map<String, Object>> semua(JenisData jenis) {
         return switch (jenis) {
@@ -104,7 +105,8 @@ public class AdminService {
         };
     }
 
-    // ubah satu baris database jadi Map. tanggal dan jam dibikin format yang sama kayak di excel.
+    // ubah satu baris database jadi Map. tanggal dan jam dibikin format yang sama
+    // kayak di excel.
     private static Map<String, Object> baris(ResultSet rs, List<String> kolom) throws SQLException {
         Map<String, Object> hasil = new LinkedHashMap<>();
         for (String k : kolom) {
@@ -128,10 +130,19 @@ public class AdminService {
             throw new ApiException(HttpStatus.BAD_REQUEST, error);
 
         if (sudahAda(jenis, rec)) {
-            throw new ApiException(HttpStatus.CONFLICT, kunciDari(jenis, rec) + " udah ada di sistem.");
+            throw new ApiException(HttpStatus.CONFLICT, pesanDuplikat(jenis, rec));
         }
 
         boolean profilAda = jenis == JenisData.MAHASISWA && adaDi("mahasiswa", "npm", rec.get("npm"));
+
+        // email tidak boleh dipakai akun lain. kalau cuma nambah mata kuliah ke
+        // mahasiswa lama, dilewati
+        if (!profilAda && (jenis == JenisData.MAHASISWA || jenis == JenisData.DOSEN)
+                && adaDi(jenis.tabel(), "email", rec.get("email"))) {
+            throw new ApiException(HttpStatus.CONFLICT,
+                    "email " + rec.get("email") + " sudah dipakai akun lain.");
+        }
+
         try {
             for (Perintah p : siapkan(jenis, rec, adminId, profilAda)) {
                 jdbc.update(p.sql(), p.args());
@@ -140,6 +151,16 @@ public class AdminService {
             throw new ApiException(HttpStatus.CONFLICT,
                     "data nggak bisa disimpan. cek lagi data yang dirujuk (mata kuliah, dosen, kelas, atau admin).");
         }
+    }
+
+    // pesan duplikat yang bisa dibaca orang, bukan kunci internal kayak
+    // 6182401060|AIF233501
+    private static String pesanDuplikat(JenisData jenis, Map<String, String> r) {
+        return switch (jenis) {
+            case MAHASISWA -> "Mahasiswa " + r.get("npm") + " sudah mengambil mata kuliah " + r.get("kode_mk") + ".";
+            case KELAS -> "Kelas " + kunciDari(jenis, r) + " sudah ada.";
+            default -> kunciDari(jenis, r) + " sudah ada di sistem.";
+        };
     }
 
     @Transactional
@@ -153,23 +174,102 @@ public class AdminService {
             if (n == 0)
                 throw new ApiException(HttpStatus.NOT_FOUND, "data " + kunci + " nggak ditemukan.");
         } catch (DataIntegrityViolationException e) {
-            // masih dipake tabel lain (misal mahasiswa yang udah punya FRS, atau kelas yang udah punya jadwal)
+            // masih dipake tabel lain (misal mahasiswa yang udah punya FRS, atau kelas yang
+            // udah punya jadwal)
             throw new ApiException(HttpStatus.CONFLICT,
                     "data " + kunci + " masih dipake data lain, jadi belum bisa dihapus.");
         }
     }
 
-    // import excel
+    // UBAH DATA
+
+    // kolom yang boleh diubah. kolom kunci (NPM, NID, kode MK, id kelas, id jadwal)
+    // tidak pernah diubah.
+    private static List<String> kolomUbah(JenisData jenis) {
+        return switch (jenis) {
+            case MAHASISWA, DOSEN -> List.of("nama", "email");
+            case MATA_KULIAH -> List.of("nama_mk", "sks");
+            case KELAS -> List.of("semester", "nid");
+            case JADWAL_KULIAH -> List.of("hari", "ruangan", "jam_mulai", "jam_selesai", "id_kelas");
+            case JADWAL_UJIAN -> List.of("jenis_ujian", "tanggal_ujian", "jam_mulai", "jam_selesai", "id_kelas");
+        };
+    }
+
+    @Transactional
+    public void ubah(JenisData jenis, String kunci, Map<String, String> isian) {
+        List<String> kolom = kolomUbah(jenis);
+
+        // rec berisi kunci dari URL + kolom yang boleh diubah, lalu dicek dengan aturan
+        // yang sama seperti tambah
+        Map<String, String> rec = new LinkedHashMap<>();
+        rec.put(jenis.kunci(), kunci);
+        for (String k : kolom) {
+            String v = isian.get(k);
+            rec.put(k, v == null ? "" : v.trim());
+        }
+
+        String error = validasiUbah(jenis, rec);
+        if (error != null)
+            throw new ApiException(HttpStatus.BAD_REQUEST, error);
+
+        // email tidak boleh dipakai akun lain (selain dirinya sendiri)
+        if (jenis == JenisData.MAHASISWA || jenis == JenisData.DOSEN) {
+            long dobel = hitungSql("SELECT COUNT(*) FROM " + jenis.tabel()
+                    + " WHERE email = ? AND " + jenis.kunci() + " <> ?", rec.get("email"), kunci);
+            if (dobel > 0) {
+                throw new ApiException(HttpStatus.CONFLICT,
+                        "email " + rec.get("email") + " sudah dipakai akun lain.");
+            }
+        }
+
+        String set = kolom.stream().map(k -> k + " = ?").collect(Collectors.joining(", "));
+        List<Object> args = new ArrayList<>();
+        for (String k : kolom)
+            args.add(konversi(k, rec.get(k)));
+        args.add(kunci);
+
+        try {
+            int n = jdbc.update("UPDATE " + jenis.tabel() + " SET " + set
+                    + " WHERE " + jenis.kunci() + " = ?", args.toArray());
+            if (n == 0)
+                throw new ApiException(HttpStatus.NOT_FOUND, "data " + kunci + " nggak ditemukan.");
+        } catch (DataIntegrityViolationException e) {
+            throw new ApiException(HttpStatus.CONFLICT,
+                    "perubahan nggak bisa disimpan. cek lagi data yang dirujuk (mata kuliah, dosen, kelas).");
+        }
+    }
+
+    private String validasiUbah(JenisData jenis, Map<String, String> r) {
+        for (String k : kolomUbah(jenis)) {
+            if (r.get(k).isEmpty())
+                return "kolom " + k + " nggak boleh kosong.";
+        }
+        return switch (jenis) {
+            case MAHASISWA, DOSEN -> cekDomainEmail(jenis, r.get("email"));
+            case MATA_KULIAH -> {
+                int sks = angka(r.get("sks"));
+                yield (sks < 1 || sks > 9) ? "SKS " + r.get("sks") + " harus angka 1 sampai 9." : null;
+            }
+            case KELAS -> adaDi("dosen", "nid", r.get("nid")) ? null
+                    : "NID " + r.get("nid") + " nggak ditemukan. impor dosen dulu.";
+            default -> validasi(jenis, r); // jadwal: cek penuh seperti saat impor
+        };
+    }
+
+    // IMPOR EXCEL
 
     /**
-     * semua baris dicek dulu. kalau ada satu aja yang salah, nggak ada yang disimpen.
+     * semua baris dicek dulu. kalau ada satu aja yang salah, nggak ada yang
+     * disimpen.
      * baris yang udah ada (atau dobel di file) dilewati sebagai duplikat.
      */
     @Transactional
     public HasilImport impor(JenisData jenis, List<Map<String, String>> baris, String adminId) {
-        // kunci yang udah ada di database, ditarik sekali aja biar nggak query tiap baris
+        // kunci yang udah ada di database, ditarik sekali aja biar nggak query tiap
+        // baris
         Set<String> sudahAda = ambilKunciDb(jenis);
-        // khusus mahasiswa: npm yang udah punya profil, biar mata kuliah tambahan nggak bikin profil dobel
+        // khusus mahasiswa: npm yang udah punya profil, biar mata kuliah tambahan nggak
+        // bikin profil dobel
         Set<String> npmAda = new HashSet<>(jenis == JenisData.MAHASISWA
                 ? jdbc.queryForList("SELECT npm FROM mahasiswa", String.class)
                 : List.of());
@@ -220,7 +320,7 @@ public class AdminService {
         return new HasilImport(berhasil, duplikat, List.of());
     }
 
-    // perintah sql
+    // PERINTAH SQL
 
     // ubah satu baris (yang udah lolos validasi) jadi daftar perintah SQL.
     // di sini id_admin dan password diisi otomatis, bukan dari excel.
@@ -292,7 +392,7 @@ public class AdminService {
                 jenis.label(), status, berhasil, duplikat);
     }
 
-    // validasi
+    // VALIDASI
 
     // cek satu baris. balikin pesan error, atau null kalau udah aman.
     private String validasi(JenisData jenis, Map<String, String> r) {
@@ -305,8 +405,9 @@ public class AdminService {
             case MAHASISWA -> {
                 if (!r.get("npm").matches("\\d{10}"))
                     yield "NPM " + r.get("npm") + " harus 10 digit angka.";
-                if (!isEmail(r.get("email")))
-                    yield "email " + r.get("email") + " nggak valid.";
+                String emailError = cekDomainEmail(jenis, r.get("email"));
+                if (emailError != null)
+                    yield emailError;
                 if (!adaDi("mata_kuliah", "kode_mk", r.get("kode_mk")))
                     yield "kode_mk " + r.get("kode_mk") + " nggak ditemukan. impor mata kuliah dulu.";
                 yield null;
@@ -314,8 +415,9 @@ public class AdminService {
             case DOSEN -> {
                 if (!r.get("nid").matches("[A-Za-z0-9]+"))
                     yield "NID cuma boleh huruf dan angka.";
-                if (!isEmail(r.get("email")))
-                    yield "email " + r.get("email") + " nggak valid.";
+                String emailError = cekDomainEmail(jenis, r.get("email"));
+                if (emailError != null)
+                    yield emailError;
                 yield null;
             }
             case MATA_KULIAH -> {
@@ -352,6 +454,16 @@ public class AdminService {
         };
     }
 
+    // email wajib pakai domain kampus. mahasiswa @student.unpar.ac.id, dosen
+    // @unpar.ac.id
+    private static String cekDomainEmail(JenisData jenis, String email) {
+        String domain = jenis == JenisData.MAHASISWA ? "@student.unpar.ac.id" : "@unpar.ac.id";
+        if (!isEmail(email) || !email.toLowerCase().endsWith(domain)) {
+            return "email " + email + " harus pakai domain " + domain + ".";
+        }
+        return null;
+    }
+
     private String cekJam(String mulai, String selesai) {
         if (!jamValid(mulai) || !jamValid(selesai))
             return "jam harus format HH:MM, contoh 07:00.";
@@ -360,7 +472,7 @@ public class AdminService {
         return null;
     }
 
-    // helper
+    // HELPER
 
     // ambil cuma kolom yang dibutuhkan, rapiin spasi, dan isi "" kalau kolomnya
     // nggak ada
@@ -380,6 +492,16 @@ public class AdminService {
     private long hitungSql(String sql, Object... args) {
         Long n = jdbc.queryForObject(sql, Long.class, args);
         return n == null ? 0 : n;
+    }
+
+    // ubah nilai dari browser ke tipe yang sesuai di database
+    private static Object konversi(String kolom, String nilai) {
+        return switch (kolom) {
+            case "tanggal_ujian" -> tanggal(nilai);
+            case "jam_mulai", "jam_selesai" -> waktu(nilai);
+            case "sks" -> Integer.parseInt(nilai);
+            default -> nilai;
+        };
     }
 
     private static Time waktu(String v) {

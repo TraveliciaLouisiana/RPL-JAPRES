@@ -1,4 +1,7 @@
-/* halaman data master admin */
+/* halaman data master admin
+form  = isian waktu tambah data (key = nama kolom di server)
+ubah  = true berarti kolom ini ikut ada di form Ubah
+   kunci = kolom identitas (NPM, NID, kode MK, id kelas, id jadwal). tidak pernah bisa diubah */
 
 const JENIS = {
     "mahasiswa": {
@@ -8,12 +11,12 @@ const JENIS = {
             { key: "nama", label: "Nama Mahasiswa" },
             { key: "email", label: "Email" },
             { key: "mk_diambil", label: "Mata Kuliah" },
-            { key: "kelas_dipilih", label: "Kelas Dipilih" }, // dari FRS, dipilih mahasiswa sendiri
+            { key: "kelas_dipilih", label: "Kelas Dipilih" },
         ],
         form: [
             { key: "npm", label: "NPM", placeholder: "10 digit angka" },
-            { key: "nama", label: "Nama" },
-            { key: "email", label: "Email", type: "email" },
+            { key: "nama", label: "Nama", ubah: true },
+            { key: "email", label: "Email", type: "email", ubah: true, placeholder: "nama@student.unpar.ac.id" },
             { key: "kode_mk", label: "Kode Mata Kuliah", placeholder: "AIF233101" },
         ],
     },
@@ -26,8 +29,8 @@ const JENIS = {
         ],
         form: [
             { key: "nid", label: "NID" },
-            { key: "nama", label: "Nama" },
-            { key: "email", label: "Email", type: "email" },
+            { key: "nama", label: "Nama", ubah: true },
+            { key: "email", label: "Email", type: "email", ubah: true, placeholder: "nama@unpar.ac.id" },
         ],
     },
     "mata-kuliah": {
@@ -39,8 +42,8 @@ const JENIS = {
         ],
         form: [
             { key: "kode_mk", label: "Kode MK", placeholder: "AIF233101" },
-            { key: "nama_mk", label: "Nama Mata Kuliah" },
-            { key: "sks", label: "SKS", placeholder: "1 sampai 9" },
+            { key: "nama_mk", label: "Nama Mata Kuliah", ubah: true },
+            { key: "sks", label: "SKS", placeholder: "1 sampai 9", ubah: true },
         ],
     },
     "kelas": {
@@ -55,8 +58,8 @@ const JENIS = {
         form: [
             { key: "kode_mk", label: "Kode MK", placeholder: "AIF233101" },
             { key: "nama_kelas", label: "Nama Kelas", placeholder: "A atau B" },
-            { key: "semester", label: "Semester", placeholder: "Ganjil 2026/2027" },
-            { key: "nid", label: "NID Dosen Pengampu", placeholder: "NID001" },
+            { key: "semester", label: "Semester", placeholder: "Ganjil 2026/2027", ubah: true },
+            { key: "nid", label: "NID Dosen Pengampu", placeholder: "NID001", ubah: true },
         ],
     },
     "jadwal-kuliah": {
@@ -71,11 +74,11 @@ const JENIS = {
         ],
         form: [
             { key: "id_jadwal_kuliah", label: "ID Jadwal", placeholder: "JK025" },
-            { key: "hari", label: "Hari", placeholder: "Senin sampai Jumat" },
-            { key: "ruangan", label: "Ruangan", placeholder: "9211" },
-            { key: "jam_mulai", label: "Jam Mulai", placeholder: "HH:MM" },
-            { key: "jam_selesai", label: "Jam Selesai", placeholder: "HH:MM" },
-            { key: "id_kelas", label: "ID Kelas", placeholder: "AIF233101-A" },
+            { key: "hari", label: "Hari", placeholder: "Senin sampai Jumat", ubah: true },
+            { key: "ruangan", label: "Ruangan", placeholder: "9211", ubah: true },
+            { key: "jam_mulai", label: "Jam Mulai", placeholder: "HH:MM", ubah: true },
+            { key: "jam_selesai", label: "Jam Selesai", placeholder: "HH:MM", ubah: true },
+            { key: "id_kelas", label: "ID Kelas", placeholder: "AIF233101-A", ubah: true },
         ],
     },
     "jadwal-ujian": {
@@ -90,17 +93,19 @@ const JENIS = {
         ],
         form: [
             { key: "id_jadwal_ujian", label: "ID Jadwal", placeholder: "JU025" },
-            { key: "jenis_ujian", label: "Jenis Ujian", placeholder: "UTS atau UAS" },
-            { key: "tanggal_ujian", label: "Tanggal", placeholder: "DD/MM/YYYY" },
-            { key: "jam_mulai", label: "Jam Mulai", placeholder: "HH:MM" },
-            { key: "jam_selesai", label: "Jam Selesai", placeholder: "HH:MM" },
-            { key: "id_kelas", label: "ID Kelas", placeholder: "AIF233101-A" },
+            { key: "jenis_ujian", label: "Jenis Ujian", placeholder: "UTS atau UAS", ubah: true },
+            { key: "tanggal_ujian", label: "Tanggal", placeholder: "DD/MM/YYYY", ubah: true },
+            { key: "jam_mulai", label: "Jam Mulai", placeholder: "HH:MM", ubah: true },
+            { key: "jam_selesai", label: "Jam Selesai", placeholder: "HH:MM", ubah: true },
+            { key: "id_kelas", label: "ID Kelas", placeholder: "AIF233101-A", ubah: true },
         ],
     },
 };
 
 let jenis = "mahasiswa";
-let daftar = []; // data dari server, dipake buat search dan render ulang
+let daftar = [];      // data dari server, dipakai buat search dan render ulang
+let mode = "tambah";  // "tambah" atau "ubah"
+let kunciUbah = null; // kunci baris yang sedang diubah
 
 const tabs = document.querySelectorAll(".tab");
 const cari = document.getElementById("searchInput");
@@ -150,26 +155,34 @@ function render() {
 
     tbody.innerHTML = tampil.map(row => `
     <tr>
-        ${cfg.view.map(c => `<td>${esc(row[c.key])}</td>`).join("")}
-        <td class="aksi"><button class="link-btn danger-link" type="button" data-hapus="${esc(row[cfg.kunci])}">Hapus</button></td>
+      ${cfg.view.map(c => `<td>${esc(row[c.key])}</td>`).join("")}
+      <td class="aksi">
+        <button class="link-btn edit-link" type="button" data-ubah="${esc(row[cfg.kunci])}">Ubah</button>
+        <button class="link-btn danger-link" type="button" data-hapus="${esc(row[cfg.kunci])}">Hapus</button>
+      </td>
     </tr>`).join("");
 }
 
-/* hapus */
+/* klik Ubah dan Hapus (satu listener untuk semua baris) */
 
-// event delegation: satu listener di tbody, jadi tombol di baris baru juga jalan
 tbody.addEventListener("click", e => {
-    const btn = e.target.closest("[data-hapus]");
-    if (!btn) return;
+    const ubahBtn = e.target.closest("[data-ubah]");
+    if (ubahBtn) {
+        bukaUbah(ubahBtn.dataset.ubah);
+        return;
+    }
 
-    const kunci = btn.dataset.hapus;
-    dialog({
-        title: "Hapus data?",
-        body: `<p>Data <b>${esc(kunci)}</b> bakal dihapus dan nggak bisa dikembalikan.</p>`,
-        ok: "Ya, hapus",
-        danger: true,
-        onOk: () => hapusData(kunci),
-    });
+    const hapusBtn = e.target.closest("[data-hapus]");
+    if (hapusBtn) {
+        const kunci = hapusBtn.dataset.hapus;
+        dialog({
+            title: "Hapus data?",
+            body: `<p>Data <b>${esc(kunci)}</b> bakal dihapus dan nggak bisa dikembalikan.</p>`,
+            ok: "Ya, hapus",
+            danger: true,
+            onOk: () => hapusData(kunci),
+        });
+    }
 });
 
 async function hapusData(kunci) {
@@ -178,41 +191,70 @@ async function hapusData(kunci) {
         showToast("Data berhasil dihapus");
         await muatData();
     } catch (e) {
-        showToast(e.message); // misal: data masih dipake tabel lain
+        showToast(e.message); // misal: data masih dipakai tabel lain
     }
 }
 
-/* tambah data */
+/* form: tambah dan ubah pakai modal yang sama */
 
+function renderFields(fields, nilai = {}) {
+    fieldsWrap.innerHTML = fields.map(f => `
+    <label>${esc(f.label)}
+      <input name="${f.key}" type="${f.type || "text"}"
+             placeholder="${esc(f.placeholder || "")}"
+             value="${esc(nilai[f.key] ?? "")}" required>
+    </label>`).join("");
+}
+
+// tombol Tambah Data: semua kolom muncul, kosong
 document.getElementById("addBtn").addEventListener("click", () => {
     const cfg = JENIS[jenis];
+    mode = "tambah";
+    kunciUbah = null;
     document.getElementById("addTitle").textContent = `Tambah ${cfg.label}`;
     formMsg.classList.add("hidden");
-
-    fieldsWrap.innerHTML = cfg.form.map(f => `
-    <label>${esc(f.label)}
-        <input name="${f.key}" type="${f.type || "text"}" placeholder="${esc(f.placeholder || "")}" required>
-    </label>`).join("");
-
+    renderFields(cfg.form);
     openModal("addModal");
 });
+
+// tombol Ubah: cuma kolom yang boleh diubah, diisi dari data baris itu
+function bukaUbah(kunci) {
+    const cfg = JENIS[jenis];
+    const baris = daftar.find(r => String(r[cfg.kunci]) === String(kunci));
+    if (!baris) {
+        showToast("Data nggak ditemukan. Muat ulang halaman.");
+        return;
+    }
+    mode = "ubah";
+    kunciUbah = kunci;
+    document.getElementById("addTitle").textContent = `Ubah ${cfg.label}`;
+    formMsg.classList.add("hidden");
+    renderFields(cfg.form.filter(f => f.ubah), baris);
+    openModal("addModal");
+}
 
 formTambah.addEventListener("submit", async e => {
     e.preventDefault();
 
     const cfg = JENIS[jenis];
+    const fields = mode === "ubah" ? cfg.form.filter(f => f.ubah) : cfg.form;
     const data = new FormData(formTambah);
     const isian = {};
-    cfg.form.forEach(f => (isian[f.key] = String(data.get(f.key) ?? "").trim()));
+    fields.forEach(f => (isian[f.key] = String(data.get(f.key) ?? "").trim()));
 
     try {
-        await api(`/admin/${jenis}`, { method: "POST", body: isian });
+        if (mode === "ubah") {
+            await api(`/admin/${jenis}/${encodeURIComponent(kunciUbah)}`, { method: "PUT", body: isian });
+            showToast("Perubahan tersimpan");
+        } else {
+            await api(`/admin/${jenis}`, { method: "POST", body: isian });
+            showToast("Data berhasil ditambahkan");
+        }
         closeModal("addModal");
         formTambah.reset();
-        showToast("Data berhasil ditambahkan");
         await muatData();
     } catch (err) {
-        formMsg.textContent = err.message; // pesan error ditampilin di dalam modal
+        formMsg.textContent = err.message; // pesan error tampil di dalam modal
         formMsg.classList.remove("hidden");
     }
 });
