@@ -1,30 +1,24 @@
-/* style halaman admin */
+/* style bareng halaman admin */
 
-/* judul besar di atas konten */
 .page-title {
     font-size: 24px;
     font-weight: 700;
     margin: 4px 0 22px;
 }
 
-/* ini buat elemen naik pelan pas halaman dibuka*/
-.reveal {
-    animation: naik .4s ease both;
+.panel h2 {
+    font-size: 18px;
+    margin-bottom: 16px;
 }
 
-@keyframes naik {
-    from {
-        opacity: 0;
-        transform: translateY(8px);
-    }
-
-    to {
-        opacity: 1;
-        transform: none;
-    }
+/* teks kosong: "Memuat data..." atau "Data nggak ketemu" */
+.empty-row {
+    text-align: center;
+    color: var(--muted);
+    padding: 24px !important;
 }
 
-/* bar tab, ini dipake di halaman import dan data master */
+/* bar tab. dipakai di halaman import dan data master */
 .tabs {
     display: flex;
     gap: 4px;
@@ -37,7 +31,6 @@
 }
 
 .tab {
-    position: relative;
     border: 0;
     background: transparent;
     padding: 11px 16px;
@@ -45,12 +38,6 @@
     color: var(--muted);
     font-weight: 600;
     white-space: nowrap;
-    transition: color .2s ease, background .2s ease;
-}
-
-.tab:hover {
-    background: #f4f7fd;
-    color: var(--ink);
 }
 
 .tab.active {
@@ -58,7 +45,7 @@
     background: var(--pale);
 }
 
-/* ini buat bikin garis biru di bawah tab yang aktif */
+/* garis biru di bawah tab aktif, lebarnya dikontrol motion.css */
 .tab::after {
     content: "";
     position: absolute;
@@ -69,20 +56,13 @@
     border-radius: 2px;
     background: var(--blue);
     transform: scaleX(0);
-    transition: transform .25s ease;
 }
 
 .tab.active::after {
     transform: scaleX(1);
 }
 
-/* ini itu kayak judul kecil di dalem panelnya, contoh "Riwayat Import" */
-.panel h2 {
-    font-size: 18px;
-    margin-bottom: 16px;
-}
-
-/* ini buat status di riwayat import */
+/* status di riwayat import */
 .badge {
     display: inline-block;
     font-size: 13px;
@@ -101,73 +81,7 @@
     color: #a4283a;
 }
 
-/* ini buat kayak "Memuat data..." atau "Data nggak ketemu" */
-.empty-row {
-    text-align: center;
-    color: var(--muted);
-    padding: 24px !important;
-}
-
-/* ini biar bikin baris tabel nyala tipis waktu dihover */
-.data-table tbody tr {
-    transition: background .15s ease;
-}
-
-.data-table tbody tr:hover {
-    background: #f8fbff;
-}
-
-/* micro interaction. sengaja cuma di elemen tertentu biar nggak ganggu gaya halaman lain */
-.primary-btn,
-.soft-btn,
-.logout-btn,
-.profile-btn {
-    transition: transform .12s ease, background .2s ease, box-shadow .2s ease;
-}
-
-.primary-btn:active:not(:disabled),
-.soft-btn:active,
-.logout-btn:active {
-    transform: scale(.97);
-}
-
-/* menu nyamping geser dikit waktu dihover */
-.nav-link {
-    transition: background .2s ease, color .2s ease, transform .2s ease;
-}
-
-.nav-link:hover {
-    transform: translateX(3px);
-}
-
-.modal-backdrop:not(.hidden) .modal {
-    animation: muncul .2s ease both;
-}
-
-@keyframes muncul {
-    from {
-        opacity: 0;
-        transform: translateY(10px) scale(.98);
-    }
-
-    to {
-        opacity: 1;
-        transform: none;
-    }
-}
-
-/* ini toast masuk dari bawah */
-.toast:not(.hidden) {
-    animation: naik .25s ease both;
-}
-
-/* kalau setting OS minta gerakan dikurangin, semua animasi dimatiin */
-@media (prefers-reduced-motion: reduce) {
-
-    *,
-    *::before,
-    *::after {
-        animation: none !important;
-        transition: none !important;
-    }
+/* kolom aksi di tiap baris tabel */
+.aksi {
+    text-align: right;
 }

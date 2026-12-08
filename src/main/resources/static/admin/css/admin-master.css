@@ -1,6 +1,5 @@
-/* style halaman data master (admin-master.html) */
+/* style buat data master */
 
-/* baris search di atas tabel, tombol Tambah Data di kanan */
 .search-row {
     display: flex;
     justify-content: space-between;
@@ -17,17 +16,9 @@
     border: 1px solid #d5deea;
     border-radius: 11px;
     background: #fff;
-    transition: border-color .2s ease, box-shadow .2s ease;
 }
 
-.search-input:focus,
-.edit-form input:focus {
-    outline: none;
-    border-color: var(--blue);
-    box-shadow: 0 0 0 3px #08a8e822;
-}
-
-/* kolom action di tiap baris tabel, isinya tombol Hapus */
+/* kolom aksi di tiap baris tabel */
 .aksi {
     text-align: right;
 }
@@ -36,12 +27,11 @@
     color: var(--danger);
 }
 
-/* input di modal tambah data. label-nya udah diatur di global.css (.edit-form label) */
+/* input di modal tambah data. label-nya dari global.css (.edit-form label) */
 .edit-form input {
     width: 100%;
     padding: 12px;
     border: 1px solid #d5deea;
     border-radius: 10px;
     background: #fff;
-    transition: border-color .2s ease, box-shadow .2s ease;
 }

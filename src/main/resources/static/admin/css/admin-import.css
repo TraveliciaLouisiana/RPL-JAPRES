@@ -1,19 +1,17 @@
-/* style buat halaman import (admin-import.html) */
+/* style buat halaman import */
 
-/* keterangan urutan impor di atas panel */
 .import-urutan {
     font-weight: 600;
     margin-bottom: 6px;
 }
 
-/* baris contoh isi kolom, pakai font monospace biar keliatan kayak isi excel */
+/* contoh baris isi kolom, font monospace biar kelihatan kayak isi excel */
 .contoh {
     font-family: ui-monospace, Consolas, monospace;
     font-size: 13px;
     color: var(--ink);
 }
 
-/* area upload, ukurannya auto, nggak pakai tinggi yang fix biar nggak kepotong pas zoom */
 .dropzone {
     border: 2px dashed #cfe0f3;
     border-radius: 16px;
@@ -23,7 +21,6 @@
     display: grid;
     justify-items: center;
     gap: 12px;
-    transition: border-color .2s ease, background .2s ease, transform .2s ease;
 }
 
 .dropzone p {
@@ -31,21 +28,21 @@
     margin: 0;
 }
 
-/* class ini ditambah dan dihapus sama admin-import.js waktu file lewat di atas area */
+/* state yang dipasang admin-import.js waktu file di-drag ke atas area */
 .dropzone.dragover {
     border-color: var(--blue);
     background: #eef8ff;
     transform: scale(1.01);
 }
 
-/* nama file yang dipilih, atau teks "Belum ada file dipilih" */
+/* nama file yang dipilih, atau "Belum ada file dipilih" */
 .file-name {
     font-size: 14px;
     color: var(--muted);
     min-height: 20px;
 }
 
-/* tombol Unduh Template di kiri, Import File di kanan */
+/* Unduh Template di kiri, Import File di kanan */
 .import-footer {
     display: flex;
     justify-content: space-between;
@@ -55,13 +52,7 @@
     margin-top: 18px;
 }
 
-/* tombol Import File nggak aktif sebelum ada file */
-.primary-btn:disabled {
-    opacity: .45;
-    cursor: not-allowed;
-}
-
-/* tiga kartu ringkasan hasil import: berhasil, duplikat, gagal */
+/* tiga kartu hasil import */
 .result-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
@@ -104,7 +95,7 @@
     font-weight: 600;
 }
 
-/* kotak merah kalau import dibatalkan. isinya daftar baris yang error */
+/* kotak merah kalau import dibatalkan */
 .error-box {
     background: var(--danger-bg);
     border-radius: 12px;
