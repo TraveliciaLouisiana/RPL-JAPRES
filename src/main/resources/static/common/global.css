@@ -84,14 +84,15 @@ ul {
 }
 
 .brand-icon {
-  display: grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 10px;
-  background: #e8f6ff;
-  color: var(--blue);
-  font-size: 21px
+  display: block;
+  flex: none;
+  width: 46px;
+  height: 46px;
+  background: url("/mahasiswa/images/logo.jpeg") center / contain no-repeat;
+}
+
+.brand-icon i {
+  display: none;
 }
 
 .nav-menu {
@@ -196,10 +197,9 @@ ul {
   gap: 12px;
   font-size: 16px
 }
-
+.course-line .fa-graduation-cap,
 .blue-icon {
-  color: var(--blue);
-  font-size: 22px
+  display: none;
 }
 
 .top-actions {

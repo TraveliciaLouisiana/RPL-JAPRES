@@ -23,7 +23,7 @@
 .jd-field > small i { color: var(--blue-dark); }
 
 /* lebar tetap tiap kontrol */
-.jd-controls > .jd-field:nth-child(1) { width: 190px; }   /* Pilih Kelompok */
+.jd-controls > .jd-field:nth-child(1) { width: 260px; }   /* Pilih Kelompok */
 .jd-controls > .jd-field:nth-child(2) { width: 130px; }   /* Durasi Presentasi */
 .jd-controls > .jd-field:nth-child(3) { width: 330px; }   /* Minggu */
 
@@ -45,6 +45,12 @@
   font-weight: 600;
   color: var(--ink);
   text-overflow: ellipsis;
+}
+
+.jd-field select option {
+  font-size: 14px;
+  font-weight: 500;
+  padding: 6px 10px;
 }
 
 .jd-duration {
