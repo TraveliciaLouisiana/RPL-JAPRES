@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
   <title>JAPRES | Jadwal Perkuliahan</title>
   <meta charset="UTF-8">
@@ -14,11 +15,13 @@
   <script src="/common/global.js" defer></script>
   <script src="../js/jadwal.js" defer></script>
 </head>
-<body data-page="jadwal">
+
+<body data-page="jadwal" class="mhs-page">
   <aside class="sidebar">
     <a class="brand" href="jadwal.html"><span class="brand-icon"><i class="fa-solid fa-calendar"></i></span> JAPRES</a>
     <nav class="nav-menu">
-      <a class="nav-link active" href="jadwal.html"><span><i class="fa-regular fa-calendar-days"></i></span> Jadwal Perkuliahan</a>
+      <a class="nav-link active" href="jadwal.html"><span><i class="fa-regular fa-calendar-days"></i></span> Jadwal
+        Perkuliahan</a>
       <a class="nav-link " href="daftarkuliah.html"><span><i class="fa-solid fa-book"></i></span> Daftar Kuliah</a>
       <a class="nav-link " href="kelompok.html"><span><i class="fa-solid fa-users"></i></span> Informasi Kelompok</a>
     </nav>
@@ -31,9 +34,10 @@
   </aside>
   <main class="main-content">
     <header class="topbar">
-      <div class="course-line"><span class="blue-icon"><i class="fa-solid fa-graduation-cap"></i></span><span id="courseText"></span></div>
+      <div class="course-line"><span class="blue-icon"><i class="fa-solid fa-graduation-cap"></i></span><span
+          id="courseText"></span></div>
       <div class="top-actions">
-        <button class="primary-btn" id="newScheduleBtn"><i class="fa-solid fa-plus"></i> New Schedule</button>
+        <button class="primary-btn" id="newScheduleBtn"><i class="fa-solid fa-plus"></i> Tambah Kegiatan</button>
         <button class="profile-btn" data-action="profile" aria-haspopup="dialog" title="Lihat profil">
           <span class="avatar-small"><i class="fa-solid fa-user"></i></span>
           <span class="who"><strong>Vivian Kimora</strong><small>Mahasiswa</small></span>
@@ -42,19 +46,38 @@
       </div>
     </header>
 
-    <!-- Info jadwal presentasi -->
+    <!-- Filter kalender Mahasiswa -->
     <section class="legend" id="filters" aria-label="Filter kalender">
-      <label class="filter-chip"><input type="checkbox" data-filter="class" checked><i class="dot dot-class"></i><span>Kuliah Pribadi</span></label>
-      <label class="filter-chip"><input type="checkbox" data-filter="presentation" checked><i class="dot dot-presentation"></i><span>Jadwal Presentasi Kelompok</span></label>
-      <label class="filter-chip"><input type="checkbox" data-filter="extra" checked><i class="dot dot-extra"></i><span>Kegiatan Tambahan</span></label>
-      <label class="filter-chip"><input type="checkbox" data-filter="free" checked><i class="dot dot-free"></i><span>Slot Kosong</span></label>
-      <button class="link-btn hidden" id="resetFilter" type="button">Tampilkan semua</button>
+
+      <label class="filter-chip">
+        <input type="checkbox" data-filter="class" checked>
+        <span>Kuliah Pribadi</span>
+      </label>
+
+      <label class="filter-chip">
+        <input type="checkbox" data-filter="presentation" checked>
+        <span>Jadwal Presentasi Kelompok</span>
+      </label>
+
+      <label class="filter-chip">
+        <input type="checkbox" data-filter="extra" checked>
+        <span>Kegiatan Tambahan</span>
+      </label>
+
+      <label class="filter-chip">
+        <input type="checkbox" data-filter="free" checked>
+        <span>Slot Kosong</span>
+      </label>
+
+      <button class="link-btn hidden" id="resetFilter" type="button">
+        Tampilkan semua
+      </button>
     </section>
 
     <section class="calendar-wrap">
       <div class="calendar" id="calendar">
         <div class="cal-row cal-head-row">
-          <div class="calendar-head time-head">WAKTU</div>
+          <div class="calendar-head time-head">Waktu</div>
           <div class="calendar-head" data-day="Senin">SENIN<small>14 Desember</small></div>
           <div class="calendar-head" data-day="Selasa">SELASA<small>15 Desember</small></div>
           <div class="calendar-head" data-day="Rabu">RABU<small>16 Desember</small></div>
@@ -85,13 +108,22 @@
     <form class="modal form-modal" id="scheduleForm">
       <button type="button" class="modal-close" data-close="newScheduleModal" aria-label="Tutup">×</button>
       <h2>Tambah Kegiatan</h2>
-      <p class="hint">Kegiatan pribadi ini hanya tampil di kalender Anda dan tidak mengubah jadwal presentasi dari Dosen.</p>
+      <p class="hint">Kegiatan pribadi ini hanya tampil di kalender Anda dan tidak mengubah jadwal presentasi dari
+        Dosen.</p>
       <label>Nama kegiatan<input name="title" required placeholder="Contoh: Rapat kelompok"></label>
-      <label>Hari<select name="day"><option>Senin</option><option>Selasa</option><option>Rabu</option><option>Kamis</option><option>Jumat</option></select></label>
-      <label>Waktu<input name="time" required placeholder="10:30–11:00" pattern="\d{1,2}[.:]\d{2}\s*[–\-]\s*\d{1,2}[.:]\d{2}" title="Format: 10:30–11:00"></label>
+      <label>Hari<select name="day">
+          <option>Senin</option>
+          <option>Selasa</option>
+          <option>Rabu</option>
+          <option>Kamis</option>
+          <option>Jumat</option>
+        </select></label>
+      <label>Waktu<input name="time" required placeholder="10:30–11:00"
+          pattern="\d{1,2}[.:]\d{2}\s*[–\-]\s*\d{1,2}[.:]\d{2}" title="Format: 10:30–11:00"></label>
       <label>Keterangan<input name="note" placeholder="Contoh: Luring"></label>
       <button class="primary-btn" type="submit">Simpan Kegiatan</button>
     </form>
   </div>
 </body>
+
 </html>
