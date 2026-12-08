@@ -109,3 +109,40 @@ WARNING: Unmatched cancel notification for request id 81
 2026.11.29 15:19:24 WARN  no build target for: D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java
 2026.11.29 15:19:24 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
 2026.11.29 15:19:25 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\portal\PortalService.java. Using fallback presentation compiler.
+2026.12.08 17:46:22 INFO  Started: Metals version 1.6.9 in folders 'D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES' for client Visual Studio Code 1.149.0.
+2026.12.08 17:46:22 INFO  Memory monitor started
+2026.12.08 17:46:27 WARN  Using H2 2.5.250 which is newer than the version Flyway has been verified with. The latest verified version of H2 is 2.3.232.
+2026.12.08 17:48:55 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\JapresApplication.java. Using fallback presentation compiler.
+2026.12.08 17:49:52 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\auth\AuthController.java. Using fallback presentation compiler.
+2026.12.08 17:49:54 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\auth\AuthController.java. Using fallback presentation compiler.
+Dec 08, 2026 5:49:54 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 1
+2026.12.08 17:49:54 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\auth\AuthController.java. Using fallback presentation compiler.
+Dec 08, 2026 5:49:54 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 4
+Dec 08, 2026 5:49:54 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 2
+2026.12.08 17:49:54 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\auth\SessionUser.java. Using fallback presentation compiler.
+Dec 08, 2026 5:49:54 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 6
+2026.12.08 17:49:54 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\auth\SessionUser.java. Using fallback presentation compiler.
+2026.12.08 17:49:54 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\auth\SessionUser.java. Using fallback presentation compiler.
+2026.12.08 17:52:53 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\auth\AuthController.java. Using fallback presentation compiler.
+2026.12.08 17:52:54 INFO  no build target found for D:\Data\Life\UNPAR\SEM 7\RPL\RPL-JAPRES\src\main\java\com\example\japres\auth\SessionUser.java. Using fallback presentation compiler.
+2026.12.08 18:08:51 INFO  Shutting down server
+2026.12.08 18:08:51 INFO  Memory monitor stopped
+2026.12.08 18:08:51 INFO  shutting down Metals
+2026.12.08 18:08:51 INFO  Exiting server
+2026.12.08 18:08:51 ERROR Unexpected error initializing server: 
+org.eclipse.lsp4j.jsonrpc.ResponseErrorException: Request window/showMessageRequest failed with message: Canceled
+	at org.eclipse.lsp4j.jsonrpc.RemoteEndpoint.handleResponse(RemoteEndpoint.java:214)
+	at org.eclipse.lsp4j.jsonrpc.RemoteEndpoint.consume(RemoteEndpoint.java:198)
+	at org.eclipse.lsp4j.jsonrpc.json.StreamMessageProducer.handleMessage(StreamMessageProducer.java:189)
+	at org.eclipse.lsp4j.jsonrpc.json.StreamMessageProducer.listen(StreamMessageProducer.java:97)
+	at org.eclipse.lsp4j.jsonrpc.json.ConcurrentMessageProcessor.run(ConcurrentMessageProcessor.java:97)
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:572)
+	at java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.lang.Thread.run(Thread.java:1583)
+

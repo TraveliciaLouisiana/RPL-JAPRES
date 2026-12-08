@@ -25,13 +25,15 @@
                 <p class="namaJapres">Sistem Penjadwalan Presentasi</p>
             </header>
 
-            <form id="loginForm">
+            <form id="loginForm" novalidate>
                 <div class="formField">
                     <label for="email">Email Universitas</label>
-                    <div class="inputBox">
+                    <div class="inputBox" id="kotakEmail">
                         <img src="/mahasiswa/images/email.png" alt="">
-                        <input type="email" id="email" name="email" placeholder="UNPAR Account" required>
+                        <input type="email" id="email" name="email" placeholder="Akun UNPAR" required>
+                        <i class="fa-solid fa-circle-exclamation ikonError"></i>
                     </div>
+                    <p class="pesanError" id="pesanEmail" hidden></p>
                 </div>
 
                 <div class="formField">
@@ -45,6 +47,7 @@
                             <i class="fa-regular fa-eye" id="ikonMata"></i>
                         </button>
                     </div>
+                    <p class="pesanError" id="pesanLogin" hidden></p>
                 </div>
 
                 <button type="submit" class="submitButton">
