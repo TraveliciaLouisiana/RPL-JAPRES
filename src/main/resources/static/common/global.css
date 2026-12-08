@@ -813,19 +813,19 @@ td.ok {
 
   /* Lebar sidebar mengecil */
   body.sidebar-collapsed .sidebar {
-    width: 84px;
+    width: 116px;
     padding: 26px 12px;
   }
 
   /* Konten utama mengikuti lebar sidebar */
   body.sidebar-collapsed .main-content {
-    margin-left: 84px;
+    margin-left: 116px;
   }
 
   /* Sembunyikan tulisan JAPRES, pertahankan logo */
   body.sidebar-collapsed .brand {
     font-size: 0;
-    justify-content: center;
+    justify-content: flex-start;
     padding: 0;
   }
 
@@ -855,7 +855,7 @@ td.ok {
 
   /* Pusatkan tombol toggle */
   body.sidebar-collapsed .sidebar-toggle {
-    right: 25px;
+    right: 12px; 
   }
 
   /* Jarak menu */
