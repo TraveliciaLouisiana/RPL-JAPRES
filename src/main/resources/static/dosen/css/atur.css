@@ -4,7 +4,7 @@
     font-size: 34px;
     line-height: 1.2;
     letter-spacing: -.01em;
-    margin: 6px 0 26px;
+    margin-block: 6px 26px;
 }
 
 .step-title {
