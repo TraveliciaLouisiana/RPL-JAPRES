@@ -1,17 +1,20 @@
 const DAYS = ["Senin", "Selasa", "Rabu", "Kamis", "Jumat"];
 const BULAN_PANJANG = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
 
-const HOUR_PX = 72;          
-const MIN_CARD_PX = 34;      
-const COMPACT_PX = 56;       
-const PALETTE_COUNT = 10;    
-const PATTERN_COUNT = 4;     
+const HOUR_PX = 72;
+const MIN_CARD_PX = 34;
+const COMPACT_PX = 56;
+const PALETTE_COUNT = 10;
+const PATTERN_COUNT = 4;
 
-let START_H = 7;             
-let END_H = 18;              
-const FILTER = { class: true, presentation: true, extra: true, free: true };   
-const EVENTS = [];           
-const WARNA = {};            
+let START_H = 7;
+let END_H = 18;
+const FILTER = { class: true, presentation: true, extra: true, free: true };
+const EVENTS = [];
+const WARNA = {};
+
+// Menyimpan seluruh jadwal dari backend
+const CLASS_SCHEDULES = [];
 
 const byId = id => document.getElementById(id);
 
@@ -88,12 +91,45 @@ function addClass(j) {
   return addEvent("class", j.hari, toMin(j.mulai), toMin(j.selesai), card);
 }
 
-// Kegiatan tambahan pribadi (disimpan di browser). ev = { title, day, time: "10:30–11:00", note }
+
+function renderClassSchedule() {
+
+  // Hapus kartu jadwal kuliah yang lama
+  document.querySelectorAll(".class-event").forEach(el => el.remove());
+
+  // Hapus data event kuliah sebelumnya
+  for (let i = EVENTS.length - 1; i >= 0; i--) {
+    if (EVENTS[i].kind === "class") {
+      EVENTS.splice(i, 1);
+    }
+  }
+
+  // Tampilkan seluruh jadwal mata kuliah yang diambil mahasiswa
+  CLASS_SCHEDULES.forEach(addClass);
+
+  // Susun ulang posisi kalender
+  applyFilter();
+}
+
 function addExtra(ev) {
   const range = parseRange(ev.time);
   if (!range) return false;
-  const card = makeCard({ time: ev.time, title: ev.title, sub: ev.note });
-  Object.assign(card.dataset, { kind: "extra", title: ev.title, time: ev.time, day: ev.day, note: ev.note || "" });
+
+  const card = makeCard({
+    time: ev.time,
+    title: ev.title,
+    sub: ev.note
+  });
+
+  Object.assign(card.dataset, {
+    kind: "extra",
+    id: ev.id,
+    title: ev.title,
+    time: ev.time,
+    day: ev.day,
+    note: ev.note || ""
+  });
+
   return addEvent("extra", ev.day, range[0], range[1], card);
 }
 
@@ -158,14 +194,73 @@ function setWeekHeaders(iso) {
 
 function showDetail(card) {
   const d = card.dataset;
+
   byId("modalTitle").textContent = d.title || "Detail Jadwal";
-  const rows = [["Hari", d.day], ["Tanggal", d.date], ["Waktu", d.time], ["Tempat", d.place || "Sesuai jadwal perkuliahan"], ["Keterangan", d.note]]
+
+  const rows = [
+    ["Hari", d.day],
+    ["Tanggal", d.date],
+    ["Waktu", d.time],
+    ["Tempat", d.place || "Sesuai jadwal perkuliahan"],
+    ["Keterangan", d.note]
+  ]
     .filter(([, value]) => value)
-    .map(([label, value]) => `<p><strong>${label}:</strong> ${esc(value)}</p>`).join("");
-  const note = d.kind === "presentation"
-    ? `<p class="modal-note">Jadwal presentasi ditetapkan oleh Dosen. Mahasiswa hanya dapat melihat dan tidak dapat mengubah atau memindahkannya.</p>` : "";
-  byId("modalBody").innerHTML = rows + note;
+    .map(([label, value]) =>
+      `<p><strong>${label}:</strong> ${esc(value)}</p>`
+    ).join("");
+
+  byId("modalBody").innerHTML = rows;
+
+  // Tombol hapus hanya muncul untuk kegiatan tambahan
+  const deleteBtn = byId("deleteActivityBtn");
+
+  deleteBtn.classList.toggle("hidden", d.kind !== "extra");
+
+  // Simpan ID kegiatan yang sedang dibuka
+  deleteBtn.dataset.id = d.id || "";
+
   openModal("scheduleModal");
+}
+
+function deleteActivity(activityId) {
+
+  if (!activityId) return;
+
+  const yakin = confirm(
+    "Apakah kamu yakin ingin menghapus kegiatan ini?"
+  );
+
+  if (!yakin) return;
+
+  // Ambil seluruh kegiatan tersimpan
+  const events = store.get(userKey("jp_events"), []);
+
+  // Cari kegiatan berdasarkan ID
+  const updatedEvents = events.filter(
+    ev => String(ev.id) !== String(activityId)
+  );
+
+  // Simpan kembali tanpa kegiatan yang dihapus
+  store.set(userKey("jp_events"), updatedEvents);
+
+  // Hapus kartu kegiatan dari kalender
+  const eventIndex = EVENTS.findIndex(
+    e => e.kind === "extra" &&
+      String(e.el.dataset.id) === String(activityId)
+  );
+
+  if (eventIndex !== -1) {
+    EVENTS[eventIndex].el.remove();
+    EVENTS.splice(eventIndex, 1);
+  }
+
+  // Tutup modal
+  closeModal("scheduleModal");
+
+  // Susun ulang kalender
+  applyFilter();
+
+  showToast("Kegiatan berhasil dihapus");
 }
 
 const syncChips = () => document.querySelectorAll("#filters .filter-chip")
@@ -178,12 +273,13 @@ function applyFilter() {
   toggle(".presentation-event", FILTER.presentation);
   toggle(".extra-event", FILTER.extra);
 
-  document.querySelectorAll(".calendar-head[data-day]").forEach(head => {      
-    const note = head.querySelector(".head-note");
-    head.classList.toggle("today", FILTER.presentation && !!note);
-    note?.classList.toggle("hidden", !FILTER.presentation);
+  document.querySelectorAll(".calendar-head[data-day]").forEach(head => {
+    head.classList.toggle(
+      "today",
+      FILTER.presentation && head.dataset.presentationDay === "true"
+    );
   });
-  document.querySelectorAll(".day-col").forEach(col => col.classList.toggle("free", FILTER.free));   
+  document.querySelectorAll(".day-col").forEach(col => col.classList.toggle("free", FILTER.free));
   byId("resetFilter").classList.toggle("hidden", Object.values(FILTER).every(Boolean));
   layoutAll();
 }
@@ -194,7 +290,7 @@ function clearPresentation() {
   for (let i = EVENTS.length - 1; i >= 0; i--) if (EVENTS[i].kind === "presentation") EVENTS.splice(i, 1);
   document.querySelectorAll(".calendar-head[data-day]").forEach(head => {
     head.classList.remove("today");
-    head.querySelector(".head-note")?.remove();
+    delete head.dataset.presentationDay;
   });
 }
 
@@ -205,10 +301,14 @@ function drawPresentation(group, course, s) {
   Object.assign(card.dataset, { kind: "presentation", title, day: s.day, date: s.date, time: `${s.start}–${s.end} WIB`, place: `Ruang ${s.room}`, note: "" });
   addEvent("presentation", s.day, toMin(s.start), toMin(s.end), card);
 
-  const head = document.querySelector(`.calendar-head[data-day="${s.day}"]`);
+  const head = document.querySelector(
+    `.calendar-head[data-day="${s.day}"]`
+  );
+
   if (!head) return;
+
+  head.dataset.presentationDay = "true";
   head.classList.add("today");
-  head.insertAdjacentHTML("beforeend", `<small class="head-note">Hari Presentasi</small>`);
 }
 
 function renderPresentation() {
@@ -232,11 +332,25 @@ function setupFilters() {
 }
 
 function setupNewScheduleForm() {
+  // Event tombol hapus kegiatan
+  byId("deleteActivityBtn").addEventListener("click", () => {
+    const activityId = byId("deleteActivityBtn").dataset.id;
+
+    deleteActivity(activityId);
+  });
+
+  byId("newScheduleBtn").addEventListener("click", () => openModal("newScheduleModal"));
   byId("newScheduleBtn").addEventListener("click", () => openModal("newScheduleModal"));
   byId("scheduleForm").addEventListener("submit", e => {
     e.preventDefault();
     const f = Object.fromEntries(new FormData(e.target));
-    const ev = { title: f.title.trim(), day: f.day, time: f.time.trim(), note: f.note.trim() };
+    const ev = {
+      id: Date.now().toString() + Math.random().toString(36).slice(2),
+      title: f.title.trim(),
+      day: f.day,
+      time: f.time.trim(),
+      note: f.note.trim()
+    };
     if (!addExtra(ev)) return showToast("Waktu tidak valid. Contoh: 10:30–11:00 (jam selesai harus setelah jam mulai)");
 
     store.set(userKey("jp_events"), [...store.get(userKey("jp_events"), []), ev]);
@@ -248,20 +362,56 @@ function setupNewScheduleForm() {
   });
 }
 
+
 async function loadSchedule() {
   try {
+
+    // Ambil seluruh jadwal dari backend
     const jadwal = await api("/portal/jadwal-kuliah");
-    susunWarna(jadwal);                                     // tentukan warna tiap mata kuliah SEBELUM kartu dibuat
-    jadwal.forEach(addClass);
-  } catch (e) { showToast(e.message); }
-  store.get(userKey("jp_events"), []).forEach(addExtra);   // kegiatan tambahan pribadi: masih di browser (belum ada tabelnya)
+
+    // Simpan data jadwal
+    CLASS_SCHEDULES.push(...jadwal);
+
+    // Tentukan warna mata kuliah
+    susunWarna(jadwal);
+
+    // Tampilkan jadwal sesuai mata kuliah aktif
+    renderClassSchedule();
+
+  } catch (e) {
+    showToast(e.message);
+  }
+  // Ambil kegiatan tambahan yang tersimpan
+  const savedEvents = store.get(userKey("jp_events"), []);
+
+  // Berikan ID pada kegiatan lama yang belum memiliki ID
+  savedEvents.forEach(ev => {
+    if (!ev.id) {
+      ev.id = Date.now().toString() +
+        Math.random().toString(36).slice(2);
+    }
+  });
+
+  // Simpan kembali agar ID tetap tersedia setelah refresh
+  store.set(userKey("jp_events"), savedEvents);
+
+  // Tampilkan kegiatan tambahan
+  savedEvents.forEach(addExtra);
+
+  // Tampilkan jadwal presentasi kelompok
   renderPresentation();
-  document.addEventListener("japres:change", renderPresentation);
+
+  // Ketika mata kuliah diganti dari sidebar,
+  // perbarui jadwal kuliah dan jadwal presentasi
+  document.addEventListener("japres:change", () => {
+    renderClassSchedule();
+    renderPresentation();
+  });
 }
 
 document.addEventListener("DOMContentLoaded", async () => {
-  buildTimeAxis();               
-  setupFilters();                
+  buildTimeAxis();
+  setupFilters();
   setupNewScheduleForm();
   if (!(await appReady)) return;
   await loadSchedule();

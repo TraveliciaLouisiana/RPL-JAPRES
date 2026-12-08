@@ -128,38 +128,19 @@ function profileView(msg = "") {
     <div class="pf-head"><span class="pf-ava">${esc(initials(STUDENT.name))}</span><div><h2>${esc(STUDENT.name)}</h2><span class="status-pill">${esc(STUDENT.status)}</span></div></div>
     ${msg ? `<p class="form-msg ok">${esc(msg)}</p>` : ""}
     <div class="info-grid">${rows.map(r => r[2] === "sec" ? `<div class="full sec">${r[0]}</div>` : `<div class="${r[2] === "f" ? "full" : r[2] === "l" ? "l" : ""}"><small>${r[0]}</small><b>${esc(r[1])}</b></div>`).join("")}</div>
-    <div class="modal-actions"><button class="soft-btn" id="pfEdit">Ganti Mata Kuliah</button><button class="primary-btn" data-close="profileModal">Tutup</button></div>`;
+    <div class="modal-actions">
+      <button class="primary-btn" data-close="profileModal">Tutup</button>
+    </div>`;
 }
-function profileForm(err = "") {
-  const c = getCourse();
-  return `<button class="modal-close" data-close="profileModal" aria-label="Tutup">×</button>
-    <h2>Ganti Mata Kuliah</h2>
-    <div class="edit-form">
-      <p class="hint">Hanya mata kuliah yang Anda ambil di FRS dan memiliki tugas besar yang ditampilkan.</p>
-      <label>Mata kuliah<select id="pfCourse">${COURSES.map(x => `<option value="${esc(x.short)}" ${x.short === c.short ? "selected" : ""}>${esc(x.name)} (${esc(x.short)})</option>`).join("")}</select></label>
-      ${err ? `<p class="form-msg err">${esc(err)}</p>` : ""}
-    </div>
-    <div class="modal-actions"><button class="soft-btn" id="pfCancel">Batal</button><button class="primary-btn" id="pfSave">Simpan</button></div>`;
-}
+
 function showProfile(msg = "") {
-  document.getElementById("profileBody").innerHTML = profileView(msg);
-  document.getElementById("pfEdit").onclick = () => showProfileForm();
+  const profileBody = document.getElementById("profileBody");
+
+  if (!profileBody || !STUDENT) return;
+
+  profileBody.innerHTML = profileView(msg);
+
   openModal("profileModal");
-}
-function showProfileForm(err = "") {
-  document.getElementById("profileBody").innerHTML = profileForm(err);
-  const course = document.getElementById("pfCourse");   // (dropdown Kelas dihapus, jadi tinggal dropdown mata kuliah)
-  document.getElementById("pfCancel").onclick = () => showProfile();
-  document.getElementById("pfSave").onclick = async () => {
-    const cur = getCourse();
-    if (course.value === cur.short) return showProfile();
-    store.set(userKey("jp_course"), course.value);
-    try { await loadGroups(); }
-    catch (e) { store.set(userKey("jp_course"), cur.short); return showProfileForm(e.message); }
-    refreshShell(); document.dispatchEvent(new CustomEvent("japres:change"));
-    showProfile(`Mata kuliah aktif: ${getCourse().short} – Kelas ${getCourse().kelas}.`);
-    showToast("Mata kuliah diganti");
-  };
 }
 
 /* Sesi & logout */
@@ -174,10 +155,35 @@ async function logout() {
   location.href = LOGIN_URL;
 }
 
+
 function refreshShell() {
   if (!STUDENT) return;
-  const c = getCourse(), el = document.getElementById("courseText");
-  if (el) el.textContent = `Informatika UNPAR • Tahun Akademik ${STUDENT.tahun} • ${c.short} • Kelas ${c.kelas}`;
+
+  const c = getCourse();
+
+  // Mengisi informasi mata kuliah di bagian header
+  const el = document.getElementById("courseText");
+
+  if (el) {
+    el.textContent =
+      `Informatika UNPAR • Tahun Akademik ${STUDENT.tahun} • ${c.short} • Kelas ${c.kelas}`;
+  }
+
+  // Mengisi dropdown mata kuliah di sidebar
+  const select = document.getElementById("courseSelect");
+
+  if (select) {
+    select.innerHTML = COURSES.length
+      ? COURSES.map(x => `
+          <option value="${esc(x.short)}"
+            ${x.short === c.short ? "selected" : ""}>
+            ${esc(x.short)} – Kelas ${esc(x.kelas)}
+          </option>
+        `).join("")
+      : `<option value="">Belum ada mata kuliah</option>`;
+
+    select.disabled = COURSES.length === 0;
+  }
 }
 
 /* Mengatur sidebar agar dapat ditutup dan dibuka*/
@@ -232,19 +238,59 @@ function setupSidebarToggle() {
   }
 }
 
+
 document.addEventListener("DOMContentLoaded", () => {
-  setupSidebarToggle(); // mengaktifkan tombol buka/tutup sidebar
+  setupSidebarToggle();
+
   document.body.insertAdjacentHTML("beforeend", `
-    <div class="modal-backdrop hidden" id="dialogModal"><div class="modal" role="dialog" aria-modal="true">
-      <button class="modal-close" data-close="dialogModal" aria-label="Tutup">×</button>
-      <h2 id="dlgTitle"></h2><div class="dlg-body" id="dlgBody"></div>
-      <div class="modal-actions"><button class="soft-btn" id="dlgCancel" data-close="dialogModal">Batal</button><button class="primary-btn" id="dlgOk"></button></div>
-    </div></div>
-    <div class="modal-backdrop hidden" id="profileModal"><div class="modal profile-modal" role="dialog" aria-modal="true" id="profileBody"></div></div>
-    <div class="toast hidden" id="toast"></div>`);
+    <div class="modal-backdrop hidden" id="dialogModal">
+      <div class="modal" role="dialog" aria-modal="true">
+        <button class="modal-close" data-close="dialogModal" aria-label="Tutup">×</button>
+        <h2 id="dlgTitle"></h2>
+        <div class="dlg-body" id="dlgBody"></div>
+        <div class="modal-actions">
+          <button class="soft-btn" id="dlgCancel" data-close="dialogModal">Batal</button>
+          <button class="primary-btn" id="dlgOk"></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-backdrop hidden" id="profileModal">
+      <div class="modal profile-modal" role="dialog" aria-modal="true" id="profileBody"></div>
+    </div>
+
+    <div class="toast hidden" id="toast"></div>
+  `);
+
+  // Event pergantian mata kuliah melalui sidebar
+  document.getElementById("courseSelect")?.addEventListener("change", async e => {
+    const pilihanLama = getCourse().short;
+    const pilihanBaru = e.target.value;
+
+    if (!pilihanBaru || pilihanBaru === pilihanLama) return;
+
+    store.set(userKey("jp_course"), pilihanBaru);
+
+    try {
+      await loadGroups();
+      refreshShell();
+
+      document.dispatchEvent(new CustomEvent("japres:change"));
+
+      showToast("Mata kuliah berhasil diganti");
+
+    } catch (e) {
+      store.set(userKey("jp_course"), pilihanLama);
+      refreshShell();
+      showToast(e.message);
+    }
+  });
+
+  // Pemeriksaan sesi dan menjalankan aplikasi
   if (!checkSession()) return;
   startApp();
 });
+
 
 document.addEventListener("click", e => {
   checkSession();// tes: klik menu setelah 30 menit -> kembali ke login

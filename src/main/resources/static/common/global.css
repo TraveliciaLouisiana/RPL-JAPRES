@@ -1008,3 +1008,159 @@ body.mhs-page .main-content > * {
   margin-left: auto;      /* auto kiri + auto kanan = isi berada di tengah */
   margin-right: auto;
 }
+
+.course-picker {
+  margin: 20px 0 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--pale);
+  border-radius: 11px;
+  padding: 10px 14px;
+  cursor: pointer;
+}
+
+.course-picker-ico {
+  color: var(--blue-dark);
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.course-picker-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.course-picker-text small {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.course-picker select {
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 14px;
+  padding: 0;
+  width: 100%;
+  cursor: pointer;
+}
+
+.course-picker select:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.course-picker select:disabled {
+  cursor: not-allowed;
+}
+
+
+
+/* ==========================================
+   SIDEBAR COLLAPSE - MAHASISWA
+========================================== */
+
+@media (min-width: 0px) {
+
+  /* Lebar sidebar ketika tertutup */
+  body.sidebar-collapsed .sidebar {
+    width: 116px;
+    min-width: 116px;
+    padding: 26px 12px;
+    overflow: hidden;
+  }
+
+  /* Konten mengikuti lebar sidebar */
+  body.sidebar-collapsed .main-content {
+    margin-left: 116px;
+  }
+
+  /* Logo JAPRES tetap terlihat */
+  body.sidebar-collapsed .brand {
+    width: 46px;
+    height: 46px;
+    padding: 0;
+    margin: 0;
+    gap: 0;
+    font-size: 0;
+    flex-shrink: 0;
+  }
+
+  body.sidebar-collapsed .brand-icon {
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+  }
+
+  /* Tombol toggle tetap di samping logo */
+  body.sidebar-collapsed .sidebar-toggle {
+    position: absolute !important;
+    top: 31px;
+    right: 12px;
+    bottom: auto;
+    width: 34px;
+    height: 34px;
+    z-index: 10;
+  }
+
+  /* Menu hanya menampilkan ikon */
+  body.sidebar-collapsed .nav-link {
+    justify-content: center;
+    padding: 0;
+    font-size: 0;
+  }
+
+  body.sidebar-collapsed .nav-link span {
+    font-size: 20px;
+    width: auto;
+  }
+
+  /* Jarak antar menu */
+  body.sidebar-collapsed .nav-menu {
+    gap: 12px;
+  }
+
+  /* Mata kuliah hanya menampilkan ikon */
+  body.sidebar-collapsed .course-picker {
+    width: 44px;
+    height: 44px;
+    min-height: 44px;
+    margin: 20px auto !important;
+    padding: 0 !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  body.sidebar-collapsed .course-picker-text {
+    display: none !important;
+  }
+
+  body.sidebar-collapsed .course-picker select {
+    display: none !important;
+  }
+
+  body.sidebar-collapsed .course-picker-ico {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Logout hanya ikon */
+  body.sidebar-collapsed .logout-btn {
+    justify-content: center;
+    padding: 10px;
+  }
+
+  body.sidebar-collapsed .logout-btn>span:not(.logout-ico) {
+    display: none !important;
+  }
+
+}
