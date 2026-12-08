@@ -1,6 +1,6 @@
-/* style buat dashboard admin (admin-dashboard.html) */
+/* style buat dashboard admin */
 
-/* ini 4 angka card. auto-fit gitu jadi kalau layarnya nanti sempit, kartunya turun sendiri */
+/* 4 kartu angka. auto-fit: layar sempit, kartunya turun sendiri tanpa breakpoint */
 .stat-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
@@ -15,12 +15,6 @@
     box-shadow: 0 1px 2px #182a4510;
     display: grid;
     gap: 8px;
-    transition: transform .2s ease, box-shadow .2s ease;
-}
-
-.stat-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 22px #14243b14;
 }
 
 .stat-label {
@@ -28,21 +22,9 @@
     font-size: 14px;
 }
 
+/* angka besar. tabular-nums biar angkanya nggak goyang pas lagi naik */
 .stat-num {
     font-size: 34px;
     font-weight: 700;
     font-variant-numeric: tabular-nums;
-}
-
-/* kartu dashboard masuknya ganti-gantian */
-.stat-grid .reveal:nth-child(2) {
-    animation-delay: .06s;
-}
-
-.stat-grid .reveal:nth-child(3) {
-    animation-delay: .12s;
-}
-
-.stat-grid .reveal:nth-child(4) {
-    animation-delay: .18s;
 }

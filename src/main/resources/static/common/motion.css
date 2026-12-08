@@ -1,0 +1,289 @@
+/* micro-interaction buat semua */
+
+:root {
+    --mt-cepat: .12s;
+    --mt-biasa: .2s;
+    --mt-pelan: .3s;
+    --mt-kurva: cubic-bezier(.2, .7, .3, 1);
+}
+
+/* fokus lewat keyboard, tab di keyboard harus kelihatan posisinya */
+:where(button, a, input, select, textarea):focus-visible {
+    outline: 2px solid var(--blue, #08a8e8);
+    outline-offset: 2px;
+    border-radius: 8px;
+}
+
+/* tombol */
+button,
+.primary-btn,
+.soft-btn,
+.leave-btn,
+.logout-btn,
+.profile-btn,
+.link-btn {
+    transition:
+        transform var(--mt-cepat) ease,
+        box-shadow var(--mt-biasa) ease,
+        background-color var(--mt-biasa) ease,
+        color var(--mt-biasa) ease,
+        border-color var(--mt-biasa) ease,
+        opacity var(--mt-biasa) ease;
+}
+
+/* semua tombol turun sedikit waktu ditekan */
+button:active:not(:disabled),
+.primary-btn:active:not(:disabled),
+.soft-btn:active,
+.leave-btn:active,
+.logout-btn:active,
+.profile-btn:active {
+    transform: scale(.97);
+}
+
+/* tombol utama naik 1px dan dapat bayangan */
+.primary-btn:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px #08a8e833;
+}
+
+/* tombol sekunder dan tombol keluar juga naik sedikit */
+.soft-btn:hover,
+.leave-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px #0076ae1a;
+}
+
+/* link berbentuk tombol: garis bawah muncul waktu di-hover */
+.link-btn:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+button:disabled,
+.primary-btn:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+/* caret di tombol profil ikut turun sedikit */
+.profile-btn .caret {
+    transition: transform var(--mt-biasa) ease;
+}
+
+.profile-btn:hover .caret {
+    transform: translateY(2px);
+}
+
+/* menu sidebar */
+.nav-link {
+    transition: background-color var(--mt-biasa) ease, color var(--mt-biasa) ease, transform var(--mt-biasa) ease;
+}
+
+.nav-link:hover {
+    transform: translateX(3px);
+}
+
+/* tab */
+.tab {
+    position: relative;
+    transition: color var(--mt-biasa) ease, background-color var(--mt-biasa) ease, transform var(--mt-cepat) ease;
+}
+
+.tab:hover {
+    background: #f4f7fd;
+}
+
+.tab:active {
+    transform: scale(.98);
+}
+
+/* garis bawah tab aktif tumbuh dari tengah */
+.tab::after {
+    transition: transform var(--mt-pelan) var(--mt-kurva);
+}
+
+/* kartu */
+.stat-card,
+.result-card,
+.info-card {
+    transition: transform var(--mt-biasa) ease, box-shadow var(--mt-biasa) ease;
+}
+
+.stat-card:hover,
+.result-card:hover,
+.info-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px #14243b14;
+}
+
+/* tabel */
+table tbody tr td {
+    transition: background-color var(--mt-biasa) ease;
+}
+
+table tbody tr:hover td {
+    background-color: #f8fbff;
+}
+
+/* input dan select */
+input:not([type="checkbox"]):not([type="radio"]),
+select,
+textarea {
+    transition: border-color var(--mt-biasa) ease, box-shadow var(--mt-biasa) ease;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):hover,
+select:hover,
+textarea:hover {
+    border-color: #b9c6d8;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--blue, #08a8e8);
+    box-shadow: 0 0 0 3px #08a8e822;
+}
+
+/* area upload (dropzone) */
+.dropzone {
+    transition: border-color var(--mt-biasa) ease, background-color var(--mt-biasa) ease, transform var(--mt-biasa) ease;
+}
+
+.dropzone:hover {
+    border-color: #9fd8ee;
+}
+
+/* masuk halaman
+   semua bagian utama naik pelan, bergantian. berlaku di semua halaman tanpa perlu ubah HTML */
+.main-content>*:not(.topbar) {
+    animation: mt-naik var(--mt-pelan) var(--mt-kurva) both;
+}
+
+.main-content>*:nth-child(2) {
+    animation-delay: .04s;
+}
+
+.main-content>*:nth-child(3) {
+    animation-delay: .08s;
+}
+
+.main-content>*:nth-child(4) {
+    animation-delay: .12s;
+}
+
+/* kartu di dalam grid masuknya bergantian */
+.stat-grid>*,
+.result-grid>* {
+    animation: mt-naik var(--mt-pelan) var(--mt-kurva) both;
+}
+
+.stat-grid>*:nth-child(2),
+.result-grid>*:nth-child(2) {
+    animation-delay: .06s;
+}
+
+.stat-grid>*:nth-child(3),
+.result-grid>*:nth-child(3) {
+    animation-delay: .12s;
+}
+
+.stat-grid>*:nth-child(4) {
+    animation-delay: .18s;
+}
+
+/* kelas .reveal (dipakai di halaman admin) sama gerakannya dengan di atas */
+.reveal {
+    animation: mt-naik var(--mt-pelan) var(--mt-kurva) both;
+}
+
+@keyframes mt-naik {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* modal dan toast */
+.modal-backdrop:not(.hidden) {
+    animation: mt-pudar var(--mt-biasa) ease both;
+}
+
+.modal-backdrop:not(.hidden) .modal {
+    animation: mt-muncul var(--mt-pelan) var(--mt-kurva) both;
+}
+
+.toast:not(.hidden) {
+    animation: mt-toast var(--mt-pelan) var(--mt-kurva) both;
+}
+
+@keyframes mt-pudar {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes mt-muncul {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes mt-toast {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* badge (status kecil) */
+.badge {
+    animation: mt-pop var(--mt-biasa) cubic-bezier(.2, .8, .3, 1.2) both;
+}
+
+@keyframes mt-pop {
+    from {
+        opacity: 0;
+        transform: scale(.85);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* reduced motion kalau pengaturan OS minta gerakan dikurangin, semua animasi dan transisi dimatiin */
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}

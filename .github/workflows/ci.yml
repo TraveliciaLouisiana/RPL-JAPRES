@@ -1,0 +1,58 @@
+# CI: otomatis jalanin test setiap ada push atau pull request.
+# tujuannya biar kalau ada kode yang rusak, ketahuan sebelum masuk ke branch utama
+
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    # database PostgreSQL sementara buat test (JapresApplicationTests butuh koneksi database)
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: japres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    # application.properties nggak ada di git (sengaja), jadi koneksi database diisi lewat env
+    env:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://localhost:5432/japres
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: postgres
+
+    steps:
+      - name: Ambil kode dari GitHub
+        uses: actions/checkout@v4
+
+      - name: Pasang Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: gradle
+
+      - name: Beri izin eksekusi ke gradlew
+        run: chmod +x gradlew
+
+      - name: Jalankan semua test
+        run: ./gradlew test --no-daemon
+
+      - name: Simpan laporan test
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: laporan-test
+          path: build/reports/tests/

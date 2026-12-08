@@ -140,6 +140,17 @@ document.addEventListener("click", e => {
     if (e.target.classList.contains("modal-backdrop")) e.target.classList.add("hidden");
 
     if (e.target.closest("#profileBtn")) bukaProfil();
+
+    // tombol Log Out di sidebar: minta konfirmasi dulu, baru keluar
+    if (e.target.closest("#logoutBtn")) {
+        dialog({
+            title: "Keluar dari JAPRES?",
+            body: "<p>Anda akan kembali ke halaman login.</p>",
+            ok: "Ya, keluar",
+            danger: true,
+            onOk: logout,
+        });
+    }
 });
 
 // tombol Escape nutup semua modal
