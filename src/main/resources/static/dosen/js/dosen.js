@@ -112,7 +112,7 @@ function showProfile() {
       <div class="full"><small>Program Studi</small><b>Informatika UNPAR</b></div>
       <div class="full"><small>Mata kuliah yang diampu</small><b>${mk}</b></div>
     </div>
-    <div class="modal-actions"><a class="soft-btn" href="atur.html">Atur Kelas &amp; Pengawas</a><button class="primary-btn" data-close="profileModal">Tutup</button></div>`;
+    <div class="modal-actions"><button class="primary-btn" data-close="profileModal">Tutup</button></div>`;
   openModal("profileModal");
 }
 
