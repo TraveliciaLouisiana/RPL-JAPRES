@@ -1001,3 +1001,10 @@ td.ok {
     max-width: 100%;
   }
 }
+
+body.mhs-page .main-content > * {
+  width: 100%;
+  max-width: 1280px;      /* lebar maksimum isi halaman */
+  margin-left: auto;      /* auto kiri + auto kanan = isi berada di tengah */
+  margin-right: auto;
+}
