@@ -26,6 +26,21 @@
       <a class="nav-link " href="daftarkuliah.html"><span><i class="fa-solid fa-book"></i></span> Daftar Kuliah</a>
       <a class="nav-link " href="kelompok.html"><span><i class="fa-solid fa-users"></i></span> Informasi Kelompok</a>
     </nav>
+
+    <!-- Pilihan mata kuliah di sidebar -->
+    <label class="course-picker">
+      <span class="course-picker-ico">
+        <i class="fa-solid fa-book"></i>
+      </span>
+
+      <span class="course-picker-text">
+        <small>Mata Kuliah</small>
+        <select id="courseSelect" aria-label="Pilih mata kuliah">
+          <option value="">Memuat mata kuliah...</option>
+        </select>
+      </span>
+    </label>
+
     <div class="sidebar-bottom">
       <button class="logout-btn" data-action="logout">
         <span class="logout-ico"><i class="fa-solid fa-right-from-bracket"></i></span>
@@ -97,13 +112,34 @@
     </section>
   </main>
 
+
+  <!-- Modal Detail Jadwal -->
   <div class="modal-backdrop hidden" id="scheduleModal">
     <div class="modal">
-      <button class="modal-close" data-close="scheduleModal" aria-label="Tutup">×</button>
+
+      <button class="modal-close" data-close="scheduleModal" aria-label="Tutup">
+        ×
+      </button>
+
       <h2 id="modalTitle">Detail Jadwal</h2>
+
       <div id="modalBody"></div>
-      <button class="primary-btn modal-ok" data-close="scheduleModal">Tutup</button>
+
+      <div class="modal-actions">
+
+        <button type="button" class="danger-btn hidden" id="deleteActivityBtn">
+          <i class="fa-solid fa-trash"></i>
+          Hapus Kegiatan
+        </button>
+
+        <button type="button" class="primary-btn modal-ok" data-close="scheduleModal">
+          Tutup
+        </button>
+
+      </div>
     </div>
+  </div>
+
   </div>
   <div class="modal-backdrop hidden" id="newScheduleModal">
     <form class="modal form-modal" id="scheduleForm">

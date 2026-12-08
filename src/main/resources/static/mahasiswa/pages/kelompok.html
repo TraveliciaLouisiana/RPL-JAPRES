@@ -23,6 +23,21 @@
       <a class="nav-link " href="daftarkuliah.html"><span><i class="fa-solid fa-book"></i></span> Daftar Kuliah</a>
       <a class="nav-link active" href="kelompok.html"><span><i class="fa-solid fa-users"></i></span> Informasi Kelompok</a>
     </nav>
+
+    <!-- Pilihan mata kuliah di sidebar -->
+    <label class="course-picker">
+      <span class="course-picker-ico">
+        <i class="fa-solid fa-book"></i>
+      </span>
+
+      <span class="course-picker-text">
+        <small>Mata Kuliah</small>
+        <select id="courseSelect" aria-label="Pilih mata kuliah">
+          <option value="">Memuat mata kuliah...</option>
+        </select>
+      </span>
+    </label>
+
     <div class="sidebar-bottom">
       <button class="logout-btn" data-action="logout">
         <span class="logout-ico"><i class="fa-solid fa-right-from-bracket"></i></span>
