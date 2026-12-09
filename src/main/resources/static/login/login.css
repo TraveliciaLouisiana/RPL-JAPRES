@@ -138,3 +138,33 @@ label {
     font-size: 12px;
     text-align: center;
 }
+
+/* Email Tidak Valid */
+.inputBox.error {
+    border-color: #E5484D;
+    background-color: #FFF8F8;
+}
+
+.ikonError {
+    display: none;
+    color: #E5484D;
+    font-size: 18px;
+}
+
+.inputBox.error .ikonError {
+    display: block;
+}
+
+.pesanError {
+    margin: 0;
+    padding: 10px 12px;
+    border: 1px solid #F5C2C4;
+    border-radius: 8px;
+    background-color: #FFF1F1;
+    color: #C62828;
+    font-size: 13px;
+}
+
+.pesanError[hidden] {
+    display: none;
+}

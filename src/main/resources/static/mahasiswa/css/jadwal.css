@@ -514,3 +514,103 @@
     min-width: 0;
     box-sizing: border-box;
 }
+
+
+
+/* =========================================
+   PERBAIKAN TOMBOL MODAL JADWAL MAHASISWA
+========================================= */
+
+#scheduleModal .modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    margin-top: 28px;
+    padding-top: 0;
+    box-sizing: border-box;
+}
+
+/* Ukuran dasar kedua tombol */
+#scheduleModal .modal-actions button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    height: 48px;
+    padding: 0 18px;
+    margin: 0;
+
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+
+    white-space: nowrap;
+    cursor: pointer;
+    box-sizing: border-box;
+    flex: 0 0 auto;
+}
+
+/* Tombol Hapus Kegiatan */
+#scheduleModal .modal-actions .danger-btn {
+    width: 190px;
+    min-width: 190px;
+
+    background: #fff1f2;
+    color: #dc4055;
+    border: 1px solid #f2c6cd;
+
+    transition: background 0.2s, color 0.2s;
+}
+
+#scheduleModal .modal-actions .danger-btn:hover {
+    background: #ffe1e5;
+}
+
+/* Ikon tempat sampah */
+#scheduleModal .danger-btn i {
+    font-size: 14px;
+    margin: 0;
+}
+
+/* Tombol Tutup */
+#scheduleModal .modal-actions .primary-btn {
+    width: 110px;
+    min-width: 110px;
+
+    background: #08a8dc;
+    color: white;
+    border: none;
+
+    transition: background 0.2s;
+}
+
+#scheduleModal .modal-actions .primary-btn:hover {
+    background: #078fbd;
+}
+
+/* Tampilan layar kecil */
+@media (max-width: 480px) {
+    #scheduleModal .modal-actions {
+        gap: 8px;
+    }
+
+    #scheduleModal .modal-actions button {
+        height: 44px;
+        padding: 0 10px;
+        font-size: 12px;
+    }
+
+    #scheduleModal .modal-actions .danger-btn {
+        width: auto;
+        min-width: 0;
+    }
+
+    #scheduleModal .modal-actions .primary-btn {
+        width: 90px;
+        min-width: 90px;
+    }
+}

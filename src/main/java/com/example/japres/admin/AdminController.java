@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -69,6 +70,16 @@ public class AdminController {
             HttpServletRequest request) {
         service.tambah(JenisData.dari(jenis), isian, adminId(request));
         return ResponseEntity.status(HttpStatus.CREATED).build();
+    }
+
+    @PutMapping("/{jenis}/{kunci}")
+    public ResponseEntity<Void> ubah(@PathVariable("jenis") String jenis,
+            @PathVariable("kunci") String kunci,
+            @RequestBody Map<String, String> isian,
+            HttpServletRequest request) {
+        wajibAdmin(request);
+        service.ubah(JenisData.dari(jenis), kunci, isian);
+        return ResponseEntity.noContent().build();
     }
 
     @DeleteMapping("/{jenis}/{kunci}")

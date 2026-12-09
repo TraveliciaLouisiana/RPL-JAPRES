@@ -44,7 +44,7 @@ public class PortalService {
     }
 
     // NPM 6182601002 -> digit ke-4 dan ke-5 ("26") = angkatan 2026
-    private static String angkatan(String npm) {
+    static String angkatan(String npm) {
         return npm != null && npm.length() >= 5 && npm.substring(3, 5).matches("\\d{2}")
                 ? "20" + npm.substring(3, 5) : "-";
     }

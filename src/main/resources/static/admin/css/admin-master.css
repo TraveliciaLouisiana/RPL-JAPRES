@@ -1,4 +1,4 @@
-/* style buat data master */
+/*  data master */
 
 .search-row {
     display: flex;
@@ -18,16 +18,28 @@
     background: #fff;
 }
 
-/* kolom aksi di tiap baris tabel */
+/* kolom aksi di tiap baris tabel: tombol Ubah dan Hapus */
 .aksi {
     text-align: right;
+    white-space: nowrap;
 }
 
+/* tombol Ubah, warnanya biru biar beda dari Hapus */
+.edit-link {
+    color: var(--blue-dark);
+}
+
+/* tombol Hapus */
 .danger-link {
     color: var(--danger);
 }
 
-/* input di modal tambah data. label-nya dari global.css (.edit-form label) */
+/* jarak antara tombol Ubah dan Hapus */
+.aksi .link-btn+.link-btn {
+    margin-left: 12px;
+}
+
+/* input di modal tambah dan ubah data. label-nya dari global.css (.edit-form label) */
 .edit-form input {
     width: 100%;
     padding: 12px;

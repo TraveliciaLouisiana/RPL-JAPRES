@@ -52,7 +52,7 @@ function renderGroups(locked) {
 
     return `<tr class="${full ? "f" : ""} ${mine ? "mine" : ""} ${sel ? "sel" : ""}">
       ${pickCell}
-      <td class="c-name"><b>Kelompok ${esc(g.nomor)}</b>${full ? " <i>(Penuh)</i>" : ""}</td>
+      <td class="c-name"><b>Kelompok ${esc(g.nomor)}</b></td>
       <td class="c-count">${n} / ${maxMembers()}</td>
       <td class="c-members">${anggota}</td>
       ${jadwalCell}
