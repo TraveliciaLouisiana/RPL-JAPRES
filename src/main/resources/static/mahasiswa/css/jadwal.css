@@ -614,3 +614,121 @@
         min-width: 90px;
     }
 }
+
+.presentation-event {
+    background: #c4e7ff !important;
+    background-image: none !important;
+    color: #123e60 !important;
+
+    border: 1px solid #8bcdf5 !important;
+    border-left: 5px solid #079bd5 !important;
+
+    border-radius: 10px;
+    outline: none !important;
+
+    box-shadow: 0 2px 6px rgba(0, 115, 180, 0.15);
+}
+
+/* Jam presentasi */
+.presentation-event .ev-time {
+    color: #0879b2 !important;
+    border-bottom-color: #91cbed !important;
+    font-weight: 700;
+}
+
+/* Judul presentasi */
+.presentation-event .ev-title {
+    color: #123e60 !important;
+    font-weight: 700;
+}
+
+/* Informasi tambahan */
+.presentation-event .ev-place,
+.presentation-event .ev-sub {
+    color: #315d7d !important;
+}
+
+/* Label PRESENTASI */
+.presentation-event .ev-badge {
+    background: #079bd5 !important;
+    color: #ffffff !important;
+    border-radius: 20px;
+    padding: 3px 12px;
+    font-weight: 800;
+}
+
+/* Card presentasi ukuran pendek */
+.presentation-event.compact {
+    background: #c4e7ff !important;
+    border-left: 5px solid #079bd5 !important;
+}
+
+/* Efek ketika diarahkan mouse */
+.presentation-event:hover {
+    background-color: #addcff !important;
+    box-shadow: 0 4px 12px rgba(0, 115, 180, 0.22);
+}
+
+
+/* ==========================================
+   POPUP PRESENTASI MAHASISWA - BIRU
+   Hanya berlaku untuk popup presentasi
+========================================== */
+
+#scheduleModal .modal.presentation-modal {
+    background: linear-gradient(145deg, #08a9e0, #079bd5);
+    color: #ffffff;
+    border: none;
+    border-radius: 24px;
+    box-shadow: 0 15px 40px rgba(0, 80, 130, 0.25);
+    padding: 35px;
+}
+
+/* Judul popup */
+#scheduleModal .presentation-modal h2 {
+    color: #ffffff;
+    font-size: 27px;
+    font-weight: 700;
+}
+
+/* Isi informasi presentasi */
+#scheduleModal .presentation-modal #modalBody {
+    background: rgba(255, 255, 255, 0.13);
+    border-radius: 16px;
+    padding: 20px 24px;
+    margin-top: 22px;
+    color: #ffffff;
+    line-height: 1.8;
+}
+
+#scheduleModal .presentation-modal #modalBody strong {
+    color: #ffffff;
+    font-weight: 700;
+}
+
+/* Tombol silang */
+#scheduleModal .presentation-modal .modal-close {
+    color: #ffffff;
+}
+
+/* Tombol tutup */
+#scheduleModal .presentation-modal .modal-ok {
+    background: #ffffff;
+    color: #079bd5;
+    border: none;
+    border-radius: 30px;
+    min-width: 140px;
+}
+
+#scheduleModal .presentation-modal .modal-ok:hover {
+    background: #e5f6ff;
+}
+
+/* Tombol hapus jika ditampilkan */
+#scheduleModal .presentation-modal .danger-btn {
+    background: #ffffff;
+    color: #dc3545;
+    border: none;
+    border-radius: 30px;
+}
+
