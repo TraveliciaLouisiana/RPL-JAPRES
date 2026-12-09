@@ -1,71 +1,54 @@
 <!DOCTYPE html>
 <html lang="id">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Form Pemilihan Kelas Mahasiswa</title>
-        <script src="/common/api.js" defer></script>
-        <link rel="stylesheet" href="../css/formMhs.css">
-        <link rel="stylesheet" href="/common/motion.css">
-        <script src="../js/formMhs.js" defer></script>
-    </head>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JAPRES | Konfirmasi Kelas (Mahasiswa)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="stylesheet" href="../css/formMhs.css">
+  <link rel="stylesheet" href="/common/motion.css">
+  <script src="/common/api.js" defer></script>
+  <script src="../js/formMhs.js" defer></script>
+</head>
+<!-- Halaman penuh TANPA sidebar, tampilannya mengikuti halaman konfirmasi kelas dosen.
+     Muncul setelah login pertama; hanya diisi SEKALI. -->
+<body>
+  <!-- popup pesan (tetap dipakai untuk pesan error dan "berhasil disimpan") -->
+  <div class="popupLatar" id="popup">
+    <div class="popupKotak">
+      <p id="popupTeks"></p>
+      <button type="button" class="primary-btn" id="popupTombol">OK</button>
+    </div>
+  </div>
 
-    <body>
-         <!-- popup pesan -->
-        <div class="popupLatar" id="popup">
-            <div class="popupKotak">
-                <p id="popupTeks"></p>
-                <button type="button" class="submitButton" id="popupTombol">OK</button>
-            </div>
-        </div>
-        
-        <div class="container">
-            <header class="header">
-                <div class="headerKiri">
-                    <img src="/mahasiswa/images/academic-cap.png" class="logo" alt="Logo">
-                    <p>Informatika UNPAR • Tahun Akademik 2026/2027</p>
-                </div>
+  <main class="halaman">
+    <header class="topbar">
+      <div class="ob-brand"><img src="/images/logo.jpeg" class="ob-logo" alt="Logo JAPRES"> JAPRES</div>
+      <div class="top-actions">
+        <span class="user-chip">
+          <span class="avatar-small"><i class="fa-solid fa-user"></i></span>
+          <span class="who"><strong id="namaUser">Mahasiswa</strong><small>Mahasiswa</small></span>
+        </span>
+        <button type="button" class="ghost-btn" id="tombolKeluar"><i class="fa-solid fa-right-from-bracket"></i> Log Out</button>
+      </div>
+    </header>
 
-                <div class="namaUser">
-                    Selamat datang, <span id="namaUser">...</span>
-                </div>
-            </header>
+    <section class="ob-card">
+      <h1 class="ob-title">Konfirmasi kelas yang Anda ambil</h1>
+      <p class="ob-hint">Klik tiap mata kuliah, lalu pilih kelas yang Anda ambil (A, B, ...). Konfirmasi ini hanya dilakukan sekali.</p>
 
-            <main class="isiHalaman">
-                <h1 class="judulHalaman">Pilih Kelas Perkuliahan Semester Ini</h1>
+      <!-- Satu dropdown per mata kuliah (diisi formMhs.js dari GET /api/portal/frs/pilihan) -->
+      <div class="ob-fields" id="daftarMatkul">
+        <p class="ob-note">Memuat mata kuliah...</p>
+      </div>
 
-                <div class="konten">
-                    <div class="daftarMatkul" id="daftarMatkul">
-                        <p>Memuat mata kuliah...</p>       
-                    </div>
-
-                    <div class="ringkasan">
-                        <h2>Ringkasan Mata Kuliah</h2>
-
-                        <div class="total">
-                            <div class="kotakTotal">
-                                <p>Total SKS</p>
-                                <h3 id="totalSKS">0</h3>
-                            </div>
-
-                            <div class="kotakTotal">
-                                <p>Total Mata Kuliah</p>
-                                <h3 id="totalMatkul">0</h3>
-                            </div>
-                        </div>
-
-                        <h3 class="judulPilihan">Kelas yang Dipilih</h3>
-
-                        <div class="daftarPilihan" id="daftarPilihan">
-                            <p id="belumAdaPilihan">Belum ada kelas yang dipilih</p>  
-                        </div>  
-
-                        <button type="button" class="submitButton" onclick="submitPilihan()">
-                            Simpan &amp; Lanjutkan ke Dasbor
-                        </button>
-                    </div>
-                </div>
-            </main>
-        </div>
-    </body>
+      <div class="ob-actions">
+        <button type="button" class="primary-btn" id="tombolSimpan">Simpan &amp; Lanjut ke Dasbor</button>
+      </div>
+    </section>
+  </main>
+</body>
 </html>

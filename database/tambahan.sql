@@ -17,3 +17,12 @@ CREATE TABLE IF NOT EXISTS konfirmasi_kelas (
     id_kelas VARCHAR(20) NOT NULL REFERENCES kelas(id_kelas),
     PRIMARY KEY (nid, id_kelas)
 );
+
+-- Halaman Form Mahasiswa
+-- Reset data mahasiswa untuk mencoba halaman Form Mahasiswa 
+-- Contoh akun  : evelyn.gunadi@student.unpar.ac.id 
+-- NPM          : 6182501115
+-- Password     : mhs123
+-- Query di bawah menghapus kelompok dan kelas yang sudah dipilih, sehingga saat login halaman form FRS muncul lagi.
+DELETE FROM anggota_kelompok WHERE npm = '6182501115';  -- keluar dari kelompok
+DELETE FROM frs_mengambil    WHERE npm = '6182501115';  -- kelas A/B yang sudah dipilih
