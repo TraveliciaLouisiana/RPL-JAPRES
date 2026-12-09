@@ -1,13 +1,13 @@
--- JAPRES - data.sql
+-- data.sql
 BEGIN;
 
--- Admin (3 baris)
+-- Admin 
 INSERT INTO admin (id_admin, nama, email, password) VALUES
   ('ADM001', 'Akbar Wirawan', 'akbar.wirawan@unpar.ac.id', 'admin123'),
   ('ADM002', 'Doni Kurniawan', 'doni.kurniawan@unpar.ac.id', 'admin123'),
   ('ADM003', 'Lina', 'lina@unpar.ac.id', 'admin123');
 
--- Dosen (6 baris)
+-- Dosen 
 INSERT INTO dosen (nid, nama, email, password, id_admin) VALUES
   ('NID001', 'Dr. Haryanto Wijaya, M.T.', 'haryanto.wijaya@unpar.ac.id', 'dosen123', 'ADM001'),
   ('NID002', 'Maria Susilowati, M.Kom.', 'maria.susilowati@unpar.ac.id', 'dosen123', 'ADM002'),
@@ -16,7 +16,7 @@ INSERT INTO dosen (nid, nama, email, password, id_admin) VALUES
   ('NID005', 'Dr. Bambang Kusuma, M.M.', 'bambang.kusuma@unpar.ac.id', 'dosen123', 'ADM002'),
   ('NID006', 'Ratna Dewanti, Ph.D.', 'ratna.dewanti@unpar.ac.id', 'dosen123', 'ADM003');
 
--- Mahasiswa (30 baris)
+-- Mahasiswa
 INSERT INTO mahasiswa (npm, nama, email, password, id_admin) VALUES
   ('6182401101', 'Aditya Pratama', 'aditya.pratama@student.unpar.ac.id', 'mhs123', 'ADM001'),
   ('6182401102', 'Bunga Maharani', 'bunga.maharani@student.unpar.ac.id', 'mhs123', 'ADM002'),
@@ -49,7 +49,7 @@ INSERT INTO mahasiswa (npm, nama, email, password, id_admin) VALUES
   ('6182501114', 'Daniel Susanto', 'daniel.susanto@student.unpar.ac.id', 'mhs123', 'ADM002'),
   ('6182501115', 'Evelyn Gunadi', 'evelyn.gunadi@student.unpar.ac.id', 'mhs123', 'ADM003');
 
--- Mata_Kuliah (6 baris)
+-- Mata_Kuliah
 INSERT INTO mata_kuliah (kode_mk, nama_mk, sks) VALUES
   ('AIF233101', 'Rekayasa Perangkat Lunak', 3),
   ('AIF233201', 'Pemrograman Berbasis Web', 3),
@@ -58,7 +58,7 @@ INSERT INTO mata_kuliah (kode_mk, nama_mk, sks) VALUES
   ('AIF233301', 'Manajemen Proyek', 2),
   ('AIF232105', 'Struktur Diskret', 3);
 
--- Kelas (12 baris)
+-- Kelas
 INSERT INTO kelas (id_kelas, nama_kelas, semester, kode_mk, nid) VALUES
   ('AIF233101-A', 'A', 'Ganjil 2026/2027', 'AIF233101', 'NID001'),
   ('AIF233101-B', 'B', 'Ganjil 2026/2027', 'AIF233101', 'NID001'),
@@ -73,7 +73,7 @@ INSERT INTO kelas (id_kelas, nama_kelas, semester, kode_mk, nid) VALUES
   ('AIF232105-A', 'A', 'Ganjil 2026/2027', 'AIF232105', 'NID006'),
   ('AIF232105-B', 'B', 'Ganjil 2026/2027', 'AIF232105', 'NID006');
 
--- Jadwal_Kuliah (24 baris)
+-- Jadwal_Kuliah
 INSERT INTO jadwal_kuliah (id_jadwal_kuliah, hari, ruangan, jam_mulai, jam_selesai, id_kelas) VALUES
   ('JK001', 'Senin', '9211', '14:50', '16:30', 'AIF233101-A'),
   ('JK002', 'Rabu', '9111', '07:00', '08:40', 'AIF233101-A'),
@@ -100,7 +100,7 @@ INSERT INTO jadwal_kuliah (id_jadwal_kuliah, hari, ruangan, jam_mulai, jam_seles
   ('JK023', 'Jumat', '9115', '13:00', '14:40', 'AIF232105-B'),
   ('JK024', 'Senin', '9111', '13:00', '14:40', 'AIF232105-B');
 
--- Jadwal_Ujian (24 baris)
+-- Jadwal_Ujian
 INSERT INTO jadwal_ujian (id_jadwal_ujian, jenis_ujian, tanggal_ujian, jam_mulai, jam_selesai, id_kelas) VALUES
   ('JU001', 'UTS', '2026-10-12', '08:00', '10:00', 'AIF233101-A'),
   ('JU002', 'UAS', '2026-12-11', '10:30', '12:30', 'AIF233101-A'),
@@ -127,7 +127,7 @@ INSERT INTO jadwal_ujian (id_jadwal_ujian, jenis_ujian, tanggal_ujian, jam_mulai
   ('JU023', 'UTS', '2026-10-16', '10:30', '12:30', 'AIF232105-B'),
   ('JU024', 'UAS', '2026-12-07', '08:00', '10:00', 'AIF232105-B');
 
--- Jadwal_Pengawas_Ujian (19 baris)
+-- Jadwal_Pengawas_Ujian
 INSERT INTO jadwal_pengawas_ujian (id_pengawas, tanggal, jam_mulai, jam_selesai, nid) VALUES
   ('PW001', '2026-10-13', '10:30', '12:30', 'NID001'),
   ('PW002', '2026-12-09', '10:30', '12:30', 'NID001'),
@@ -149,7 +149,7 @@ INSERT INTO jadwal_pengawas_ujian (id_pengawas, tanggal, jam_mulai, jam_selesai,
   ('PW018', '2026-12-11', '10:30', '12:30', 'NID006'),
   ('PW019', '2026-10-12', '13:30', '15:30', 'NID004');
 
--- FRS_Mengambil (131 baris)
+-- FRS_Mengambil
 INSERT INTO frs_mengambil (npm, id_kelas) VALUES
   ('6182401101', 'AIF233105-A'),
   ('6182401101', 'AIF232105-A'),
@@ -283,7 +283,7 @@ INSERT INTO frs_mengambil (npm, id_kelas) VALUES
   ('6182501115', 'AIF232105-B'),
   ('6182501115', 'AIF233107-A');
 
--- Tugas_Besar (6 baris)
+-- Tugas_Besar
 INSERT INTO tugas_besar (id_tugas_besar, kode_mk, semester, kuota, durasi_presentasi) VALUES
   ('TB01', 'AIF233101', 'Ganjil 2026/2027', 5, 30),
   ('TB02', 'AIF233201', 'Ganjil 2026/2027', 5, 25),
@@ -292,7 +292,7 @@ INSERT INTO tugas_besar (id_tugas_besar, kode_mk, semester, kuota, durasi_presen
   ('TB05', 'AIF233301', 'Ganjil 2026/2027', 4, 20),
   ('TB06', 'AIF232105', 'Ganjil 2026/2027', 5, 25);
 
--- Kelompok (27 baris)
+-- Kelompok
 INSERT INTO kelompok (id_kelompok, nama_kelompok, id_tugas_besar) VALUES
   ('KLP-RPL-01', 'Kelompok 1', 'TB01'),
   ('KLP-RPL-02', 'Kelompok 2', 'TB01'),
@@ -322,7 +322,7 @@ INSERT INTO kelompok (id_kelompok, nama_kelompok, id_tugas_besar) VALUES
   ('KLP-SD-04', 'Kelompok 4', 'TB06'),
   ('KLP-SD-05', 'Kelompok 5', 'TB06');
 
--- Anggota_Kelompok (119 baris)
+-- Anggota_Kelompok
 INSERT INTO anggota_kelompok (id_kelompok, npm) VALUES
   ('KLP-RPL-01', '6182401109'),
   ('KLP-RPL-01', '6182501115'),
@@ -444,7 +444,7 @@ INSERT INTO anggota_kelompok (id_kelompok, npm) VALUES
   ('KLP-SD-05', '6182401110'),
   ('KLP-SD-05', '6182401109');
 
--- Presentasi (17 baris)
+-- Presentasi
 INSERT INTO presentasi (id_presentasi, tanggal, jam_mulai, jam_selesai, ruangan, id_kelompok, nid) VALUES
   ('PR001', '2026-11-23', '07:00', '07:30', '9018', 'KLP-RPL-01', 'NID001'),
   ('PR002', '2026-11-24', '16:30', '17:00', '9211', 'KLP-DAG-02', 'NID004'),
