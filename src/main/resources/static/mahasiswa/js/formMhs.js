@@ -1,362 +1,179 @@
-// Menyimpan semua mata kuliah yang sudah dipilih
-let pilihanMatkul = [];
 
+// data dari GET /api/portal/frs/pilihan: [{ kode, nama, sks, kelas: [{ idKelas, namaKelas }] }]
+let daftarMk = [];
 
-// 1. MEMBUKA DAN MENUTUP PILIHAN KELAS
-function bukaKelas(elemen) {
-    // Mencari kotak mata kuliah yang diklik
-    let kartuMatkul = elemen.closest(".matkul");
+// kelas yang dipilih: kunci = kode mata kuliah, isi = idKelas  (contoh: { "AIF233101": "AIF233101-A" })
+let pilihan = {};
 
-    // Mencari bagian pilihan kelas
-    let pilihan = kartuMatkul.querySelector(".pilihanKelas");
+const $ = id => document.getElementById(id);
 
-    // Mengecek apakah pilihan kelas sedang terbuka
-    if (pilihan.style.display === "block") {
-        pilihan.style.display = "none";
-    } else {
-        pilihan.style.display = "block";
-    }
+// supaya teks dari database aman dimasukkan ke innerHTML
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+// ---------- Tampilan dropdown ----------
+
+// teks di kanan kotak: "Pilih kelas" atau "Kelas A"
+function ringkasan(mk) {
+    const idDipilih = pilihan[mk.kode];
+    const k = mk.kelas.find(x => x.idKelas === idDipilih);
+    return k ? { teks: "Kelas " + esc(k.namaKelas), ok: true } : { teks: "Pilih kelas", ok: false };
 }
 
-// 2. MEMILIH KELAS
-function pilihKelas(elemen) {
+function tampilkanDropdown() {
+    const wadah = $("daftarMatkul");
 
-    // Mencari kotak mata kuliah
-    let kartuMatkul = elemen.closest(".matkul");
-
-    // Mengambil informasi mata kuliah
-    let kode = kartuMatkul.querySelector(".kodeMatkul").textContent;
-    let nama = kartuMatkul.querySelector(".namaMatkul p").textContent;
-    let sks = kartuMatkul.querySelector(".sksMatkul").textContent;
-
-    // Mengambil nama kelas yang diklik
-    let kelas = elemen.textContent;
-
-    // Mengubah tulisan SKS menjadi angka
-    let jumlahSKS = parseInt(sks);
-
-    // Mengecek apakah mata kuliah ini sudah pernah dipilih
-    let index = pilihanMatkul.findIndex(function(matkul) {
-        return matkul.kode === kode;
-    });
-
-    // Membuat data mata kuliah yang dipilih
-    let dataMatkul = {
-        kode: kode,
-        nama: nama,
-        kelas: kelas,
-        sks: jumlahSKS,
-        idKelas: elemen.dataset.idKelas
-    };
-
-    // Jika sudah pernah dipilih, ganti kelasnya
-    if (index !== -1) {
-        pilihanMatkul[index] = dataMatkul;
-    } else {
-        // Jika belum pernah dipilih, masukkan ke daftar
-        pilihanMatkul.push(dataMatkul);
-    }
-
-
-    // Menghilangkan tanda pilihan dari kelas sebelumnya
-    let semuaKelas = kartuMatkul.querySelectorAll(".pilihanKelas p");
-
-    semuaKelas.forEach(function(item) {
-        item.classList.remove("terpilih");
-    });
-
-    // Memberikan tanda pada kelas yang dipilih
-    elemen.classList.add("terpilih");
-
-
-    // Menampilkan kelas yang sudah dipilih di bawah nama matkul
-    let tulisanKelas = kartuMatkul.querySelector(".kelasTerpilih");
-
-    if (tulisanKelas === null) {
-        tulisanKelas = document.createElement("p");
-        tulisanKelas.className = "kelasTerpilih";
-
-        kartuMatkul.querySelector(".namaMatkul").after(tulisanKelas);
-    }
-
-    tulisanKelas.textContent = kelas;
-
-
-    // Menutup pilihan kelas setelah memilih
-    kartuMatkul.querySelector(".pilihanKelas").style.display = "none";
-
-
-    // Memperbarui ringkasan
-    updateRingkasan();
-}
-
-function hapusPilihan(kode) {
-
-    // Mencari posisi mata kuliah dalam array
-    let index = pilihanMatkul.findIndex(function(matkul) {
-        return matkul.kode === kode;
-    });
-
-    // Menghapus mata kuliah dari array
-    if (index !== -1) {
-        pilihanMatkul.splice(index, 1);
-    }
-
-    // Mencari kartu mata kuliah di HTML
-    let semuaMatkul = document.querySelectorAll(".matkul");
-
-    semuaMatkul.forEach(function(kartu) {
-
-        let kodeMatkul = kartu.querySelector(".kodeMatkul").textContent;
-
-        if (kodeMatkul === kode) {
-
-            // Menghapus tulisan kelas terpilih
-            let tulisanKelas = kartu.querySelector(".kelasTerpilih");
-
-            if (tulisanKelas !== null) {
-                tulisanKelas.remove();
-            }
-
-            // Menghilangkan tanda kelas yang terpilih
-            let semuaKelas = kartu.querySelectorAll(".pilihanKelas p");
-
-            semuaKelas.forEach(function(item) {
-                item.classList.remove("terpilih");
-            });
-        }
-    });
-
-    // Memperbarui ringkasan
-    updateRingkasan();
-}
-
-function updateRingkasan() {
-
-    // Mengambil elemen ringkasan dari HTML
-    let daftarPilihan = document.getElementById("daftarPilihan");
-    let totalSKS = document.getElementById("totalSKS");
-    let totalMatkul = document.getElementById("totalMatkul");
-
-    // Menghitung total SKS
-    let jumlahSKS = 0;
-
-    pilihanMatkul.forEach(function(matkul) {
-        jumlahSKS += matkul.sks;
-    });
-
-    // Menampilkan total SKS dan jumlah mata kuliah
-    totalSKS.textContent = jumlahSKS + " SKS";
-    totalMatkul.textContent = pilihanMatkul.length;
-
-    // Menghapus isi ringkasan sebelumnya
-    daftarPilihan.innerHTML = "";
-
-    // Jika belum ada mata kuliah yang dipilih
-    if (pilihanMatkul.length === 0) {
-
-        let pesan = document.createElement("p");
-        pesan.id = "belumAdaPilihan";
-        pesan.textContent = "Belum ada kelas yang dipilih";
-
-        daftarPilihan.appendChild(pesan);
-
-    } else {
-
-        // Menampilkan setiap mata kuliah yang dipilih
-        pilihanMatkul.forEach(function(matkul) {
-            // Membuat kotak ringkasan
-            let item = document.createElement("div");
-            item.className = "itemPilihan";
-
-            // Membuat bagian nama dan kelas
-            let informasi = document.createElement("div");
-
-            let nama = document.createElement("p");
-            nama.textContent = matkul.nama;
-
-            let kelas = document.createElement("p");
-            kelas.textContent = matkul.kelas;
-
-            informasi.appendChild(nama);
-            informasi.appendChild(kelas);
-
-            // Membuat tulisan SKS
-            let sks = document.createElement("span");
-            sks.textContent = matkul.sks + " SKS";
-
-            // Membuat tombol hapus
-            let tombolHapus = document.createElement("button");
-            tombolHapus.textContent = "Hapus";
-            tombolHapus.type = "button";
-
-            tombolHapus.onclick = function() {
-                hapusPilihan(matkul.kode);
-            };
-
-            // Memasukkan semuanya ke kotak ringkasan
-            item.appendChild(informasi);
-            item.appendChild(sks);
-            item.appendChild(tombolHapus);
-
-            daftarPilihan.appendChild(item);
-        });
-    }
-}
-
-// 4. TOMBOL SIMPAN
-// async karena di dalamnya ada await (menunggu jawaban server)
-async function submitPilihan() {
-
-    // mengecek apakah sudah ada mata kuliah yang dipilih
-    if (pilihanMatkul.length === 0) {
-        tampilkanPesan("Silakan pilih mata kuliah terlebih dahulu!");
+    if (daftarMk.length === 0) {
+        wadah.innerHTML = '<p class="ob-note">Belum ada mata kuliah yang diberikan admin untuk Anda.</p>';
         return;
     }
 
-    // ambil id kelas saja dari semua pilihan, hasilnya misalnya ["AIF233101-A", "AIF233201-B"]
-    let idKelas = pilihanMatkul.map(function(matkul) {
-        return matkul.idKelas;
+    wadah.innerHTML = daftarMk.map((mk, i) => {
+        const r = ringkasan(mk);
+        return `<div class="field" data-mk="${esc(mk.kode)}">
+      <label class="field-label" id="lbl${i}">${esc(mk.kode)}</label>
+      <button type="button" class="field-box" aria-haspopup="true" aria-expanded="false" aria-labelledby="lbl${i}">
+        <span class="field-ico"><i class="fa-solid fa-book"></i></span>
+        <span class="field-name">${esc(mk.nama)}</span>
+        <span class="field-val ${r.ok ? "ok" : ""}">${r.teks}</span>
+        <i class="fa-solid fa-chevron-down field-caret"></i>
+      </button>
+      <div class="field-list hidden" role="radiogroup" aria-label="Kelas ${esc(mk.nama)}">
+        ${mk.kelas.map(k => `<label class="field-opt"><input type="radio" name="kelas-${esc(mk.kode)}" data-kelas="${esc(k.idKelas)}"><span>Kelas ${esc(k.namaKelas)}</span></label>`).join("")}
+      </div>
+    </div>`;
+    }).join("");
+}
+
+// tutup semua dropdown, kecuali satu yang sedang dibuka
+function tutupSemua(kecuali) {
+    document.querySelectorAll(".field").forEach(f => {
+        if (f === kecuali) return;
+        f.classList.remove("open");
+        f.querySelector(".field-list").classList.add("hidden");
+        f.querySelector(".field-box").setAttribute("aria-expanded", "false");
+    });
+}
+
+function pasangKlik() {
+    const wadah = $("daftarMatkul");
+
+    // buka / tutup dropdown (hanya satu terbuka sekali waktu)
+    wadah.addEventListener("click", e => {
+        const box = e.target.closest(".field-box");
+        if (!box) return;
+        const f = box.closest(".field");
+        const list = f.querySelector(".field-list");
+        const buka = list.classList.contains("hidden");
+        tutupSemua(f);
+        list.classList.toggle("hidden", !buka);
+        f.classList.toggle("open", buka);
+        box.setAttribute("aria-expanded", buka);
     });
 
-    // kirim ke backend untuk disimpan ke database
+    // pilih kelas: simpan pilihan, perbarui teks di kotak, lalu tutup dropdown-nya
+    wadah.addEventListener("change", e => {
+        const idKelas = e.target.dataset.kelas;
+        if (!idKelas) return;
+        const f = e.target.closest(".field");
+        const mk = daftarMk.find(x => x.kode === f.dataset.mk);
+
+        pilihan[mk.kode] = idKelas;
+
+        const r = ringkasan(mk);
+        const val = f.querySelector(".field-val");
+        val.innerHTML = r.teks;
+        val.classList.toggle("ok", r.ok);
+
+        tutupSemua(null);
+    });
+
+    // klik di luar dropdown = tutup
+    document.addEventListener("click", e => {
+        if (!e.target.closest(".field")) tutupSemua(null);
+    });
+}
+
+// ---------- Simpan ----------
+
+// async karena ada await (menunggu jawaban server)
+async function simpan() {
+    // semua mata kuliah harus sudah dipilih kelasnya, karena setelah disimpan tidak bisa diisi ulang
+    const belum = daftarMk.filter(mk => !pilihan[mk.kode]);
+    if (belum.length > 0) {
+        tampilkanPesan("Pilih kelas untuk: " + belum.map(mk => mk.nama).join(", ") + ".");
+        return;
+    }
+
+    // ambil idKelas saja, hasilnya misalnya ["AIF233101-A", "AIF233201-B"]
+    const idKelas = daftarMk.map(mk => pilihan[mk.kode]);
+
+    const tombol = $("tombolSimpan");
+    tombol.disabled = true;           // cegah klik dua kali
     try {
         await api("/portal/frs", { method: "POST", body: { idKelas: idKelas } });
     } catch (err) {
-        // gagal (misalnya FRS sudah ada): tampilkan pesan dan tetap di halaman ini
+        if (err.status === 401 || err.status === 403) { window.location.href = "/login/login.html"; return; }
         tampilkanPesan(err.message);
+        tombol.disabled = false;
         return;
     }
 
-    // berhasil: beri kabar lalu pindah ke halaman jadwal)
-    tampilkanPesan("Pilihan kelas berhasil disimpan!", function() {
-        // dijalankan setelah OK diklik
+    tampilkanPesan("Pilihan kelas berhasil disimpan!", function () {
         window.location.href = "jadwal.html";
     });
 }
 
-// jalankan muatMatkul() otomatis begitu halaman selesai dimuat
-document.addEventListener("DOMContentLoaded", muatMatkul);
+// ---------- Popup, nama user, keluar ----------
 
-// 5. MEMUAT DAFTAR MATA KULIAH DARI DATABASE
-async function muatMatkul() {
+function tampilkanPesan(teks, setelahTutup) {
+    const popup = $("popup");
+    $("popupTeks").textContent = teks;
+    popup.style.display = "flex";
+    $("popupTombol").onclick = function () {
+        popup.style.display = "none";
+        if (setelahTutup) setelahTutup();
+    };
+}
 
-    // tempat daftar mata kuliah akan ditaruh
-    let wadah = document.getElementById("daftarMatkul");
+async function keluar() {
+    try { await api("/auth/logout", { method: "POST" }); } catch { /* tetap lanjut ke login */ }
+    sessionStorage.clear();
+    window.location.href = "/login/login.html";
+}
 
-    // ambil data dari backend (endpoint yang barusan kita buat)
-    let daftar;
+// ---------- Mulai ----------
+
+document.addEventListener("DOMContentLoaded", async () => {
+    $("tombolSimpan").addEventListener("click", simpan);
+    $("tombolKeluar").addEventListener("click", keluar);
+
+    // 1) cek sesi: harus login sebagai mahasiswa
     try {
-        daftar = await api("/portal/frs/pilihan");
+        const user = await api("/auth/me");
+        if (user.role !== "mahasiswa") { window.location.href = "/login/login.html"; return; }
+        $("namaUser").textContent = user.nama;
     } catch (err) {
-        // kalau belum login / sesi habis, kembali ke halaman login
-        if (err.status === 401 || err.status === 403) {
-            window.location.href = "/login/login.html";
-            return;
-        }
+        if (err.status === 401 || err.status === 403) { window.location.href = "/login/login.html"; return; }
+    }
+
+    // 2) form hanya untuk pengisian pertama; kalau FRS sudah ada, langsung ke jadwal
+    try {
+        const frs = await api("/portal/frs/status");
+        if (frs.sudahIsi) { window.location.href = "jadwal.html"; return; }
+    } catch (err) {
         tampilkanPesan(err.message);
         return;
     }
 
-    // kosongkan tulisan "Memuat mata kuliah..."
-    wadah.innerHTML = "";
-
-    // buat satu bagian berjudul "Daftar Mata Kuliah"
-    let bagian = document.createElement("section");
-    bagian.className = "bagianMatkul";
-    bagian.innerHTML = '<h2 class="judulBagian"><span class="nomor">01</span> Daftar Mata Kuliah</h2>';
-
-    // untuk setiap mata kuliah dari database, buat satu kartu
-    daftar.forEach(function(mk) {
-
-        let kartu = document.createElement("div");
-        kartu.className = "matkul";
-
-        // baris atas kartu: kode dan SKS
-        let info = document.createElement("div");
-        info.className = "infoMatkul";
-
-        let kode = document.createElement("span");
-        kode.className = "kodeMatkul";
-        kode.textContent = mk.kode;
-
-        let sks = document.createElement("span");
-        sks.className = "sksMatkul";
-        sks.textContent = mk.sks + " SKS";
-
-        info.appendChild(kode);
-        info.appendChild(sks);
-
-        // nama mata kuliah, kalau diklik membuka pilihan kelas
-        let nama = document.createElement("div");
-        nama.className = "namaMatkul";
-        nama.innerHTML = "<p></p>";
-        nama.querySelector("p").textContent = mk.nama;
-        nama.onclick = function() {
-            bukaKelas(nama);
-        };
-
-        // daftar kelas (A, B, ...) milik mata kuliah ini
-        let pilihan = document.createElement("div");
-        pilihan.className = "pilihanKelas";
-
-        mk.kelas.forEach(function(k) {
-            let p = document.createElement("p");
-            p.textContent = "Kelas " + k.namaKelas;
-
-            // simpan id kelas di elemen ini, nanti dipakai untuk menyimpan ke database
-            p.dataset.idKelas = k.idKelas;
-
-            p.onclick = function() {
-                pilihKelas(p);
-            };
-            pilihan.appendChild(p);
-        });
-
-        // susun kartu lalu masukkan ke bagian
-        kartu.appendChild(info);
-        kartu.appendChild(nama);
-        kartu.appendChild(pilihan);
-        bagian.appendChild(kartu);
-    });
-    wadah.appendChild(bagian);
-}
-
-// menampilkan popup pesan
-function tampilkanPesan(teks, setelahTutup) {
-
-    let popup = document.getElementById("popup");
-
-    // isi tulisan popup lalu tampilkan (flex supaya kotaknya ada di tengah)
-    document.getElementById("popupTeks").textContent = teks;
-    popup.style.display = "flex";
-
-    // saat OK diklik: sembunyikan popup, lalu jalankan setelahTutup kalau ada
-    document.getElementById("popupTombol").onclick = function() {
-        popup.style.display = "none";
-        if (setelahTutup) {
-            setelahTutup();
-        }
-    };
-}
-
-// jalankan muatNama() otomatis begitu halaman selesai dimuat (berdampingan dengan muatMatkul)
-document.addEventListener("DOMContentLoaded", muatNama);
-
-// 6. MENAMPILKAN NAMA USER YANG SEDANG LOGIN
-async function muatNama() {
-
+    // 3) ambil daftar mata kuliah + kelasnya, lalu gambar dropdown
     try {
-        // tanya server: siapa yang sedang login di sesi ini?
-        let user = await api("/auth/me");
-
-        // taruh namanya di <span id="namaUser">
-        document.getElementById("namaUser").textContent = user.nama;
-
+        daftarMk = await api("/portal/frs/pilihan");
     } catch (err) {
-        // kalau sesi habis / belum login, kembali ke halaman login
-        if (err.status === 401 || err.status === 403) {
-            window.location.href = "/login/login.html";
-        }
+        if (err.status === 401 || err.status === 403) { window.location.href = "/login/login.html"; return; }
+        $("daftarMatkul").innerHTML = "";
+        tampilkanPesan(err.message);
+        return;
     }
-}
+    tampilkanDropdown();
+    pasangKlik();
+});
