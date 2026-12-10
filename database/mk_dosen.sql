@@ -6,15 +6,15 @@
 --
 -- Hasil:
 --   NID001 (Haryanto)  : RPL kelas A & B  + Manajemen Proyek kelas A
---   NID002 (Maria)     : PBW kelas A & B  + Visualisasi Data kelas A
+--   NID002 (Maria)     : PBW kelas A & B  + Struktur Diskret kelas A
 --   NID005             : Manajemen Proyek kelas B saja
---   NID006             : Visualisasi Data kelas B saja
+--   NID006             : Struktur Diskret kelas B saja
 -- Kelas yang dipindah sudah dicek: tidak bentrok dengan jadwal mengajar maupun jadwal mengawas dosen tujuan.
 
 BEGIN;
 
-UPDATE kelas SET nid = 'NID001' WHERE id_kelas = 'AIF233501-A';
-UPDATE kelas SET nid = 'NID002' WHERE id_kelas = 'AIF233601-A';
+UPDATE kelas SET nid = 'NID001' WHERE id_kelas = 'AIF233301-A';  -- Manajemen Proyek A
+UPDATE kelas SET nid = 'NID002' WHERE id_kelas = 'AIF232105-A';  -- Struktur Diskret A
 
 -- Konfirmasi kelas dihapus untuk dosen yang kelasnya berubah, supaya mereka melihat form
 -- "Konfirmasi kelas" lagi dan memilih kelas dari semua mata kuliah yang kini diampu.

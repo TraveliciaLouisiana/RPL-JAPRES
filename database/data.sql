@@ -1,55 +1,60 @@
--- JAPRES - data.sql
+-- data.sql
 BEGIN;
 
--- Admin (3 baris)
+-- Admin 
 INSERT INTO admin (id_admin, nama, email, password) VALUES
-  ('ADM001', 'Akbar Wirawan', 'akbar.wirawan@unpar.ac.id', 'admin123'),
-  ('ADM002', 'Doni Kurniawan', 'doni.kurniawan@unpar.ac.id', 'admin123'),
+  ('ADM001', 'Akbar Wirawan', 'akbar@unpar.ac.id', 'admin123'),
+  ('ADM002', 'Doni Kurniawan', 'doni@unpar.ac.id', 'admin123'),
   ('ADM003', 'Lina', 'lina@unpar.ac.id', 'admin123');
 
--- Dosen (6 baris)
+-- Dosen 
 INSERT INTO dosen (nid, nama, email, password, id_admin) VALUES
-  ('NID001', 'Dr. Haryanto Wijaya, M.T.', 'haryanto.wijaya@unpar.ac.id', 'dosen123', 'ADM001'),
-  ('NID002', 'Maria Susilowati, M.Kom.', 'maria.susilowati@unpar.ac.id', 'dosen123', 'ADM002'),
-  ('NID003', 'Dr. Agus Budiman, M.Sc.', 'agus.budiman@unpar.ac.id', 'dosen123', 'ADM003'),
-  ('NID004', 'Ir. Veronika Handayani, M.T.', 'veronika.handayani@unpar.ac.id', 'dosen123', 'ADM001'),
-  ('NID005', 'Dr. Bambang Kusuma, M.M.', 'bambang.kusuma@unpar.ac.id', 'dosen123', 'ADM002'),
-  ('NID006', 'Ratna Dewanti, Ph.D.', 'ratna.dewanti@unpar.ac.id', 'dosen123', 'ADM003');
+  ('NID001', 'Dr. Haryanto Wijaya, M.T.', 'haryanto@unpar.ac.id', 'dosen123', 'ADM001'),
+  ('NID002', 'Maria Susilowati, M.Kom.', 'maria@unpar.ac.id', 'dosen123', 'ADM002'),
+  ('NID003', 'Dr. Agus Budiman, M.Sc.', 'agus@unpar.ac.id', 'dosen123', 'ADM003'),
+  ('NID004', 'Ir. Veronika Handayani, M.T.', 'veronika@unpar.ac.id', 'dosen123', 'ADM001'),
+  ('NID005', 'Dr. Bambang Kusuma, M.M.', 'bambang@unpar.ac.id', 'dosen123', 'ADM002'),
+  ('NID006', 'Ratna Dewanti, Ph.D.', 'ratna@unpar.ac.id', 'dosen123', 'ADM003');
 
--- Mahasiswa (30 baris)
+-- Mahasiswa
 INSERT INTO mahasiswa (npm, nama, email, password, id_admin) VALUES
-  ('6182401101', 'Aditya Pratama', 'aditya.pratama@student.unpar.ac.id', 'mhs123', 'ADM001'),
-  ('6182401102', 'Bunga Maharani', 'bunga.maharani@student.unpar.ac.id', 'mhs123', 'ADM002'),
-  ('6182401103', 'Cahya Wijaya', 'cahya.wijaya@student.unpar.ac.id', 'mhs123', 'ADM003'),
-  ('6182401104', 'Dewi Lestari', 'dewi.lestari@student.unpar.ac.id', 'mhs123', 'ADM001'),
-  ('6182401105', 'Eko Prasetyo', 'eko.prasetyo@student.unpar.ac.id', 'mhs123', 'ADM002'),
-  ('6182401106', 'Farhan Alamsyah', 'farhan.alamsyah@student.unpar.ac.id', 'mhs123', 'ADM003'),
-  ('6182401107', 'Gita Permata', 'gita.permata@student.unpar.ac.id', 'mhs123', 'ADM001'),
-  ('6182401108', 'Hendra Gunawan', 'hendra.gunawan@student.unpar.ac.id', 'mhs123', 'ADM002'),
-  ('6182401109', 'Indah Puspita', 'indah.puspita@student.unpar.ac.id', 'mhs123', 'ADM003'),
-  ('6182401110', 'Joko Santoso', 'joko.santoso@student.unpar.ac.id', 'mhs123', 'ADM001'),
-  ('6182401111', 'Kirana Anjani', 'kirana.anjani@student.unpar.ac.id', 'mhs123', 'ADM002'),
-  ('6182401112', 'Lukas Hartono', 'lukas.hartono@student.unpar.ac.id', 'mhs123', 'ADM003'),
-  ('6182401113', 'Maya Sari', 'maya.sari@student.unpar.ac.id', 'mhs123', 'ADM001'),
-  ('6182401114', 'Nadia Rahma', 'nadia.rahma@student.unpar.ac.id', 'mhs123', 'ADM002'),
-  ('6182401115', 'Oscar Wibowo', 'oscar.wibowo@student.unpar.ac.id', 'mhs123', 'ADM003'),
-  ('6182501101', 'Putri Ayu', 'putri.ayu@student.unpar.ac.id', 'mhs123', 'ADM001'),
-  ('6182501102', 'Qori Ramadhan', 'qori.ramadhan@student.unpar.ac.id', 'mhs123', 'ADM002'),
-  ('6182501103', 'Rizky Firmansyah', 'rizky.firmansyah@student.unpar.ac.id', 'mhs123', 'ADM003'),
-  ('6182501104', 'Salsabila Putri', 'salsabila.putri@student.unpar.ac.id', 'mhs123', 'ADM001'),
-  ('6182501105', 'Tegar Nugroho', 'tegar.nugroho@student.unpar.ac.id', 'mhs123', 'ADM002'),
-  ('6182501106', 'Ursula Maria', 'ursula.maria@student.unpar.ac.id', 'mhs123', 'ADM003'),
-  ('6182501107', 'Vino Kurniawan', 'vino.kurniawan@student.unpar.ac.id', 'mhs123', 'ADM001'),
-  ('6182501108', 'Winda Safitri', 'winda.safitri@student.unpar.ac.id', 'mhs123', 'ADM002'),
-  ('6182501109', 'Yoga Saputra', 'yoga.saputra@student.unpar.ac.id', 'mhs123', 'ADM003'),
-  ('6182501110', 'Zahra Amelia', 'zahra.amelia@student.unpar.ac.id', 'mhs123', 'ADM001'),
-  ('6182501111', 'Alvin Setiawan', 'alvin.setiawan@student.unpar.ac.id', 'mhs123', 'ADM002'),
-  ('6182501112', 'Bella Christina', 'bella.christina@student.unpar.ac.id', 'mhs123', 'ADM003'),
-  ('6182501113', 'Clarissa Tan', 'clarissa.tan@student.unpar.ac.id', 'mhs123', 'ADM001'),
-  ('6182501114', 'Daniel Susanto', 'daniel.susanto@student.unpar.ac.id', 'mhs123', 'ADM002'),
-  ('6182501115', 'Evelyn Gunadi', 'evelyn.gunadi@student.unpar.ac.id', 'mhs123', 'ADM003');
+  ('6182401101', 'Aditya Pratama', '6182401101@student.unpar.ac.id', 'mhs123', 'ADM001'),
+  ('6182401102', 'Bunga Maharani', '6182401102@student.unpar.ac.id', 'mhs123', 'ADM002'),
+  ('6182401103', 'Cahya Wijaya', '6182401103@student.unpar.ac.id', 'mhs123', 'ADM003'),
+  ('6182401104', 'Dewi Lestari', '6182401104@student.unpar.ac.id', 'mhs123', 'ADM001'),
+  ('6182401105', 'Eko Prasetyo', '6182401105@student.unpar.ac.id', 'mhs123', 'ADM002'),
+  ('6182401106', 'Farhan Alamsyah', '6182401106@student.unpar.ac.id', 'mhs123', 'ADM003'),
+  ('6182401107', 'Gita Permata', '6182401107@student.unpar.ac.id', 'mhs123', 'ADM001'),
+  ('6182401108', 'Hendra Gunawan', '6182401108@student.unpar.ac.id', 'mhs123', 'ADM002'),
+  ('6182401109', 'Indah Puspita', '6182401109@student.unpar.ac.id', 'mhs123', 'ADM003'),
+  ('6182401110', 'Joko Santoso', '6182401110@student.unpar.ac.id', 'mhs123', 'ADM001'),
+  ('6182401111', 'Kirana Anjani', '6182401111@student.unpar.ac.id', 'mhs123', 'ADM002'),
+  ('6182401112', 'Lukas Hartono', '6182401112@student.unpar.ac.id', 'mhs123', 'ADM003'),
+  ('6182401113', 'Maya Sari', '6182401113@student.unpar.ac.id', 'mhs123', 'ADM001'),
+  ('6182401114', 'Nadia Rahma', '6182401114@student.unpar.ac.id', 'mhs123', 'ADM002'),
+  ('6182401115', 'Oscar Wibowo', '6182401115@student.unpar.ac.id', 'mhs123', 'ADM003'),
+  ('6182501101', 'Putri Ayu', '6182501101@student.unpar.ac.id', 'mhs123', 'ADM001'),
+  ('6182501102', 'Qori Ramadhan', '6182501102@student.unpar.ac.id', 'mhs123', 'ADM002'),
+  ('6182501103', 'Rizky Firmansyah', '6182501103@student.unpar.ac.id', 'mhs123', 'ADM003'),
+  ('6182501104', 'Salsabila Putri', '6182501104@student.unpar.ac.id', 'mhs123', 'ADM001'),
+  ('6182501105', 'Tegar Nugroho', '6182501105@student.unpar.ac.id', 'mhs123', 'ADM002'),
+  ('6182501106', 'Ursula Maria', '6182501106@student.unpar.ac.id', 'mhs123', 'ADM003'),
+  ('6182501107', 'Vino Kurniawan', '6182501107@student.unpar.ac.id', 'mhs123', 'ADM001'),
+  ('6182501108', 'Winda Safitri', '6182501108@student.unpar.ac.id', 'mhs123', 'ADM002'),
+  ('6182501109', 'Yoga Saputra', '6182501109@student.unpar.ac.id', 'mhs123', 'ADM003'),
+  ('6182501110', 'Zahra Amelia', '6182501110@student.unpar.ac.id', 'mhs123', 'ADM001'),
+  ('6182501111', 'Alvin Setiawan', '6182501111@student.unpar.ac.id', 'mhs123', 'ADM002'),
+  ('6182501112', 'Bella Christina', '6182501112@student.unpar.ac.id', 'mhs123', 'ADM003'),
+  ('6182501113', 'Clarissa Tan', '6182501113@student.unpar.ac.id', 'mhs123', 'ADM001'),
+  ('6182501114', 'Daniel Susanto', '6182501114@student.unpar.ac.id', 'mhs123', 'ADM002'),
+  ('6182501115', 'Evelyn Gunadi', '6182501115@student.unpar.ac.id', 'mhs123', 'ADM003'),
+  ('6182301036', 'Vilya Anggi Salvina', '6182301036@student.unpar.ac.id', 'mhs123', 'ADM001'),
+  ('6182401005', 'Audrianna', '6182401005@student.unpar.ac.id', 'mhs123', 'ADM002'),
+  ('6182401012', 'Travelicia L. S.', '6182401012@student.unpar.ac.id', 'mhs123', 'ADM003'),
+  ('6182401060', 'Sheryl Kimora', '6182401060@student.unpar.ac.id', 'mhs123', 'ADM001'),
+  ('6182401085', 'Rayzan Wirayuda', '6182401085@student.unpar.ac.id', 'mhs123', 'ADM002');
 
--- Mata_Kuliah (6 baris)
+-- Mata_Kuliah
 INSERT INTO mata_kuliah (kode_mk, nama_mk, sks) VALUES
   ('AIF233101', 'Rekayasa Perangkat Lunak', 3),
   ('AIF233201', 'Pemrograman Berbasis Web', 3),
@@ -58,7 +63,7 @@ INSERT INTO mata_kuliah (kode_mk, nama_mk, sks) VALUES
   ('AIF233301', 'Manajemen Proyek', 2),
   ('AIF232105', 'Struktur Diskret', 3);
 
--- Kelas (12 baris)
+-- Kelas
 INSERT INTO kelas (id_kelas, nama_kelas, semester, kode_mk, nid) VALUES
   ('AIF233101-A', 'A', 'Ganjil 2026/2027', 'AIF233101', 'NID001'),
   ('AIF233101-B', 'B', 'Ganjil 2026/2027', 'AIF233101', 'NID001'),
@@ -73,7 +78,29 @@ INSERT INTO kelas (id_kelas, nama_kelas, semester, kode_mk, nid) VALUES
   ('AIF232105-A', 'A', 'Ganjil 2026/2027', 'AIF232105', 'NID006'),
   ('AIF232105-B', 'B', 'Ganjil 2026/2027', 'AIF232105', 'NID006');
 
--- Jadwal_Kuliah (24 baris)
+-- Kalender_Akademik
+-- Satu semester = 16 minggu: 7 minggu kuliah -> 1 minggu UTS -> 7 minggu kuliah -> 1 minggu UAS.
+-- Kuliah tidak berlangsung di minggu UTS/UAS, dan ujian hanya boleh di minggu UTS/UAS (jadwal kuliah dan ujian terpisah).
+-- tgl_mulai = Senin, tgl_selesai = Jumat.
+INSERT INTO kalender_akademik (id_kalender, semester, minggu_ke, jenis, tgl_mulai, tgl_selesai) VALUES
+  ('KAL01', 'Ganjil 2026/2027', 1, 'KULIAH', '2026-08-24', '2026-08-28'),
+  ('KAL02', 'Ganjil 2026/2027', 2, 'KULIAH', '2026-08-31', '2026-09-04'),
+  ('KAL03', 'Ganjil 2026/2027', 3, 'KULIAH', '2026-09-07', '2026-09-11'),
+  ('KAL04', 'Ganjil 2026/2027', 4, 'KULIAH', '2026-09-14', '2026-09-18'),
+  ('KAL05', 'Ganjil 2026/2027', 5, 'KULIAH', '2026-09-21', '2026-09-25'),
+  ('KAL06', 'Ganjil 2026/2027', 6, 'KULIAH', '2026-09-28', '2026-10-02'),
+  ('KAL07', 'Ganjil 2026/2027', 7, 'KULIAH', '2026-10-05', '2026-10-09'),
+  ('KAL08', 'Ganjil 2026/2027', 8, 'UTS', '2026-10-12', '2026-10-16'),
+  ('KAL09', 'Ganjil 2026/2027', 9, 'KULIAH', '2026-10-19', '2026-10-23'),
+  ('KAL10', 'Ganjil 2026/2027', 10, 'KULIAH', '2026-10-26', '2026-10-30'),
+  ('KAL11', 'Ganjil 2026/2027', 11, 'KULIAH', '2026-11-02', '2026-11-06'),
+  ('KAL12', 'Ganjil 2026/2027', 12, 'KULIAH', '2026-11-09', '2026-11-13'),
+  ('KAL13', 'Ganjil 2026/2027', 13, 'KULIAH', '2026-11-16', '2026-11-20'),
+  ('KAL14', 'Ganjil 2026/2027', 14, 'KULIAH', '2026-11-23', '2026-11-27'),
+  ('KAL15', 'Ganjil 2026/2027', 15, 'KULIAH', '2026-11-30', '2026-12-04'),
+  ('KAL16', 'Ganjil 2026/2027', 16, 'UAS', '2026-12-07', '2026-12-11');
+
+-- Jadwal_Kuliah (pola mingguan, berlaku di minggu KULIAH saja; tidak berlaku di minggu UTS/UAS)
 INSERT INTO jadwal_kuliah (id_jadwal_kuliah, hari, ruangan, jam_mulai, jam_selesai, id_kelas) VALUES
   ('JK001', 'Senin', '9211', '14:50', '16:30', 'AIF233101-A'),
   ('JK002', 'Rabu', '9111', '07:00', '08:40', 'AIF233101-A'),
@@ -100,7 +127,9 @@ INSERT INTO jadwal_kuliah (id_jadwal_kuliah, hari, ruangan, jam_mulai, jam_seles
   ('JK023', 'Jumat', '9115', '13:00', '14:40', 'AIF232105-B'),
   ('JK024', 'Senin', '9111', '13:00', '14:40', 'AIF232105-B');
 
--- Jadwal_Ujian (24 baris)
+-- Jadwal_Ujian (terpisah dari jadwal kuliah)
+--   UTS: minggu ke-8  (12-16 Okt 2026)    UAS: minggu ke-16 (7-11 Des 2026)
+--   Tiap mata kuliah punya slot ujian sendiri, jadi tidak ada mahasiswa yang ujiannya bentrok.
 INSERT INTO jadwal_ujian (id_jadwal_ujian, jenis_ujian, tanggal_ujian, jam_mulai, jam_selesai, id_kelas) VALUES
   ('JU001', 'UTS', '2026-10-12', '08:00', '10:00', 'AIF233101-A'),
   ('JU002', 'UAS', '2026-12-11', '10:30', '12:30', 'AIF233101-A'),
@@ -127,7 +156,7 @@ INSERT INTO jadwal_ujian (id_jadwal_ujian, jenis_ujian, tanggal_ujian, jam_mulai
   ('JU023', 'UTS', '2026-10-16', '10:30', '12:30', 'AIF232105-B'),
   ('JU024', 'UAS', '2026-12-07', '08:00', '10:00', 'AIF232105-B');
 
--- Jadwal_Pengawas_Ujian (19 baris)
+-- Jadwal_Pengawas_Ujian (semua jatuh di minggu UTS/UAS dan sesuai slot jadwal_ujian)
 INSERT INTO jadwal_pengawas_ujian (id_pengawas, tanggal, jam_mulai, jam_selesai, nid) VALUES
   ('PW001', '2026-10-13', '10:30', '12:30', 'NID001'),
   ('PW002', '2026-12-09', '10:30', '12:30', 'NID001'),
@@ -149,7 +178,7 @@ INSERT INTO jadwal_pengawas_ujian (id_pengawas, tanggal, jam_mulai, jam_selesai,
   ('PW018', '2026-12-11', '10:30', '12:30', 'NID006'),
   ('PW019', '2026-10-12', '13:30', '15:30', 'NID004');
 
--- FRS_Mengambil (131 baris)
+-- FRS_Mengambil
 INSERT INTO frs_mengambil (npm, id_kelas) VALUES
   ('6182401101', 'AIF233105-A'),
   ('6182401101', 'AIF232105-A'),
@@ -281,9 +310,34 @@ INSERT INTO frs_mengambil (npm, id_kelas) VALUES
   ('6182501115', 'AIF233301-A'),
   ('6182501115', 'AIF233201-A'),
   ('6182501115', 'AIF232105-B'),
-  ('6182501115', 'AIF233107-A');
+  ('6182501115', 'AIF233107-A'),
+  ('6182301036', 'AIF233101-A'),
+  ('6182301036', 'AIF233201-A'),
+  ('6182301036', 'AIF233105-A'),
+  ('6182301036', 'AIF233107-A'),
+  ('6182301036', 'AIF233301-A'),
+  ('6182401005', 'AIF233101-A'),
+  ('6182401005', 'AIF233201-A'),
+  ('6182401005', 'AIF233105-A'),
+  ('6182401005', 'AIF233107-A'),
+  ('6182401005', 'AIF232105-B'),
+  ('6182401012', 'AIF233101-A'),
+  ('6182401012', 'AIF233201-A'),
+  ('6182401012', 'AIF233105-A'),
+  ('6182401012', 'AIF233301-A'),
+  ('6182401012', 'AIF232105-A'),
+  ('6182401060', 'AIF233201-A'),
+  ('6182401060', 'AIF233105-A'),
+  ('6182401060', 'AIF233107-A'),
+  ('6182401060', 'AIF233301-A'),
+  ('6182401060', 'AIF232105-B'),
+  ('6182401085', 'AIF233101-A'),
+  ('6182401085', 'AIF233201-A'),
+  ('6182401085', 'AIF233107-A'),
+  ('6182401085', 'AIF233301-A'),
+  ('6182401085', 'AIF232105-B');
 
--- Tugas_Besar (6 baris)
+-- Tugas_Besar
 INSERT INTO tugas_besar (id_tugas_besar, kode_mk, semester, kuota, durasi_presentasi) VALUES
   ('TB01', 'AIF233101', 'Ganjil 2026/2027', 5, 30),
   ('TB02', 'AIF233201', 'Ganjil 2026/2027', 5, 25),
@@ -292,7 +346,7 @@ INSERT INTO tugas_besar (id_tugas_besar, kode_mk, semester, kuota, durasi_presen
   ('TB05', 'AIF233301', 'Ganjil 2026/2027', 4, 20),
   ('TB06', 'AIF232105', 'Ganjil 2026/2027', 5, 25);
 
--- Kelompok (27 baris)
+-- Kelompok
 INSERT INTO kelompok (id_kelompok, nama_kelompok, id_tugas_besar) VALUES
   ('KLP-RPL-01', 'Kelompok 1', 'TB01'),
   ('KLP-RPL-02', 'Kelompok 2', 'TB01'),
@@ -322,7 +376,7 @@ INSERT INTO kelompok (id_kelompok, nama_kelompok, id_tugas_besar) VALUES
   ('KLP-SD-04', 'Kelompok 4', 'TB06'),
   ('KLP-SD-05', 'Kelompok 5', 'TB06');
 
--- Anggota_Kelompok (119 baris)
+-- Anggota_Kelompok
 INSERT INTO anggota_kelompok (id_kelompok, npm) VALUES
   ('KLP-RPL-01', '6182401109'),
   ('KLP-RPL-01', '6182501115'),
@@ -444,7 +498,7 @@ INSERT INTO anggota_kelompok (id_kelompok, npm) VALUES
   ('KLP-SD-05', '6182401110'),
   ('KLP-SD-05', '6182401109');
 
--- Presentasi (17 baris)
+-- Presentasi (semua di minggu kuliah ke-14 dan ke-15, tidak di minggu UAS)
 INSERT INTO presentasi (id_presentasi, tanggal, jam_mulai, jam_selesai, ruangan, id_kelompok, nid) VALUES
   ('PR001', '2026-11-23', '07:00', '07:30', '9018', 'KLP-RPL-01', 'NID001'),
   ('PR002', '2026-11-24', '16:30', '17:00', '9211', 'KLP-DAG-02', 'NID004'),
@@ -456,12 +510,12 @@ INSERT INTO presentasi (id_presentasi, tanggal, jam_mulai, jam_selesai, ruangan,
   ('PR008', '2026-12-02', '15:00', '15:20', '9115', 'KLP-AI-03', 'NID003'),
   ('PR009', '2026-12-03', '09:30', '09:55', '9016', 'KLP-PBW-02', 'NID002'),
   ('PR010', '2026-12-03', '13:00', '13:25', '9211', 'KLP-PBW-05', 'NID002'),
-  ('PR011', '2026-12-07', '10:00', '10:30', '9018', 'KLP-RPL-02', 'NID001'),
-  ('PR012', '2026-12-07', '12:30', '12:50', '9212', 'KLP-AI-02', 'NID003'),
-  ('PR013', '2026-12-09', '09:00', '09:20', '9111', 'KLP-AI-04', 'NID003'),
-  ('PR014', '2026-12-11', '14:00', '14:25', '9113', 'KLP-SD-05', 'NID006'),
-  ('PR015', '2026-12-11', '13:00', '13:30', '9111', 'KLP-DAG-03', 'NID004'),
-  ('PR016', '2026-12-11', '14:30', '14:55', '9016', 'KLP-SD-04', 'NID006'),
-  ('PR017', '2026-12-11', '15:00', '15:25', '9111', 'KLP-PBW-01', 'NID002');
+  ('PR011', '2026-11-30', '08:00', '08:30', '9018', 'KLP-RPL-02', 'NID001'),
+  ('PR012', '2026-11-30', '12:30', '12:50', '9212', 'KLP-AI-02', 'NID003'),
+  ('PR013', '2026-12-02', '09:00', '09:20', '9111', 'KLP-AI-04', 'NID003'),
+  ('PR014', '2026-12-04', '12:30', '12:55', '9113', 'KLP-SD-05', 'NID006'),
+  ('PR015', '2026-12-04', '10:00', '10:30', '9111', 'KLP-DAG-03', 'NID004'),
+  ('PR016', '2026-12-04', '10:00', '10:25', '9016', 'KLP-SD-04', 'NID006'),
+  ('PR017', '2026-12-04', '14:00', '14:25', '9111', 'KLP-PBW-01', 'NID002');
 
 COMMIT;

@@ -166,7 +166,7 @@ function refreshShell() {
 
   if (el) {
     el.textContent =
-      `Informatika UNPAR • Tahun Akademik ${STUDENT.tahun} • ${c.short} • Kelas ${c.kelas}`;
+      `Informatika UNPAR • Tahun Akademik ${STUDENT.tahun}`;
   }
 
   // Mengisi dropdown mata kuliah di sidebar

@@ -20,9 +20,14 @@ CREATE TABLE IF NOT EXISTS konfirmasi_kelas (
 
 -- Halaman Form Mahasiswa
 -- Reset data mahasiswa untuk mencoba halaman Form Mahasiswa 
--- Contoh akun  : evelyn.gunadi@student.unpar.ac.id 
+-- Contoh akun  : 6182501115@student.unpar.ac.id (email mahasiswa = NPM)
 -- NPM          : 6182501115
 -- Password     : mhs123
 -- Query di bawah menghapus kelompok dan kelas yang sudah dipilih, sehingga saat login halaman form FRS muncul lagi.
 DELETE FROM anggota_kelompok WHERE npm = '6182501115';  -- keluar dari kelompok
 DELETE FROM frs_mengambil    WHERE npm = '6182501115';  -- kelas A/B yang sudah dipilih
+
+-- Mahasiswa tim (Vilya, Audrianna, Travelicia, Sheryl, Rayzan) sudah punya FRS di data.sql.
+-- Untuk mencoba form pilih kelas dengan akun mereka, hapus tanda -- pada dua baris di bawah (ganti npm sesuai akun):
+-- DELETE FROM anggota_kelompok WHERE npm = '6182401085';
+-- DELETE FROM frs_mengambil    WHERE npm = '6182401085';

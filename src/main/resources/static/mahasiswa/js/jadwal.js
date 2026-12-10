@@ -192,6 +192,7 @@ function setWeekHeaders(iso) {
   });
 }
 
+
 function showDetail(card) {
   const d = card.dataset;
 
@@ -211,13 +212,17 @@ function showDetail(card) {
 
   byId("modalBody").innerHTML = rows;
 
-  // Tombol hapus hanya muncul untuk kegiatan tambahan
   const deleteBtn = byId("deleteActivityBtn");
-
   deleteBtn.classList.toggle("hidden", d.kind !== "extra");
-
-  // Simpan ID kegiatan yang sedang dibuka
   deleteBtn.dataset.id = d.id || "";
+
+  // Ubah warna popup hanya untuk jadwal presentasi
+  const modal = document.querySelector("#scheduleModal .modal");
+
+  modal.classList.toggle(
+    "presentation-modal",
+    d.kind === "presentation" || d.kind === "presentasi"
+  );
 
   openModal("scheduleModal");
 }

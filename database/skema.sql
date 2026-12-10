@@ -12,6 +12,7 @@ DROP TABLE IF EXISTS kelas                 CASCADE;
 DROP TABLE IF EXISTS mata_kuliah           CASCADE;
 DROP TABLE IF EXISTS mahasiswa             CASCADE;
 DROP TABLE IF EXISTS dosen                 CASCADE;
+DROP TABLE IF EXISTS kalender_akademik     CASCADE;
 DROP TABLE IF EXISTS admin                 CASCADE;
 
 CREATE TABLE admin (
@@ -19,6 +20,19 @@ CREATE TABLE admin (
     nama       VARCHAR(100) NOT NULL,
     email      VARCHAR(100) NOT NULL UNIQUE,
     password   VARCHAR(255) NOT NULL
+);
+
+-- Kalender akademik: 1 semester = 7 minggu kuliah, 1 minggu UTS, 7 minggu kuliah, 1 minggu UAS.
+-- Jadwal kuliah berulang tiap minggu KULIAH saja, jadwal ujian hanya di minggu UTS / UAS.
+CREATE TABLE kalender_akademik (
+    id_kalender VARCHAR(10) PRIMARY KEY,
+    semester    VARCHAR(20) NOT NULL,
+    minggu_ke   INT         NOT NULL CHECK (minggu_ke > 0),
+    jenis       VARCHAR(10) NOT NULL CHECK (jenis IN ('KULIAH','UTS','UAS')),
+    tgl_mulai   DATE        NOT NULL,   -- Senin
+    tgl_selesai DATE        NOT NULL,   -- Jumat
+    UNIQUE (semester, minggu_ke),
+    CHECK (tgl_selesai >= tgl_mulai)
 );
 
 CREATE TABLE dosen (
