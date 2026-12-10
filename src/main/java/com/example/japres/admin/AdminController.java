@@ -72,16 +72,6 @@ public class AdminController {
         return ResponseEntity.status(HttpStatus.CREATED).build();
     }
 
-    @PutMapping("/{jenis}/{kunci}")
-    public ResponseEntity<Void> ubah(@PathVariable("jenis") String jenis,
-            @PathVariable("kunci") String kunci,
-            @RequestBody Map<String, String> isian,
-            HttpServletRequest request) {
-        wajibAdmin(request);
-        service.ubah(JenisData.dari(jenis), kunci, isian);
-        return ResponseEntity.noContent().build();
-    }
-
     @DeleteMapping("/{jenis}/{kunci}")
     public ResponseEntity<Void> hapus(@PathVariable("jenis") String jenis,
             @PathVariable("kunci") String kunci,
