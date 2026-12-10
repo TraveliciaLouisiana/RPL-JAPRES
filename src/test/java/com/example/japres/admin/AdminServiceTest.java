@@ -24,6 +24,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  *   Graf alir dipecah per jenis supaya terbaca:
  *   MAHASISWA    : M1 NPM bukan 10 digit?  M2 email tidak valid?  M3 kode_mk tidak ada?         V(G) = 4  (MV1..MV4)
  *   DOSEN        : D1 NID bukan huruf/angka?  D2 email tidak valid?                              V(G) = 3  (DV1..DV3)
+ *   M2 / D2 = cekDomainEmail, keputusan majemuk: E1 format email salah?  E2 domain bukan domain kampus?
+ *     (mahasiswa @student.unpar.ac.id, dosen @unpar.ac.id). Tiap kondisi diuji sendiri (MV2a/MV2b, DV2a/DV2b).
  *   MATA_KULIAH  : S1 sks < 1?  S2 sks > 9?                                                       V(G) = 3  (SV1..SV3)
  *   KELAS        : K1 nama_kelas bukan 1 huruf kapital?  K2 kode_mk tidak ada?  K3 NID tidak ada? V(G) = 4  (KV1..KV4)
  *   JADWAL_KULIAH: H1 hari bukan Senin-Jumat?  H2 kelas tidak ada?  lalu cekJam                   V(G) = 3  (HV1..HV3)
@@ -34,6 +36,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  *
  * tambah(jenis, isian, admin): T1 ada error validasi?  T2 data sudah ada?  T3 jenis MAHASISWA?
  *   T4 profil mahasiswa sudah ada?  T5 for: masih ada perintah SQL?  T6 DataIntegrityViolation?
+ *   (+ T7 email sudah dipakai akun lain? -> 409; dilewati bila profil mahasiswa sudah ada, lihat TB7)
  *   V(G) = 6 + 1 = 7 (TB1..TB6). Jalur "T5 tanpa iterasi" tidak mungkin dilalui (siapkan() selalu
  *   menghasilkan minimal 1 perintah), sehingga basis yang bisa dieksekusi berisi 6 jalur.
  *
@@ -107,10 +110,16 @@ class AdminServiceTest {
                 400, "NPM 618240199 harus 10 digit angka.");
     }
 
-    @Test // MV2: M2 benar -> email tanpa domain
+    @Test // MV2a: M2 benar lewat E1 -> format email salah (tanpa titik setelah @)
     void mahasiswa_emailTidakValid_ditolak() {
         ditolak(JenisData.MAHASISWA, mhs("6182401999", "budi@unpar", "AIF233101"),
-                400, "email budi@unpar nggak valid.");
+                400, "email budi@unpar harus pakai domain @student.unpar.ac.id.");
+    }
+
+    @Test // MV2b: M2 benar lewat E2 -> format benar, tapi domain dosen (@unpar.ac.id) dipakai mahasiswa
+    void mahasiswa_emailDomainDosen_ditolak() {
+        ditolak(JenisData.MAHASISWA, mhs("6182401999", "budi@unpar.ac.id", "AIF233101"),
+                400, "email budi@unpar.ac.id harus pakai domain @student.unpar.ac.id.");
     }
 
     @Test // MV3: M3 benar -> mata kuliah belum diimpor
@@ -135,10 +144,28 @@ class AdminServiceTest {
                 400, "NID cuma boleh huruf dan angka.");
     }
 
-    @Test // DV2: D2 benar -> email dengan spasi
+    @Test // DV2a: D2 benar lewat E1 -> format email salah (ada spasi)
     void dosen_emailTidakValid_ditolak() {
         ditolak(JenisData.DOSEN, baris("nid", "NID777", "nama", "Andi", "email", "andi @unpar.ac.id"),
-                400, "email andi @unpar.ac.id nggak valid.");
+                400, "email andi @unpar.ac.id harus pakai domain @unpar.ac.id.");
+    }
+
+    @Test // DV2b: D2 benar lewat E2 -> format benar, domain luar kampus
+    void dosen_emailDomainLuar_ditolak() {
+        ditolak(JenisData.DOSEN, baris("nid", "NID777", "nama", "Andi", "email", "andi@gmail.com"),
+                400, "email andi@gmail.com harus pakai domain @unpar.ac.id.");
+    }
+
+    @Test // DV2b (nilai batas): domain mahasiswa berakhiran "unpar.ac.id" tapi BUKAN "@unpar.ac.id" -> ditolak
+    void dosen_emailDomainMahasiswa_ditolak() {
+        ditolak(JenisData.DOSEN, baris("nid", "NID777", "nama", "Andi", "email", "andi@student.unpar.ac.id"),
+                400, "email andi@student.unpar.ac.id harus pakai domain @unpar.ac.id.");
+    }
+
+    @Test // E2 tidak peka huruf besar/kecil: domain ditulis kapital tetap diterima
+    void dosen_emailDomainKapital_diterima() {
+        service.tambah(JenisData.DOSEN, baris("nid", "NID777", "nama", "Andi", "email", "Andi@UNPAR.AC.ID"), "ADM002");
+        assertEquals(1, db.insertKe("dosen").size());
     }
 
     @Test // DV3: semua salah -> valid; password awal = NID
@@ -298,14 +325,14 @@ class AdminServiceTest {
     void tambah_sudahAda_409() {
         db.ada("dosen.nid", "NID777");
         ditolak(JenisData.DOSEN, baris("nid", "NID777", "nama", "Andi", "email", "andi@unpar.ac.id"),
-                409, "NID777 udah ada di sistem.");
+                409, "NID777 sudah ada di sistem.");
     }
 
     @Test // TB2 untuk MAHASISWA: kunci = npm|kode_mk, jadi mata kuliah yang sama ditolak
     void tambah_mahasiswaMataKuliahSamaSudahAda_409() {
         db.ada("mahasiswa_mk", "6182401999|AIF233101");
         ditolak(JenisData.MAHASISWA, mhs("6182401999", "budi@student.unpar.ac.id", "AIF233101"),
-                409, "6182401999|AIF233101 udah ada di sistem.");
+                409, "Mahasiswa 6182401999 sudah mengambil mata kuliah AIF233101.");
     }
 
     @Test // TB3: T3 salah (bukan mahasiswa) -> satu INSERT (lihat dosen_valid_disimpan)
@@ -336,6 +363,13 @@ class AdminServiceTest {
                 service.tambah(JenisData.DOSEN, baris("nid", "NID779", "nama", "Tono", "email", "tono@unpar.ac.id"), "ADM999"));
         assertEquals(409, e.getStatus().value());
         assertEquals("data nggak bisa disimpan. cek lagi data yang dirujuk (mata kuliah, dosen, kelas, atau admin).", e.getMessage());
+    }
+
+    @Test // TB7: T7 benar -> email sudah dipakai akun lain = 409, tidak ada yang disimpan
+    void tambah_emailSudahDipakai_409() {
+        db.ada("dosen.email", "andi@unpar.ac.id");
+        ditolak(JenisData.DOSEN, baris("nid", "NID780", "nama", "Andi", "email", "andi@unpar.ac.id"),
+                409, "email andi@unpar.ac.id sudah dipakai akun lain.");
     }
 
     // ================================================================ hapus (V(G) = 4)

@@ -100,7 +100,7 @@ class AdminServiceImporTest {
     void impor_adaBarisSalah_semuaBatal() {
         HasilImport h = service.impor(JenisData.DOSEN,
                 List.of(dosen("NID101", "a@unpar.ac.id"), dosen("NID102", "bukan-email")), "ADM001");
-        assertEquals(new HasilImport(0, 0, List.of("baris 3: email bukan-email nggak valid.")), h);
+        assertEquals(new HasilImport(0, 0, List.of("baris 3: email bukan-email harus pakai domain @unpar.ac.id.")), h);
         assertEquals(0, db.insertKe("dosen").size());
         assertEquals(List.of("Data Dosen", "Gagal", 0, 0), List.of(riwayat()));
     }
