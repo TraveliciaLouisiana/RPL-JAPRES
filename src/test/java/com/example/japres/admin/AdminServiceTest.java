@@ -22,7 +22,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  *
  * validasi(jenis, baris), bagian bersama:  C1 for: masih ada kolom?  C2 kolom kosong?  + switch 6 jenis (5 keputusan).
  *   Graf alir dipecah per jenis supaya terbaca:
- *   MAHASISWA    : M1 NPM bukan 10 digit?  M2 email tidak valid?  M3 kode_mk tidak ada?         V(G) = 4  (MV1..MV4)
+ *   MAHASISWA    : M1 NPM bukan 10 digit?  M2 email tidak valid?  M3 email bukan NPM@?  M4 kode_mk tidak ada?  V(G) = 5  (MV1..MV5)
  *   DOSEN        : D1 NID bukan huruf/angka?  D2 email tidak valid?                              V(G) = 3  (DV1..DV3)
  *   M2 / D2 = cekDomainEmail, keputusan majemuk: E1 format email salah?  E2 domain bukan domain kampus?
  *     (mahasiswa @student.unpar.ac.id, dosen @unpar.ac.id). Tiap kondisi diuji sendiri (MV2a/MV2b, DV2a/DV2b).
@@ -104,7 +104,7 @@ class AdminServiceTest {
 
     // ================================================================ validasi: MAHASISWA (V(G) = 4)
 
-    @Test // MV1: M1 benar -> NPM 9 digit (nilai batas: 10 digit boleh, lihat MV4)
+    @Test // MV1: M1 benar -> NPM 9 digit (nilai batas: 10 digit boleh, lihat MV5)
     void mahasiswa_npmBukan10Digit_ditolak() {
         ditolak(JenisData.MAHASISWA, mhs("618240199", "budi@student.unpar.ac.id", "AIF233101"),
                 400, "NPM 618240199 harus 10 digit angka.");
@@ -122,16 +122,22 @@ class AdminServiceTest {
                 400, "email budi@unpar.ac.id harus pakai domain @student.unpar.ac.id.");
     }
 
-    @Test // MV3: M3 benar -> mata kuliah belum diimpor
+    @Test // MV3: M3 benar -> domain benar, tapi bagian sebelum @ bukan NPM mahasiswa itu
+    void mahasiswa_emailBukanNpm_ditolak() {
+        ditolak(JenisData.MAHASISWA, mhs("6182401999", "budi@student.unpar.ac.id", "AIF233101"),
+                400, "email harus NPM@student.unpar.ac.id (contoh 6182401060@student.unpar.ac.id) ATAU NPM belum valid");
+    }
+
+    @Test // MV4: M4 benar -> mata kuliah belum diimpor
     void mahasiswa_kodeMkTidakAda_ditolak() {
-        ditolak(JenisData.MAHASISWA, mhs("6182401999", "budi@student.unpar.ac.id", "AIF999999"),
+        ditolak(JenisData.MAHASISWA, mhs("6182401999", "6182401999@student.unpar.ac.id", "AIF999999"),
                 400, "kode_mk AIF999999 nggak ditemukan. impor mata kuliah dulu.");
     }
 
-    @Test // MV4: semua salah -> valid; profil baru: password awal = NPM, id_admin = admin yang login
+    @Test // MV5: semua salah -> valid; profil baru: password awal = NPM, id_admin = admin yang login
     void mahasiswa_valid_disimpanDenganProfil() {
-        service.tambah(JenisData.MAHASISWA, mhs("6182401999", "budi@student.unpar.ac.id", "AIF233101"), "ADM001");
-        assertArrayEquals(new Object[]{"6182401999", "Budi Santoso", "budi@student.unpar.ac.id", "6182401999", "ADM001"},
+        service.tambah(JenisData.MAHASISWA, mhs("6182401999", "6182401999@student.unpar.ac.id", "AIF233101"), "ADM001");
+        assertArrayEquals(new Object[]{"6182401999", "Budi Santoso", "6182401999@student.unpar.ac.id", "6182401999", "ADM001"},
                 db.insertKe("mahasiswa").get(0));
         assertArrayEquals(new Object[]{"6182401999", "AIF233101"}, db.insertKe("mahasiswa_mk").get(0));
     }
@@ -331,7 +337,7 @@ class AdminServiceTest {
     @Test // TB2 untuk MAHASISWA: kunci = npm|kode_mk, jadi mata kuliah yang sama ditolak
     void tambah_mahasiswaMataKuliahSamaSudahAda_409() {
         db.ada("mahasiswa_mk", "6182401999|AIF233101");
-        ditolak(JenisData.MAHASISWA, mhs("6182401999", "budi@student.unpar.ac.id", "AIF233101"),
+        ditolak(JenisData.MAHASISWA, mhs("6182401999", "6182401999@student.unpar.ac.id", "AIF233101"),
                 409, "Mahasiswa 6182401999 sudah mengambil mata kuliah AIF233101.");
     }
 
@@ -341,9 +347,9 @@ class AdminServiceTest {
         assertEquals(1, db.sqlUpdate.size());
     }
 
-    @Test // TB4: T3 benar, T4 salah -> profil baru: INSERT mahasiswa + INSERT mahasiswa_mk (lihat MV4)
+    @Test // TB4: T3 benar, T4 salah -> profil baru: INSERT mahasiswa + INSERT mahasiswa_mk (lihat MV5)
     void tambah_mahasiswaBaru_duaInsert() {
-        service.tambah(JenisData.MAHASISWA, mhs("6182401999", "budi@student.unpar.ac.id", "AIF233101"), "ADM001");
+        service.tambah(JenisData.MAHASISWA, mhs("6182401999", "6182401999@student.unpar.ac.id", "AIF233101"), "ADM001");
         assertEquals(List.of("mahasiswa", "mahasiswa_mk"),
                 db.sqlUpdate.stream().map(s -> s.split(" ")[2]).toList());
     }
@@ -351,7 +357,7 @@ class AdminServiceTest {
     @Test // TB5: T3 benar, T4 benar -> NPM sudah punya profil: hanya mata kuliah tambahan yang disimpan
     void tambah_mahasiswaProfilSudahAda_hanyaMataKuliah() {
         db.ada("mahasiswa.npm", "6182401999");
-        service.tambah(JenisData.MAHASISWA, mhs("6182401999", "budi@student.unpar.ac.id", "AIF233101"), "ADM001");
+        service.tambah(JenisData.MAHASISWA, mhs("6182401999", "6182401999@student.unpar.ac.id", "AIF233101"), "ADM001");
         assertEquals(0, db.insertKe("mahasiswa").size());
         assertEquals(1, db.insertKe("mahasiswa_mk").size());
     }
