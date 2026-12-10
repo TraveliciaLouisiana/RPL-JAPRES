@@ -54,34 +54,38 @@
     <div id="pageMessage"></div>
     <div id="pageContent">
       <!-- Pilihan kelompok, durasi, minggu, dan tombol Tetapkan -->
-      <section class="panel jd-toolbar">
-        <div class="jd-controls">
-          <label class="jd-field"><small>Pilih Kelompok</small>
-            <select id="groupSelect" aria-label="Pilih kelompok"></select></label>
-
-          <div class="jd-field"><small>Durasi Presentasi</small>
-            <button type="button" class="jd-duration" id="durationBtn" title="Klik untuk mengubah durasi (berlaku untuk semua kelompok)"><span id="durationText">-</span> <i class="fa-solid fa-pen"></i></button></div>
-          <div class="jd-field"><small>Minggu</small>
-            <span class="jd-week">
-              <button class="icon-btn" id="prevWeek" type="button" aria-label="Minggu sebelumnya"><i class="fa-solid fa-chevron-left"></i></button>
-              <b id="weekText">-</b>
-              <button class="icon-btn" id="nextWeek" type="button" aria-label="Minggu berikutnya"><i class="fa-solid fa-chevron-right"></i></button>
-            </span></div>
+      <div class="jd-toolbar-wrap"><section class="panel jd-toolbar">
+        <!-- Selalu satu baris; makin sempit makin ringkas (lihat jadwal.css) -->
+        <label class="jd-field jd-a-group"><small><i class="fa-solid fa-users"></i> Kelompok</small>
+          <select id="groupSelect" aria-label="Pilih kelompok"></select></label>
+        <div class="jd-field jd-a-dur"><small><i class="fa-regular fa-clock"></i> Durasi</small>
+          <button type="button" class="jd-duration" id="durationBtn" title="Klik untuk mengubah durasi (berlaku untuk semua kelompok)"><span id="durationText">-</span> <i class="fa-solid fa-pen"></i></button></div>
+        <div class="jd-field jd-a-week"><small><i class="fa-regular fa-calendar"></i> Minggu</small>
+          <span class="jd-week">
+            <button class="icon-btn" id="prevWeek" type="button" aria-label="Minggu sebelumnya"><i class="fa-solid fa-chevron-left"></i></button>
+            <b id="weekText">-</b>
+            <button class="icon-btn" id="nextWeek" type="button" aria-label="Minggu berikutnya"><i class="fa-solid fa-chevron-right"></i></button>
+          </span></div>
+        <!-- Cara kedua memilih slot: tanggal + jam mulai yang tepat (cara pertama: klik kalender). Keduanya saling sinkron. -->
+        <label class="jd-field jd-a-when"><small><i class="fa-regular fa-calendar-check"></i> Tanggal &amp; jam mulai</small>
+          <span class="jd-when-box kosong" id="slotBox">
+            <input type="datetime-local" id="slotInput" step="60" aria-label="Tanggal dan jam mulai presentasi">
+            <span class="jd-kosong" aria-hidden="true">Belum terpilih</span>
+          </span></label>
+        <div class="jd-actions jd-a-act">
+          <button class="primary-btn" id="setBtn" disabled><i class="fa-regular fa-calendar-check"></i><span>Tetapkan</span></button>
+          <!-- hapus jadwal presentasi SEMUA kelompok (dengan peringatan); nonaktif bila belum ada jadwal -->
+          <button class="soft-btn jd-danger jd-icon" id="hapusSemuaBtn" type="button" aria-label="Hapus semua jadwal presentasi"><i class="fa-regular fa-trash-can"></i></button>
         </div>
-        <div class="jd-decide">
-          <div class="jd-picked"><small>Jadwal ditentukan</small><b id="pickedText">Belum dipilih</b></div>
-          <button class="primary-btn" id="setBtn" disabled><i class="fa-regular fa-calendar-check"></i> Tetapkan Jadwal Presentasi</button>
-        </div>
-      </section>
+      </section></div>
 
       <section class="legend" id="filters" aria-label="Filter kalender">
         <label class="filter-chip"><input type="checkbox" data-filter="class" checked><span>Jadwal Kelas</span></label>
         <label class="filter-chip"><input type="checkbox" data-filter="presentation" checked><span>Slot Presentasi</span></label>
-        <label class="filter-chip"><input type="checkbox" data-filter="free" checked><span>Waktu Kosong (Bisa Dipilih)</span></label>
         <label class="filter-chip"><input type="checkbox" data-filter="busy" checked><span>Ada Mahasiswa Bentrok / Tidak Bisa</span></label>
       </section>
 
-      <p class="jd-hint" id="hintText"></p>
+      <p class="jd-hint" id="hintText">Klik jam kosong (putih) di kalender atau isi <b>Tanggal &amp; jam mulai</b> untuk memilih jam mulai presentasi kelompok tersebut.</p>
 
       <section class="calendar-wrap">
         <div class="calendar" id="calendar">

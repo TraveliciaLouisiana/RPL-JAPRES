@@ -350,7 +350,18 @@ public class DosenService {
                 },
                 idTugasBesar, senin, jumat);
 
-        return new DataJadwal(idTugasBesar, mk.durasi(), senin.toString(), tanggal, kelas, sibuk, presentasi);
+        return new DataJadwal(idTugasBesar, mk.durasi(), senin.toString(), tanggal, kelas, sibuk, presentasi,
+                jumlahPresentasi(idTugasBesar));
+    }
+
+    /** Jumlah jadwal presentasi di tugas besar ini (semua kelas); dipakai tombol "Hapus Semua Jadwal". */
+    private int jumlahPresentasi(String idTugasBesar) {
+        Integer n = jdbc.queryForObject("""
+                SELECT COUNT(*) FROM presentasi p
+                JOIN kelompok kl ON kl.id_kelompok = p.id_kelompok
+                WHERE kl.id_tugas_besar = ?
+                """, Integer.class, idTugasBesar);
+        return n == null ? 0 : n;
     }
 
     /**
@@ -438,6 +449,24 @@ public class DosenService {
             throw new ApiException(HttpStatus.CONFLICT, "Jadwal baru saja diubah oleh pengguna lain. Muat ulang halaman lalu coba lagi.");
         }
         return new JadwalPresentasi(tanggal(tanggal), jam(mulai), jam(selesai), r);
+    }
+
+    /**
+     * Tombol "Hapus Semua Jadwal": menghapus jadwal presentasi SEMUA kelompok tugas besar ini (semua kelas).
+     * Mengembalikan jumlah jadwal yang dihapus; 404 bila memang belum ada jadwal.
+     */
+    @Transactional
+    public int hapusSemuaPresentasi(String nid, String idTugasBesar) {
+        mkDiampu(nid, idTugasBesar);
+        kunciTugasBesar(idTugasBesar);                  // FOR UPDATE: tidak bersamaan dengan penetapan jadwal baru
+        int n = jdbc.update("""
+                DELETE FROM presentasi
+                WHERE id_kelompok IN (SELECT id_kelompok FROM kelompok WHERE id_tugas_besar = ?)
+                """, idTugasBesar);
+        if (n == 0) {
+            throw new ApiException(HttpStatus.NOT_FOUND, "Belum ada jadwal presentasi untuk dihapus.");
+        }
+        return n;
     }
 
     /** Tombol "Remove Slot": menghapus jadwal presentasi satu kelompok. */
