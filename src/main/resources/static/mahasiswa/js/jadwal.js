@@ -112,11 +112,35 @@ function renderClassSchedule() {
 }
 
 function addExtra(ev) {
-  const range = parseRange(ev.time);
-  if (!range) return false;
+  // Pastikan tanggal dan waktu kegiatan valid
+  if (!ev.date || !ev.startTime || !ev.endTime) return false;
+
+  const date = new Date(`${ev.date}T00:00:00`);
+  if (Number.isNaN(date.getTime())) return false;
+
+  const startMin = toMin(ev.startTime);
+  const endMin = toMin(ev.endTime);
+
+  if (startMin === null || endMin === null || endMin <= startMin) {
+    return false;
+  }
+
+  // Kalender hanya menampilkan Senin sampai Jumat
+  const dayIndex = date.getDay();
+  if (dayIndex < 1 || dayIndex > 5) return false;
+
+  // Jangan tampilkan kegiatan jika tanggalnya di luar minggu aktif
+  const monday = new Date(currentWeekStart);
+  const friday = new Date(monday);
+  friday.setDate(monday.getDate() + 4);
+
+  if (date < monday || date > friday) return true;
+
+  const day = DAYS[dayIndex - 1];
+  const time = `${ev.startTime}–${ev.endTime}`;
 
   const card = makeCard({
-    time: ev.time,
+    time,
     title: ev.title,
     sub: ev.note
   });
@@ -125,12 +149,29 @@ function addExtra(ev) {
     kind: "extra",
     id: ev.id,
     title: ev.title,
-    time: ev.time,
-    day: ev.day,
+    date: ev.date,
+    day,
+    time,
     note: ev.note || ""
   });
 
-  return addEvent("extra", ev.day, range[0], range[1], card);
+  return addEvent("extra", day, startMin, endMin, card);
+}
+
+// Menghapus dan menampilkan ulang kegiatan sesuai minggu aktif
+function renderExtraEvents() {
+  document.querySelectorAll(".extra-event").forEach(el => el.remove());
+
+  for (let i = EVENTS.length - 1; i >= 0; i--) {
+    if (EVENTS[i].kind === "extra") {
+      EVENTS.splice(i, 1);
+    }
+  }
+
+  const savedEvents = store.get(userKey("jp_events"), []);
+  savedEvents.forEach(addExtra);
+
+  applyFilter();
 }
 
 // Mengelompokkan kartu yang saling tumpang tindih (list harus sudah urut jam mulai).
@@ -179,18 +220,23 @@ function layoutAll() {
   });
 }
 
-// Mengisi tanggal header (Senin-Jumat) untuk pekan yang memuat tanggal acuan "2026-12-16" (tanpa acuan = pekan ini).
-function setWeekHeaders(iso) {
-  const ref = iso ? new Date(iso + "T00:00:00") : new Date();
-  const monday = new Date(ref);
-  monday.setDate(ref.getDate() - ((ref.getDay() + 6) % 7));
+
+function setWeekHeaders() {
   DAYS.forEach((day, i) => {
-    const date = new Date(monday);
-    date.setDate(monday.getDate() + i);
-    const small = document.querySelector(`.calendar-head[data-day="${day}"] small:not(.head-note)`);
-    if (small) small.textContent = `${date.getDate()} ${BULAN_PANJANG[date.getMonth()]}`;
+    const date = new Date(currentWeekStart);
+
+    date.setDate(currentWeekStart.getDate() + i);
+
+    const small = document.querySelector(
+      `.calendar-head[data-day="${day}"] small:not(.head-note)`
+    );
+
+    if (small) {
+      small.textContent = formatDate(date);
+    }
   });
 }
+
 
 
 function showDetail(card) {
@@ -316,13 +362,37 @@ function drawPresentation(group, course, s) {
   head.classList.add("today");
 }
 
+
 function renderPresentation() {
   clearPresentation();
-  const course = getCourse(), group = getMyGroup(), schedule = group && group.schedule;
-  setWeekHeaders(schedule ? schedule.iso : null);          // tampilkan pekan presentasi (atau pekan ini bila belum ada)
-  if (schedule) drawPresentation(group, course, schedule);
+
+  const course = getCourse();
+  const group = getMyGroup();
+  const schedule = group && group.schedule;
+
+  // Ambil tanggal minggu yang sedang ditampilkan
+  const monday = new Date(currentWeekStart);
+  const friday = new Date(monday);
+
+  friday.setDate(monday.getDate() + 4);
+
+  // Tampilkan presentasi hanya jika tanggalnya
+  // berada dalam minggu yang sedang dibuka
+  if (schedule && schedule.iso) {
+    const presentationDate = new Date(
+      schedule.iso + "T00:00:00"
+    );
+
+    if (
+      presentationDate >= monday &&
+      presentationDate <= friday
+    ) {
+      drawPresentation(group, course, schedule);
+    }
+  }
   applyFilter();
 }
+
 
 function setupFilters() {
   document.querySelectorAll("#filters input").forEach(input => input.addEventListener("change", () => {
@@ -340,33 +410,63 @@ function setupNewScheduleForm() {
   // Event tombol hapus kegiatan
   byId("deleteActivityBtn").addEventListener("click", () => {
     const activityId = byId("deleteActivityBtn").dataset.id;
-
     deleteActivity(activityId);
   });
 
-  byId("newScheduleBtn").addEventListener("click", () => openModal("newScheduleModal"));
-  byId("newScheduleBtn").addEventListener("click", () => openModal("newScheduleModal"));
+  // Buka modal tambah kegiatan
+  byId("newScheduleBtn").addEventListener("click", () => {
+    openModal("newScheduleModal");
+  });
+
+  // Simpan kegiatan baru
   byId("scheduleForm").addEventListener("submit", e => {
     e.preventDefault();
+
     const f = Object.fromEntries(new FormData(e.target));
+
     const ev = {
       id: Date.now().toString() + Math.random().toString(36).slice(2),
       title: f.title.trim(),
-      day: f.day,
-      time: f.time.trim(),
+      date: f.date,
+      startTime: f.startTime,
+      endTime: f.endTime,
       note: f.note.trim()
     };
-    if (!addExtra(ev)) return showToast("Waktu tidak valid. Contoh: 10:30–11:00 (jam selesai harus setelah jam mulai)");
 
-    store.set(userKey("jp_events"), [...store.get(userKey("jp_events"), []), ev]);
-    FILTER.extra = true;                                    // kegiatan baru langsung terlihat
+    // Validasi tanggal dan waktu
+    const startMin = toMin(ev.startTime);
+    const endMin = toMin(ev.endTime);
+
+    if (
+      !ev.title ||
+      !ev.date ||
+      startMin === null ||
+      endMin === null ||
+      endMin <= startMin
+    ) {
+      return showToast("Periksa kembali tanggal dan waktu kegiatan. Jam selesai harus setelah jam mulai.");
+    }
+
+    // Simpan kegiatan
+    const savedEvents = store.get(userKey("jp_events"), []);
+    savedEvents.push(ev);
+    store.set(userKey("jp_events"), savedEvents);
+
+    // Aktifkan filter kegiatan tambahan
+    FILTER.extra = true;
     document.querySelector('[data-filter="extra"]').checked = true;
-    syncChips(); applyFilter();
-    closeModal("newScheduleModal"); e.target.reset();
-    showToast("Kegiatan ditambahkan ke kalender");
+
+    syncChips();
+
+    // Tampilkan jika tanggalnya berada di minggu aktif
+    renderExtraEvents();
+
+    closeModal("newScheduleModal");
+    e.target.reset();
+
+    showToast("Kegiatan berhasil disimpan. Kegiatan akan tampil pada minggu sesuai tanggalnya.");
   });
 }
-
 
 async function loadSchedule() {
   try {
@@ -416,8 +516,81 @@ async function loadSchedule() {
 
 document.addEventListener("DOMContentLoaded", async () => {
   buildTimeAxis();
+  setupWeekNavigation();
   setupFilters();
   setupNewScheduleForm();
   if (!(await appReady)) return;
   await loadSchedule();
 });
+
+let currentWeekStart = getMonday(new Date());
+function getMonday(date) {
+  const result = new Date(date);
+  result.setHours(0, 0, 0, 0);
+
+  const day = result.getDay();
+  result.setDate(result.getDate() - (day === 0 ? 6 : day - 1));
+
+  return result;
+}
+
+function formatDate(date) {
+  return `${date.getDate()} ${BULAN_PANJANG[date.getMonth()]}`;
+}
+
+function updateWeekNavigation() {
+  const monday = new Date(currentWeekStart);
+  const friday = new Date(monday);
+
+  friday.setDate(monday.getDate() + 4);
+
+  const range = byId("weekRange");
+
+  if (range) {
+    range.textContent =
+      `${formatDate(monday)} – ${formatDate(friday)} ${friday.getFullYear()}`;
+  }
+}
+
+function changeWeek(offset) {
+  currentWeekStart.setDate(
+    currentWeekStart.getDate() + (offset * 7)
+  );
+
+  currentWeekStart = getMonday(currentWeekStart);
+
+  renderWeeklyCalendar();
+}
+
+function renderWeeklyCalendar() {
+  // Perbarui tanggal pada header kalender
+  setWeekHeaders();
+
+  // Perbarui tulisan rentang minggu
+  updateWeekNavigation();
+
+  // Render ulang jadwal presentasi sesuai minggu terpilih
+  renderPresentation();
+
+  // Atur ulang posisi kartu kalender
+  applyFilter();
+}
+
+function setupWeekNavigation() {
+  const prevButton = byId("prevWeek");
+  const nextButton = byId("nextWeek");
+
+  if (prevButton) {
+    prevButton.addEventListener("click", () => {
+      changeWeek(-1);
+    });
+  }
+
+  if (nextButton) {
+    nextButton.addEventListener("click", () => {
+      changeWeek(1);
+    });
+  }
+
+  updateWeekNavigation();
+}
