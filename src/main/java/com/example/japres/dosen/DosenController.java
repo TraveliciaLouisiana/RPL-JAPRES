@@ -104,6 +104,12 @@ public class DosenController {
         return ResponseEntity.noContent().build();
     }
 
+    /** "Hapus Semua Jadwal": hapus jadwal presentasi semua kelompok tugas besar ini -> 200 {"dihapus": 4} */
+    @DeleteMapping("/tugas-besar/{id}/presentasi")
+    public Map<String, Integer> hapusSemuaPresentasi(@PathVariable("id") String idTugasBesar, HttpServletRequest request) {
+        return Map.of("dihapus", service.hapusSemuaPresentasi(nid(request), idTugasBesar));
+    }
+
     public record DurasiRequest(int menit) {}
 
     /** Atur durasi presentasi (berlaku untuk semua kelompok tugas besar ini): {"menit": 30} */

@@ -39,5 +39,6 @@ public final class DosenModels {
                                  String selesai, String ruangan) {}
 
     public record DataJadwal(String idTugasBesar, int durasi, String senin, List<String> tanggal,
-                             List<KelasDosen> kelasDosen, List<SlotSibuk> sibuk, List<SlotPresentasi> presentasi) {}
+                             List<KelasDosen> kelasDosen, List<SlotSibuk> sibuk, List<SlotPresentasi> presentasi,
+                             int jumlahPresentasi) {}
 }

@@ -32,11 +32,11 @@ function render() {
   const head = `<section class="panel dk-head">
       <div class="dk-course"><span class="chip"><i class="fa-solid fa-book"></i><span><small>Mata Kuliah</small><b>${esc(activeLabel())}</b></span></span>
           <span class="dk-stat">${groups.length} kelompok · ${terisi} mahasiswa ·
-            <label class="dk-kuota">kuota <select id="kuotaSelect" aria-label="Kuota anggota per kelompok" title="Jumlah anggota maksimal, sama untuk semua kelompok">
+            <label class="dk-kuota"><select id="kuotaSelect" aria-label="Kuota anggota per kelompok" title="Jumlah anggota maksimal, sama untuk semua kelompok">
               ${[...Array(KUOTA_MAKS)].map((_, i) => i + 1).map(k => `<option value="${k}" ${k === DATA.kuota ? "selected" : ""}>${k}</option>`).join("")}
             </select> per kelompok</label></span></div></div>
       <div class="dk-actions">
-        <button class="soft-btn" id="kunciBtn">${locked ? '<i class="fa-solid fa-lock-open"></i> Buka Kunci' : '<i class="fa-solid fa-lock"></i> Kunci Kelompok'}</button>
+        <button class="soft-btn" id="kunciBtn">${locked ? '<i class="fa-solid fa-lock-open"></i> Buka Kelompok' : '<i class="fa-solid fa-lock"></i> Tetapkan Kelompok'}</button>
         <button class="primary-btn" id="tambahBtn" ${locked ? "disabled title=\"Kelompok sudah dikunci\"" : ""}><i class="fa-solid fa-plus"></i> Tambah Kelompok</button>
       </div>
     </section>`;
@@ -179,17 +179,17 @@ function kunci() {
   if (sibuk || !DATA) return;
   const jadi = !DATA.dikunci;
   dialog({
-    title: jadi ? "Kunci kelompok?" : "Buka kunci kelompok?",
+    title: jadi ? "Tetapkan kelompok?" : "Buka kelompok?",
     body: jadi
-      ? "<p>Setelah dikunci, mahasiswa tidak dapat lagi masuk, pindah, atau keluar kelompok, dan jadwal presentasi mulai terlihat oleh mahasiswa.</p>"
+      ? "<p>Setelah ditetapkan, mahasiswa tidak dapat lagi masuk, pindah, atau keluar kelompok, dan jadwal presentasi mulai terlihat oleh mahasiswa.</p>"
       : "<p>Mahasiswa akan dapat masuk, pindah, dan keluar kelompok lagi. Jadwal presentasi disembunyikan dari mahasiswa sampai dikunci kembali.</p>",
-    ok: jadi ? "Ya, kunci" : "Ya, buka kunci", danger: !jadi,
+    ok: jadi ? "Ya, tetapkan" : "Ya, buka kelompok", danger: !jadi,
     onOk: async () => {
       sibuk = true;
       try {
         await api(`/dosen/tugas-besar/${encodeURIComponent(DATA.idTugasBesar)}/kunci`, { method: "PUT", body: { dikunci: jadi } });
         await muat(); render();
-        showToast(jadi ? "Kelompok dikunci" : "Kunci kelompok dibuka");
+        showToast(jadi ? "Kelompok ditetapkan" : "Kelompok dibuka");
       } catch (e) { gagal("Tidak dapat mengubah status kunci", e); }
       finally { sibuk = false; }
     }

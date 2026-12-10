@@ -1,42 +1,58 @@
 /* ===== Halaman Dosen: Jadwal & Penjadwalan =====
    Dasar kalender: /mahasiswa/css/jadwal.css. File ini hanya menambah bagian khusus Dosen. */
 
+/* Toolbar: Kelompok · Durasi · Minggu · Tanggal & jam mulai · [Tetapkan] [Hapus semua]
+   SELALU satu baris; ukuran huruf DAN tinggi toolbar SAMA di semua lebar (sidebar buka/tutup tidak mengubahnya).
+   Durasi, Minggu, dan Tanggal & jam mulai selalu selebar isinya (max-content) sehingga isinya tidak pernah
+   keluar kotak. Hanya Kelompok yang boleh menyusut (min 110px, teks jadi "…"). Tombol rata kanan.
+   Bila toolbar makin sempit (container query, ikut berubah saat sidebar dibuka/ditutup):
+     < 1100px : jarak & padding samping dirapatkan (padding atas/bawah tetap)
+     <  900px : tombol Tetapkan jadi ikon saja
+     <  800px : ikon label & tahun di navigasi minggu disembunyikan
+   Di bawah lebar minimum, toolbar digeser ke samping (tidak pernah terpotong / turun ke baris kedua). */
+.jd-toolbar-wrap { container-type: inline-size; }
 .jd-toolbar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 16px 28px;
-  padding: 20px 24px;
+  display: grid;
+  grid-template-columns: minmax(110px, max-content) max-content max-content max-content 1fr;
+  align-items: end;
+  gap: 14px;
+  padding: 18px 22px 12px;        /* bawah 12px + 6px jalur scrollbar = 18px, sama dengan atas */
   margin-bottom: 14px;
+  overflow-x: scroll;             /* jalur scrollbar selalu ada -> tinggi tidak berubah saat mulai bisa digeser */
 }
+.jd-toolbar::-webkit-scrollbar { height: 6px; }
+.jd-toolbar::-webkit-scrollbar-track { background: transparent; }
+.jd-toolbar::-webkit-scrollbar-thumb { background: #c9d6ea; border-radius: 3px; }
 
-.jd-controls {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px 16px;
-  align-items: flex-end;
-}
-
-.jd-field { display: flex; flex-direction: column; gap: 6px; flex: none; }
+.jd-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .jd-field > small { font-size: 13px; color: var(--muted); font-weight: 600; white-space: nowrap; }
 .jd-field > small i { color: var(--blue-dark); }
 
-/* lebar tetap tiap kontrol */
-.jd-controls > .jd-field:nth-child(1) { width: 260px; }   /* Pilih Kelompok */
-.jd-controls > .jd-field:nth-child(2) { width: 130px; }   /* Durasi Presentasi */
-.jd-controls > .jd-field:nth-child(3) { width: 330px; }   /* Minggu */
-
 /* semua kontrol sama tinggi supaya sejajar */
 .jd-field select,
+.jd-field input,
 .jd-duration,
 .jd-week {
   height: 44px;
   box-sizing: border-box;
 }
 
+.jd-field input {
+  width: auto;                    /* selebar isi tanggal & jam terpanjang, tidak melebar */
+  min-width: 0;
+  border: 0;
+  background: var(--pale);
+  border-radius: 10px;
+  padding: 0 7px 0 10px;  /* kanan 3px lebih rapat */
+  font: inherit;
+  font-weight: 600;
+  color: var(--ink);
+}
+.jd-field input:disabled { opacity: .6; cursor: not-allowed; }
+.jd-field input:focus-visible, .jd-field select:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; }
+
 .jd-field select {
-  width: 100%;
+  width: auto;                    /* selebar pilihan terpanjang ("Kelompok 12 ✓") */
   min-width: 0;
   border: 0;
   background: var(--pale);
@@ -58,7 +74,9 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  width: 100%;
+  width: auto;                    /* selebar "30 menit ✎" saja */
+  min-width: max-content;         /* tidak pernah lebih sempit dari isinya */
+  flex-shrink: 0;
   border: 0;
   cursor: pointer;
   background: var(--blue);
@@ -79,7 +97,7 @@
   justify-content: space-between;
   flex-wrap: nowrap;
   gap: 6px;
-  width: 100%;
+  width: max-content;             /* selalu membungkus tanggal + kedua panah, apa pun ukuran hurufnya */
   background: var(--pale);
   border-radius: 10px;
   padding: 4px;
@@ -88,7 +106,7 @@
   font-size: 14.5px;
   padding: 0 6px;
   white-space: nowrap;
-  flex: 1;
+  flex: none;
   text-align: center;
 }
 .jd-week .icon-btn { flex-shrink: 0; }
@@ -103,34 +121,57 @@
 }
 .icon-btn:hover { background: #dfeaff; }
 
-/* Status jadwal + tombol Tetapkan: selalu sebaris, rata kanan (turun utuh ke baris bawah bila tidak muat) */
-.jd-decide {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 16px;
-  flex: none;
-  margin-left: auto;
+/* "Belum terpilih" menutupi isi kosong "mm/dd/yyyy --:--" (kelas .kosong dipasang jadwal.js).
+   Saat diklik / difokus, teks ini hilang dan kolom tanggal bawaan browser muncul untuk diisi. */
+.jd-when-box { position: relative; display: inline-flex; overflow: hidden; border-radius: 10px; }
+.jd-when-box input:focus-visible { outline-offset: -2px; }   /* garis fokus di dalam, tidak terpotong overflow */
+.jd-when-box .jd-kosong {
+  display: none;
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  font-weight: 600;
+  pointer-events: none;           /* klik tetap sampai ke input di bawahnya */
   white-space: nowrap;
 }
+.jd-when-box.kosong:not(:focus-within) .jd-kosong { display: block; }
+.jd-when-box.kosong:not(:focus-within) input::-webkit-datetime-edit { opacity: 0; }
 
-.jd-picked {
-  display: flex;
-  flex-direction: column;
-  text-align: right;
-  width: 200px;                   /* lebar tetap: teks status berubah, tombol tidak bergeser */
-  flex: none;
+/* Tombol Tetapkan + Hapus semua: rata kanan */
+.jd-actions { display: flex; gap: 8px; justify-self: end; }
+.jd-actions .primary-btn { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px; white-space: nowrap; }
+/* nonaktif (belum pilih jam): tetap terbaca, bukan pudar hampir hilang */
+.jd-actions .primary-btn:disabled { background: #e6ecf5; color: #7a8699; opacity: 1; box-shadow: none; cursor: not-allowed; }
+.soft-btn.jd-icon { flex: none; width: 44px; height: 44px; padding: 0; display: grid; place-items: center; }
+.soft-btn.jd-danger { color: var(--danger); background: var(--danger-bg); }
+.soft-btn.jd-danger:hover { background: #fbd9d7; }
+.soft-btn.jd-danger:disabled { opacity: .45; cursor: not-allowed; }
+
+/* Mode ringkas toolbar (harus setelah aturan dasar di atas supaya menang) */
+@container (max-width: 1100px) {
+  .jd-toolbar { gap: 10px; padding: 18px 16px 12px; }
+  .jd-duration { padding: 0 10px; }
+  .jd-field select { padding: 0 8px; }
+  .jd-field input { padding: 0 3px 0 6px; }
+  .jd-week { gap: 2px; padding: 4px 2px; }
+  .jd-week b { padding: 0 2px; }
+  .jd-week .icon-btn { width: 30px; }
 }
-.jd-picked small { font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
-.jd-picked b {
-  color: var(--blue-dark);
-  font-size: 14.5px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+@container (max-width: 900px) {
+  /* Tetapkan jadi ikon saja (teks tetap terbaca lewat title / aria-label) */
+  .jd-actions .primary-btn { width: 44px; padding: 0; justify-content: center; }
+  .jd-actions .primary-btn span { display: none; }
 }
 
-.jd-decide .primary-btn { flex: none; white-space: nowrap; height: 44px; }
+@container (max-width: 800px) {
+  .jd-toolbar { gap: 8px; padding: 18px 12px 12px; }
+  .jd-year { display: none; }
+  .jd-field > small i { display: none; }
+  .jd-week .icon-btn { width: 26px; }
+  .jd-field select { padding: 0 4px 0 8px; }
+}
 
 .jd-hint { margin: -4px 0 12px; color: var(--muted); font-size: 14.5px; }
 .jd-hint b { color: var(--ink); }
@@ -142,7 +183,6 @@
 
 /* Kolom hari bisa diklik untuk memilih jam */
 .day-col { cursor: pointer; }
-.day-col.free { background-color: #fff; }       /* waktu kosong = putih, seperti mockup */
 
 /* Arsiran "Ada Mahasiswa Bentrok / Tidak Bisa": biru muda di belakang kartu */
 .busy-block {
