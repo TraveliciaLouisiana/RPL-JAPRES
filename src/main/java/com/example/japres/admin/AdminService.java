@@ -175,18 +175,16 @@ public class AdminService {
             if (n == 0)
                 throw new ApiException(HttpStatus.NOT_FOUND, "data " + kunci + " nggak ditemukan.");
         } catch (DataIntegrityViolationException e) {
-            // masih dipake tabel lain (misal mahasiswa yang udah punya FRS, atau kelas yang
-            // udah punya jadwal)
+            // masih dipake tabel lain (misal mahasiswa yang udah punya FRS, atau kelas yang udah punya jadwal)
             throw new ApiException(HttpStatus.CONFLICT,
-                    "data " + kunci + " masih dipake data lain, jadi belum bisa dihapus.");
+                    "data " + kunci + " masih dipakai data lain, jadi belum bisa dihapus.");
         }
     }
 
-    // IMPOR EXCEL
+    // IMPORT EXCEL
 
     /**
-     * semua baris dicek dulu. kalau ada satu aja yang salah, nggak ada yang
-     * disimpen.
+     * semua baris dicek dulu. kalau ada satu aja yang salah, nggak ada yang disimpen.
      * baris yang udah ada (atau dobel di file) dilewati sebagai duplikat.
      */
     @Transactional
@@ -351,7 +349,7 @@ public class AdminService {
             case MATA_KULIAH -> {
                 int sks = angka(r.get("sks"));
                 if (sks < 1 || sks > 9)
-                    yield "SKS " + r.get("sks") + " harus angka 1 sampai 9.";
+                    yield "SKS " + r.get("sks") + " harus angka 1 sampai 4.";
                 yield null;
             }
             case KELAS -> {

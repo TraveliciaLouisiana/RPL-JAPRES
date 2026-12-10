@@ -42,7 +42,7 @@ const JENIS = {
         form: [
             { key: "kode_mk", label: "Kode MK", placeholder: "AIF233101" },
             { key: "nama_mk", label: "Nama Mata Kuliah" },
-            { key: "sks", label: "SKS", placeholder: "1 sampai 9" },
+            { key: "sks", label: "SKS", placeholder: "1 sampai 4" },
         ],
     },
     "kelas": {
