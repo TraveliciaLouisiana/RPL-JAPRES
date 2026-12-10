@@ -5,34 +5,53 @@
   <title>JAPRES | Jadwal Perkuliahan</title>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
   <link rel="stylesheet" href="/common/global.css">
   <link rel="stylesheet" href="../css/jadwal.css">
   <link rel="stylesheet" href="/common/motion.css">
+
   <script src="/common/api.js" defer></script>
   <script src="/common/global.js" defer></script>
   <script src="../js/jadwal.js" defer></script>
 </head>
 
 <body data-page="jadwal" class="mhs-page">
+
+  <!-- SIDEBAR -->
   <aside class="sidebar">
-    <a class="brand" href="jadwal.html"><span class="brand-icon"><i class="fa-solid fa-calendar"></i></span> JAPRES</a>
+    <a class="brand" href="jadwal.html">
+      <span class="brand-icon">
+        <i class="fa-solid fa-calendar"></i>
+      </span>
+      JAPRES
+    </a>
     <nav class="nav-menu">
-      <a class="nav-link active" href="jadwal.html"><span><i class="fa-regular fa-calendar-days"></i></span> Jadwal
-        Perkuliahan</a>
-      <a class="nav-link " href="daftarkuliah.html"><span><i class="fa-solid fa-book"></i></span> Daftar Kuliah</a>
-      <a class="nav-link " href="kelompok.html"><span><i class="fa-solid fa-users"></i></span> Informasi Kelompok</a>
+      <a class="nav-link active" href="jadwal.html">
+        <span><i class="fa-regular fa-calendar-days"></i></span>
+        Jadwal Perkuliahan
+      </a>
+      <a class="nav-link" href="daftarkuliah.html">
+        <span><i class="fa-solid fa-book"></i></span>
+        Daftar Kuliah
+      </a>
+      <a class="nav-link" href="kelompok.html">
+        <span><i class="fa-solid fa-users"></i></span>
+        Informasi Kelompok
+      </a>
     </nav>
 
-    <!-- Pilihan mata kuliah di sidebar -->
+    <!-- PILIHAN MATA KULIAH -->
     <label class="course-picker">
       <span class="course-picker-ico">
         <i class="fa-solid fa-book"></i>
       </span>
-
       <span class="course-picker-text">
         <small>Mata Kuliah</small>
         <select id="courseSelect" aria-label="Pilih mata kuliah">
@@ -41,28 +60,82 @@
       </span>
     </label>
 
+    <!-- LOGOUT -->
     <div class="sidebar-bottom">
       <button class="logout-btn" data-action="logout">
-        <span class="logout-ico"><i class="fa-solid fa-right-from-bracket"></i></span>
-        <span><strong>Log Out</strong><small>Keluar dari akun</small></span>
+        <span class="logout-ico">
+          <i class="fa-solid fa-right-from-bracket"></i>
+        </span>
+        <span>
+          <strong>Log Out</strong>
+          <small>Keluar dari akun</small>
+        </span>
       </button>
     </div>
   </aside>
+
   <main class="main-content">
     <header class="topbar">
-      <div class="course-line"><span class="blue-icon"><i class="fa-solid fa-graduation-cap"></i></span><span
-          id="courseText"></span></div>
+      <div class="course-line">
+        <span class="blue-icon">
+          <i class="fa-solid fa-graduation-cap"></i>
+        </span>
+        <span id="courseText"></span>
+      </div>
+
       <div class="top-actions">
-        <button class="primary-btn" id="newScheduleBtn"><i class="fa-solid fa-plus"></i> Tambah Kegiatan</button>
+
+        <!-- TAMBAH KEGIATAN -->
+        <button class="primary-btn" id="newScheduleBtn" type="button">
+          <i class="fa-solid fa-plus"></i>
+          Tambah Kegiatan
+        </button>
+
+        <!-- PROFILE -->
         <button class="profile-btn" data-action="profile" aria-haspopup="dialog" title="Lihat profil">
-          <span class="avatar-small"><i class="fa-solid fa-user"></i></span>
-          <span class="who"><strong>Vivian Kimora</strong><small>Mahasiswa</small></span>
+
+          <span class="avatar-small">
+            <i class="fa-solid fa-user"></i>
+          </span>
+
+          <span class="who">
+            <strong>Vivian Kimora</strong>
+            <small>Mahasiswa</small>
+          </span>
           <i class="fa-solid fa-chevron-down caret"></i>
         </button>
       </div>
     </header>
+  
+    <!-- NAVIGASI MINGGU -->
+    <section class="week-navigation">
 
-    <!-- Filter kalender Mahasiswa -->
+      <span class="week-label">Pilih Minggu</span>
+
+      <div class="week-controls">
+
+        <button id="prevWeek" type="button" aria-label="Minggu sebelumnya">
+
+          <i class="fa-solid fa-chevron-left"></i>
+
+        </button>
+
+        <strong id="weekRange">
+          Memuat tanggal...
+        </strong>
+
+        <button id="nextWeek" type="button" aria-label="Minggu berikutnya">
+
+          <i class="fa-solid fa-chevron-right"></i>
+
+        </button>
+
+      </div>
+
+    </section>
+
+
+    <!-- FILTER KALENDER -->
     <section class="legend" id="filters" aria-label="Filter kalender">
 
       <label class="filter-chip">
@@ -88,33 +161,76 @@
       <button class="link-btn hidden" id="resetFilter" type="button">
         Tampilkan semua
       </button>
+
     </section>
 
+
+    <!-- KALENDER -->
     <section class="calendar-wrap">
+
       <div class="calendar" id="calendar">
+
+        <!-- HEADER KALENDER -->
         <div class="cal-row cal-head-row">
-          <div class="calendar-head time-head">Waktu</div>
-          <div class="calendar-head" data-day="Senin">SENIN<small>14 Desember</small></div>
-          <div class="calendar-head" data-day="Selasa">SELASA<small>15 Desember</small></div>
-          <div class="calendar-head" data-day="Rabu">RABU<small>16 Desember</small></div>
-          <div class="calendar-head" data-day="Kamis">KAMIS<small>17 Desember</small></div>
-          <div class="calendar-head" data-day="Jumat">JUMAT<small>18 Desember</small></div>
+
+          <div class="calendar-head time-head">
+            Waktu
+          </div>
+
+          <div class="calendar-head" data-day="Senin">
+            SENIN
+            <small></small>
+          </div>
+
+          <div class="calendar-head" data-day="Selasa">
+            SELASA
+            <small></small>
+          </div>
+
+          <div class="calendar-head" data-day="Rabu">
+            RABU
+            <small></small>
+          </div>
+
+          <div class="calendar-head" data-day="Kamis">
+            KAMIS
+            <small></small>
+          </div>
+
+          <div class="calendar-head" data-day="Jumat">
+            JUMAT
+            <small></small>
+          </div>
+
         </div>
+
+        <!-- BODY KALENDER -->
         <div class="cal-row cal-body">
+
           <div class="time-col" id="timeCol"></div>
+
           <div class="day-col" data-day="Senin"></div>
+
           <div class="day-col" data-day="Selasa"></div>
+
           <div class="day-col" data-day="Rabu"></div>
+
           <div class="day-col" data-day="Kamis"></div>
+
           <div class="day-col" data-day="Jumat"></div>
+
         </div>
+
       </div>
+
     </section>
+
   </main>
 
 
-  <!-- Modal Detail Jadwal -->
+  <!-- MODAL DETAIL JADWAL -->
   <div class="modal-backdrop hidden" id="scheduleModal">
+
     <div class="modal">
 
       <button class="modal-close" data-close="scheduleModal" aria-label="Tutup">
@@ -128,39 +244,119 @@
       <div class="modal-actions">
 
         <button type="button" class="danger-btn hidden" id="deleteActivityBtn">
+
           <i class="fa-solid fa-trash"></i>
           Hapus Kegiatan
+
         </button>
 
         <button type="button" class="primary-btn modal-ok" data-close="scheduleModal">
+
           Tutup
+
         </button>
 
       </div>
+
     </div>
-  </div>
 
   </div>
-  <div class="modal-backdrop hidden" id="newScheduleModal">
-    <form class="modal form-modal" id="scheduleForm">
-      <button type="button" class="modal-close" data-close="newScheduleModal" aria-label="Tutup">×</button>
-      <h2>Tambah Kegiatan</h2>
-      <p class="hint">Kegiatan pribadi ini hanya tampil di kalender Anda dan tidak mengubah jadwal presentasi dari
-        Dosen.</p>
-      <label>Nama kegiatan<input name="title" required placeholder="Contoh: Rapat kelompok"></label>
-      <label>Hari<select name="day">
-          <option>Senin</option>
-          <option>Selasa</option>
-          <option>Rabu</option>
-          <option>Kamis</option>
-          <option>Jumat</option>
-        </select></label>
-      <label>Waktu<input name="time" required placeholder="10:30–11:00"
-          pattern="\d{1,2}[.:]\d{2}\s*[–\-]\s*\d{1,2}[.:]\d{2}" title="Format: 10:30–11:00"></label>
-      <label>Keterangan<input name="note" placeholder="Contoh: Luring"></label>
-      <button class="primary-btn" type="submit">Simpan Kegiatan</button>
-    </form>
-  </div>
+
+<div class="modal-backdrop hidden" id="newScheduleModal">
+  <form class="modal form-modal" id="scheduleForm">
+    <!-- Tombol Tutup -->
+    <button
+      type="button"
+      class="modal-close"
+      data-close="newScheduleModal"
+      aria-label="Tutup">
+      ×
+    </button>
+
+    <h2>Tambah Kegiatan</h2>
+    <p class="hint">
+      Tambahkan kegiatan pribadi ke kalender Anda.
+    </p>
+
+    <!-- NAMA KEGIATAN -->
+    <div class="form-group">
+      <label for="activityTitle">
+        Nama Kegiatan
+      </label>
+
+      <input
+        type="text"
+        id="activityTitle"
+        name="title"
+        placeholder="Contoh: Rapat kelompok"
+        required
+      >
+    </div>
+
+    <!-- TANGGAL KEGIATAN -->
+    <div class="form-group">
+      <label for="activityDate">
+        Tanggal Kegiatan
+      </label>
+
+      <input
+        type="date"
+        id="activityDate"
+        name="date"
+        required
+      >
+    </div>
+
+    <!-- WAKTU MULAI -->
+    <div class="form-group">
+      <label for="activityStart">
+        Waktu Mulai
+      </label>
+
+      <input
+        type="time"
+        id="activityStart"
+        name="startTime"
+        required
+      >
+    </div>
+
+    <!-- WAKTU SELESAI -->
+    <div class="form-group">
+      <label for="activityEnd">
+        Waktu Selesai
+      </label>
+
+      <input
+        type="time"
+        id="activityEnd"
+        name="endTime"
+        required
+      >
+    </div>
+
+    <!-- KETERANGAN -->
+    <div class="form-group">
+      <label for="activityNote">
+        Keterangan
+      </label>
+
+      <input
+        type="text"
+        id="activityNote"
+        name="note"
+        placeholder="Contoh: Luring / Ruang 9115"
+      >
+    </div>
+
+    <!-- TOMBOL SIMPAN -->
+    <button
+      class="primary-btn"
+      type="submit">
+      <i class="fa-solid fa-floppy-disk"></i>
+      Simpan Kegiatan
+    </button>
+  </form>
+</div>
 </body>
-
 </html>

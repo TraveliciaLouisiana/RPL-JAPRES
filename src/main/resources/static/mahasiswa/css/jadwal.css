@@ -732,3 +732,134 @@
     border-radius: 30px;
 }
 
+
+/* ===== Navigasi Minggu ===== */
+.week-navigation {
+    width: 100%;
+    max-width: 1250px;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 28px;
+
+    padding: 12px 20px;
+    margin-bottom: 16px;
+
+    background: #ffffff;
+    border: 1px solid #edf0f6;
+    border-radius: 14px;
+
+    box-shadow: 0 1px 3px rgba(20, 36, 59, 0.05);
+    box-sizing: border-box;
+}
+
+/* Label minggu */
+.week-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    color: #4a5667;
+    font-size: 15px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* Kontrol navigasi */
+.week-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+/* Tombol sebelumnya dan berikutnya */
+#prevWeek,
+#nextWeek {
+    width: 40px;
+    height: 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #f0f6ff;
+    color: #0788bd;
+
+    border: 1px solid #dce9f8;
+    border-radius: 10px;
+
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+#prevWeek:hover,
+#nextWeek:hover {
+    background: #08a8dc;
+    color: #ffffff;
+    border-color: #08a8dc;
+    transform: translateY(-1px);
+    box-shadow: 0 3px 8px rgba(8, 168, 220, 0.2);
+}
+
+#prevWeek:active,
+#nextWeek:active {
+    transform: scale(0.95);
+}
+
+#prevWeek:focus-visible,
+#nextWeek:focus-visible {
+    outline: 2px solid #08a8dc;
+    outline-offset: 3px;
+}
+
+/* Rentang tanggal */
+#weekRange {
+    min-width: 230px;
+    text-align: center;
+
+    color: #26364c;
+    font-size: 15px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* Responsif */
+@media (max-width: 768px) {
+    .week-navigation {
+        gap: 14px;
+        padding: 12px 14px;
+    }
+
+    #weekRange {
+        min-width: 190px;
+        font-size: 13px;
+    }
+
+    #prevWeek,
+    #nextWeek {
+        width: 36px;
+        height: 36px;
+    }
+}
+
+@media (max-width: 480px) {
+    .week-navigation {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .week-controls {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    #weekRange {
+        min-width: 0;
+        flex: 1;
+        font-size: 12px;
+    }
+}
