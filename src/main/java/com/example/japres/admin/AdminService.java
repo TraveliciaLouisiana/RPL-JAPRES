@@ -24,12 +24,12 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.stream.Collectors;
 
 @Service
 public class AdminService {
 
-    // format yang dipake di excel dan di layar: tanggal DD/MM/YYYY, jam H:mm (07:00atau 7:00 dua-duanya bisa)
+    // format yang dipake di excel dan di layar: tanggal DD/MM/YYYY, jam H:mm
+    // (07:00atau 7:00 dua-duanya bisa)
     private static final DateTimeFormatter TANGGAL = DateTimeFormatter.ofPattern("dd/MM/uuuu");
     private static final DateTimeFormatter JAM = DateTimeFormatter.ofPattern("H:mm");
     private static final DateTimeFormatter JAM_TAMPIL = DateTimeFormatter.ofPattern("HH:mm");
@@ -37,7 +37,8 @@ public class AdminService {
     private static final List<String> HARI = List.of("Senin", "Selasa", "Rabu", "Kamis", "Jumat");
     private static final List<String> JENIS_UJIAN = List.of("UTS", "UAS");
 
-    // mahasiswa: nampilin mata kuliah yang diambil (dari admin) dan kelas yang dipilih (dari FRS)
+    // mahasiswa: nampilin mata kuliah yang diambil (dari admin) dan kelas yang
+    // dipilih (dari FRS)
     private static final String SQL_MAHASISWA = """
             SELECT m.npm, m.nama, m.email,
                     COALESCE((SELECT string_agg(mk.kode_mk, ', ' ORDER BY mk.kode_mk)
@@ -179,81 +180,6 @@ public class AdminService {
             throw new ApiException(HttpStatus.CONFLICT,
                     "data " + kunci + " masih dipake data lain, jadi belum bisa dihapus.");
         }
-    }
-
-    // UBAH DATA
-
-    // kolom yang boleh diubah. kolom kunci (NPM, NID, kode MK, id kelas, id jadwal)
-    // tidak pernah diubah.
-    private static List<String> kolomUbah(JenisData jenis) {
-        return switch (jenis) {
-            case MAHASISWA, DOSEN -> List.of("nama", "email");
-            case MATA_KULIAH -> List.of("nama_mk", "sks");
-            case KELAS -> List.of("semester", "nid");
-            case JADWAL_KULIAH -> List.of("hari", "ruangan", "jam_mulai", "jam_selesai", "id_kelas");
-            case JADWAL_UJIAN -> List.of("jenis_ujian", "tanggal_ujian", "jam_mulai", "jam_selesai", "id_kelas");
-        };
-    }
-
-    @Transactional
-    public void ubah(JenisData jenis, String kunci, Map<String, String> isian) {
-        List<String> kolom = kolomUbah(jenis);
-
-        // rec berisi kunci dari URL + kolom yang boleh diubah, lalu dicek dengan aturan
-        // yang sama seperti tambah
-        Map<String, String> rec = new LinkedHashMap<>();
-        rec.put(jenis.kunci(), kunci);
-        for (String k : kolom) {
-            String v = isian.get(k);
-            rec.put(k, v == null ? "" : v.trim());
-        }
-
-        String error = validasiUbah(jenis, rec);
-        if (error != null)
-            throw new ApiException(HttpStatus.BAD_REQUEST, error);
-
-        // email tidak boleh dipakai akun lain (selain dirinya sendiri)
-        if (jenis == JenisData.MAHASISWA || jenis == JenisData.DOSEN) {
-            long dobel = hitungSql("SELECT COUNT(*) FROM " + jenis.tabel()
-                    + " WHERE email = ? AND " + jenis.kunci() + " <> ?", rec.get("email"), kunci);
-            if (dobel > 0) {
-                throw new ApiException(HttpStatus.CONFLICT,
-                        "email " + rec.get("email") + " sudah dipakai akun lain.");
-            }
-        }
-
-        String set = kolom.stream().map(k -> k + " = ?").collect(Collectors.joining(", "));
-        List<Object> args = new ArrayList<>();
-        for (String k : kolom)
-            args.add(konversi(k, rec.get(k)));
-        args.add(kunci);
-
-        try {
-            int n = jdbc.update("UPDATE " + jenis.tabel() + " SET " + set
-                    + " WHERE " + jenis.kunci() + " = ?", args.toArray());
-            if (n == 0)
-                throw new ApiException(HttpStatus.NOT_FOUND, "data " + kunci + " nggak ditemukan.");
-        } catch (DataIntegrityViolationException e) {
-            throw new ApiException(HttpStatus.CONFLICT,
-                    "perubahan nggak bisa disimpan. cek lagi data yang dirujuk (mata kuliah, dosen, kelas).");
-        }
-    }
-
-    private String validasiUbah(JenisData jenis, Map<String, String> r) {
-        for (String k : kolomUbah(jenis)) {
-            if (r.get(k).isEmpty())
-                return "kolom " + k + " nggak boleh kosong.";
-        }
-        return switch (jenis) {
-            case MAHASISWA, DOSEN -> cekDomainEmail(jenis, r.get("email"));
-            case MATA_KULIAH -> {
-                int sks = angka(r.get("sks"));
-                yield (sks < 1 || sks > 9) ? "SKS " + r.get("sks") + " harus angka 1 sampai 9." : null;
-            }
-            case KELAS -> adaDi("dosen", "nid", r.get("nid")) ? null
-                    : "NID " + r.get("nid") + " nggak ditemukan. impor dosen dulu.";
-            default -> validasi(jenis, r); // jadwal: cek penuh seperti saat impor
-        };
     }
 
     // IMPOR EXCEL
@@ -408,6 +334,8 @@ public class AdminService {
                 String emailError = cekDomainEmail(jenis, r.get("email"));
                 if (emailError != null)
                     yield emailError;
+                if (!r.get("email").toLowerCase().startsWith(r.get("npm") + "@"))
+                    yield "email harus NPM@student.unpar.ac.id (contoh 6182401060@student.unpar.ac.id) ATAU NPM belum valid";
                 if (!adaDi("mata_kuliah", "kode_mk", r.get("kode_mk")))
                     yield "kode_mk " + r.get("kode_mk") + " nggak ditemukan. impor mata kuliah dulu.";
                 yield null;
@@ -492,16 +420,6 @@ public class AdminService {
     private long hitungSql(String sql, Object... args) {
         Long n = jdbc.queryForObject(sql, Long.class, args);
         return n == null ? 0 : n;
-    }
-
-    // ubah nilai dari browser ke tipe yang sesuai di database
-    private static Object konversi(String kolom, String nilai) {
-        return switch (kolom) {
-            case "tanggal_ujian" -> tanggal(nilai);
-            case "jam_mulai", "jam_selesai" -> waktu(nilai);
-            case "sks" -> Integer.parseInt(nilai);
-            default -> nilai;
-        };
     }
 
     private static Time waktu(String v) {
