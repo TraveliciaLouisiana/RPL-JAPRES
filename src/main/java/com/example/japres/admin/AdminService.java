@@ -28,8 +28,7 @@ import java.util.Set;
 @Service
 public class AdminService {
 
-    // format yang dipake di excel dan di layar: tanggal DD/MM/YYYY, jam H:mm
-    // (07:00atau 7:00 dua-duanya bisa)
+    // format yang dipake di excel dan di layar: tanggal DD/MM/YYYY, jam H:mm (07:00atau 7:00 dua-duanya bisa)
     private static final DateTimeFormatter TANGGAL = DateTimeFormatter.ofPattern("dd/MM/uuuu");
     private static final DateTimeFormatter JAM = DateTimeFormatter.ofPattern("H:mm");
     private static final DateTimeFormatter JAM_TAMPIL = DateTimeFormatter.ofPattern("HH:mm");
@@ -37,8 +36,7 @@ public class AdminService {
     private static final List<String> HARI = List.of("Senin", "Selasa", "Rabu", "Kamis", "Jumat");
     private static final List<String> JENIS_UJIAN = List.of("UTS", "UAS");
 
-    // mahasiswa: nampilin mata kuliah yang diambil (dari admin) dan kelas yang
-    // dipilih (dari FRS)
+    // mahasiswa: nampilin mata kuliah yang diambil (dari admin) dan kelas yang dipilih (dari FRS)
     private static final String SQL_MAHASISWA = """
             SELECT m.npm, m.nama, m.email,
                     COALESCE((SELECT string_agg(mk.kode_mk, ', ' ORDER BY mk.kode_mk)
@@ -59,7 +57,7 @@ public class AdminService {
 
     private final JdbcTemplate jdbc;
 
-    /** satu perintah SQL yang udah siap. dikumpulin dulu, baru dijalanin. */
+    // satu perintah SQL yang udah siap. dikumpulin dulu, baru dijalanin
     private record Perintah(String sql, Object[] args) {
     }
 
@@ -67,15 +65,13 @@ public class AdminService {
         this.jdbc = jdbc;
     }
 
-    // DASHBOARD
-
+    // dahsboard
     public Ringkasan ringkasan() {
         return new Ringkasan(hitung("mahasiswa"), hitung("dosen"), hitung("mata_kuliah"),
                 hitung("jadwal_kuliah") + hitung("jadwal_ujian"));
     }
 
-    // nama tabel di sini dari kode sendiri (bukan input user), jadi aman ditempel
-    // ke SQL
+    // nama tabel di sini dari kode sendiri (bukan input user), jadi aman ditempel ke SQL
     private long hitung(String tabel) {
         Long n = jdbc.queryForObject("SELECT COUNT(*) FROM " + tabel, Long.class);
         return n == null ? 0 : n;
@@ -92,8 +88,7 @@ public class AdminService {
                         rs.getString("status"), rs.getInt("berhasil"), rs.getInt("duplikat")));
     }
 
-    // DATA MASTER
-
+    // data master
     public List<Map<String, Object>> semua(JenisData jenis) {
         return switch (jenis) {
             case MAHASISWA -> jdbc.query(SQL_MAHASISWA,
@@ -106,8 +101,7 @@ public class AdminService {
         };
     }
 
-    // ubah satu baris database jadi Map. tanggal dan jam dibikin format yang sama
-    // kayak di excel.
+    // ubah satu baris database jadi Map. tanggal dan jam dibikin format yang sama kayak di excel.
     private static Map<String, Object> baris(ResultSet rs, List<String> kolom) throws SQLException {
         Map<String, Object> hasil = new LinkedHashMap<>();
         for (String k : kolom) {
@@ -136,8 +130,7 @@ public class AdminService {
 
         boolean profilAda = jenis == JenisData.MAHASISWA && adaDi("mahasiswa", "npm", rec.get("npm"));
 
-        // email tidak boleh dipakai akun lain. kalau cuma nambah mata kuliah ke
-        // mahasiswa lama, dilewati
+        // email tidak boleh dipakai akun lain. kalau cuma nambah mata kuliah ke mahasiswa lama, dilewati
         if (!profilAda && (jenis == JenisData.MAHASISWA || jenis == JenisData.DOSEN)
                 && adaDi(jenis.tabel(), "email", rec.get("email"))) {
             throw new ApiException(HttpStatus.CONFLICT,
@@ -154,8 +147,7 @@ public class AdminService {
         }
     }
 
-    // pesan duplikat yang bisa dibaca orang, bukan kunci internal kayak
-    // 6182401060|AIF233501
+    // pesan duplikat yang bisa dibaca orang, bukan kunci internal kayak 6182401060|AIF233501
     private static String pesanDuplikat(JenisData jenis, Map<String, String> r) {
         return switch (jenis) {
             case MAHASISWA -> "Mahasiswa " + r.get("npm") + " sudah mengambil mata kuliah " + r.get("kode_mk") + ".";
@@ -181,19 +173,17 @@ public class AdminService {
         }
     }
 
-    // IMPORT EXCEL
-
+    // import excel
     /**
-     * semua baris dicek dulu. kalau ada satu aja yang salah, nggak ada yang disimpen.
+     * semua baris dicek dulu. kalau ada satu aja yang salah, nggak ada yang
+     * disimpen.
      * baris yang udah ada (atau dobel di file) dilewati sebagai duplikat.
      */
     @Transactional
     public HasilImport impor(JenisData jenis, List<Map<String, String>> baris, String adminId) {
-        // kunci yang udah ada di database, ditarik sekali aja biar nggak query tiap
-        // baris
+        // kunci yang udah ada di database, ditarik sekali aja biar nggak query tiap baris
         Set<String> sudahAda = ambilKunciDb(jenis);
-        // khusus mahasiswa: npm yang udah punya profil, biar mata kuliah tambahan nggak
-        // bikin profil dobel
+        // khusus mahasiswa: npm yang udah punya profil, biar mata kuliah tambahan nggak bikin profil dobel
         Set<String> npmAda = new HashSet<>(jenis == JenisData.MAHASISWA
                 ? jdbc.queryForList("SELECT npm FROM mahasiswa", String.class)
                 : List.of());
@@ -244,8 +234,7 @@ public class AdminService {
         return new HasilImport(berhasil, duplikat, List.of());
     }
 
-    // PERINTAH SQL
-
+    // perintah sql
     // ubah satu baris (yang udah lolos validasi) jadi daftar perintah SQL.
     // di sini id_admin dan password diisi otomatis, bukan dari excel.
     private List<Perintah> siapkan(JenisData jenis, Map<String, String> r, String adminId, boolean profilAda) {
@@ -301,8 +290,7 @@ public class AdminService {
         return new HashSet<>(daftar);
     }
 
-    // kunci unik tiap baris. mahasiswa = npm|kode_mk, kelas = kode_mk-nama_kelas
-    // (contoh AIF233101-A)
+    // kunci unik tiap baris. mahasiswa = npm|kode_mk, kelas = kode_mk-nama_kelas (contoh AIF233101-A)
     private static String kunciDari(JenisData jenis, Map<String, String> r) {
         return switch (jenis) {
             case MAHASISWA -> r.get("npm") + "|" + r.get("kode_mk");
@@ -316,8 +304,7 @@ public class AdminService {
                 jenis.label(), status, berhasil, duplikat);
     }
 
-    // VALIDASI
-
+    // validasi
     // cek satu baris. balikin pesan error, atau null kalau udah aman.
     private String validasi(JenisData jenis, Map<String, String> r) {
         for (String k : jenis.kolom()) {
@@ -348,7 +335,7 @@ public class AdminService {
             }
             case MATA_KULIAH -> {
                 int sks = angka(r.get("sks"));
-                if (sks < 1 || sks > 9)
+                if (sks < 1 || sks > 4)
                     yield "SKS " + r.get("sks") + " harus angka 1 sampai 4.";
                 yield null;
             }
@@ -380,8 +367,7 @@ public class AdminService {
         };
     }
 
-    // email wajib pakai domain kampus. mahasiswa @student.unpar.ac.id, dosen
-    // @unpar.ac.id
+    // email wajib pakai domain kampus. mahasiswa @student.unpar.ac.id, dosen@unpar.ac.id
     private static String cekDomainEmail(JenisData jenis, String email) {
         String domain = jenis == JenisData.MAHASISWA ? "@student.unpar.ac.id" : "@unpar.ac.id";
         if (!isEmail(email) || !email.toLowerCase().endsWith(domain)) {
@@ -398,10 +384,8 @@ public class AdminService {
         return null;
     }
 
-    // HELPER
-
-    // ambil cuma kolom yang dibutuhkan, rapiin spasi, dan isi "" kalau kolomnya
-    // nggak ada
+    // helper
+    // ambil cuma kolom yang dibutuhkan, rapiin spasi, dan isi "" kalau kolomnya nggak ada
     private static Map<String, String> bersihkan(Map<String, String> asal, JenisData jenis) {
         Map<String, String> hasil = new LinkedHashMap<>();
         for (String k : jenis.kolom()) {
@@ -434,8 +418,9 @@ public class AdminService {
 
     private static boolean tanggalValid(String v) {
         try {
-            LocalDate.parse(v, TANGGAL);
-            return true;
+            LocalDate d = LocalDate.parse(v, TANGGAL);
+            // cek ulang biar tanggal yang ga ada (mis. 31/02/2026) ga "dibenerin" diam-diam sama formatter
+            return d.format(TANGGAL).equals(v);
         } catch (DateTimeParseException e) {
             return false;
         }

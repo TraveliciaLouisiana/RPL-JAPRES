@@ -54,7 +54,7 @@ CREATE TABLE mahasiswa (
 CREATE TABLE mata_kuliah (
     kode_mk    VARCHAR(10)  PRIMARY KEY,
     nama_mk    VARCHAR(100) NOT NULL,
-    sks        INT          NOT NULL CHECK (sks BETWEEN 1 AND 9)
+    sks        INT          NOT NULL CHECK (sks BETWEEN 1 AND 4)
 );
 
 CREATE TABLE kelas (
