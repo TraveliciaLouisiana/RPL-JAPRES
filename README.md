@@ -113,9 +113,9 @@ dari root project:
 ./gradlew test
 ```
 
-### jalanin test bagian tertentu (berguna pas ngerjain bagian sendiri)
+### jalanin test bagian tertentu
 ```bash
-# semua test admin (punya aku)
+# semua test admin
 .\gradlew.bat test --tests "com.example.japres.admin.*"
 
 # test session/auth (dipake buat cek akses admin)
