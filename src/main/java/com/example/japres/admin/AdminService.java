@@ -349,7 +349,7 @@ public class AdminService {
             case MATA_KULIAH -> {
                 int sks = angka(r.get("sks"));
                 if (sks < 1 || sks > 9)
-                    yield "SKS " + r.get("sks") + " harus angka 1 sampai 4.";
+                    yield "SKS " + r.get("sks") + " harus angka 1 sampai 9.";
                 yield null;
             }
             case KELAS -> {
