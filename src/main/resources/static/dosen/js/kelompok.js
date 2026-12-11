@@ -37,7 +37,7 @@ function render() {
             </select> per kelompok</label></span></div></div>
       <div class="dk-actions">
         <button class="soft-btn" id="kunciBtn">${locked ? '<i class="fa-solid fa-lock-open"></i> Buka Kelompok' : '<i class="fa-solid fa-lock"></i> Tetapkan Kelompok'}</button>
-        <button class="primary-btn" id="tambahBtn" ${locked ? "disabled title=\"Kelompok sudah dikunci\"" : ""}><i class="fa-solid fa-plus"></i> Tambah Kelompok</button>
+        <button class="primary-btn" id="tambahBtn" ${locked ? "disabled title=\"Kelompok sudah ditetapkan\"" : ""}><i class="fa-solid fa-plus"></i> Tambah Kelompok</button>
       </div>
     </section>`;
 
@@ -164,7 +164,7 @@ async function gagal(judul, e) {
 
 async function tambah() {
   if (sibuk || !DATA) return;
-  if (DATA.dikunci) return tolak("Tidak dapat menambah kelompok", "Kelompok sudah dikunci, sehingga tidak dapat menambah kelompok baru.");
+  if (DATA.dikunci) return tolak("Tidak dapat menambah kelompok", "Kelompok sudah ditetapkan, tidak dapat menambah kelompok baru.");
   sibuk = true;
   try {
     const res = await api("/dosen/kelompok", { method: "POST", body: { idTugasBesar: DATA.idTugasBesar } });
@@ -182,7 +182,7 @@ function kunci() {
     title: jadi ? "Tetapkan kelompok?" : "Buka kelompok?",
     body: jadi
       ? "<p>Setelah ditetapkan, mahasiswa tidak dapat lagi masuk, pindah, atau keluar kelompok, dan jadwal presentasi mulai terlihat oleh mahasiswa.</p>"
-      : "<p>Mahasiswa akan dapat masuk, pindah, dan keluar kelompok lagi. Jadwal presentasi disembunyikan dari mahasiswa sampai dikunci kembali.</p>",
+      : "<p>Mahasiswa akan dapat masuk, pindah, dan keluar kelompok lagi. Jadwal presentasi disembunyikan dari mahasiswa sampai ditetapkan kembali.</p>",
     ok: jadi ? "Ya, tetapkan" : "Ya, buka kelompok", danger: !jadi,
     onOk: async () => {
       sibuk = true;
@@ -190,7 +190,7 @@ function kunci() {
         await api(`/dosen/tugas-besar/${encodeURIComponent(DATA.idTugasBesar)}/kunci`, { method: "PUT", body: { dikunci: jadi } });
         await muat(); render();
         showToast(jadi ? "Kelompok ditetapkan" : "Kelompok dibuka");
-      } catch (e) { gagal("Tidak dapat mengubah status kunci", e); }
+      } catch (e) { gagal("Tidak dapat mengubah status kelompok", e); }
       finally { sibuk = false; }
     }
   });
