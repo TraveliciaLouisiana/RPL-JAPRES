@@ -405,6 +405,6 @@ class AdminServiceTest {
         db.gagalJika("DELETE FROM kelas");
         ApiException e = assertThrows(ApiException.class, () -> service.hapus(JenisData.KELAS, "AIF233101-A"));
         assertEquals(409, e.getStatus().value());
-        assertEquals("data AIF233101-A masih dipake data lain, jadi belum bisa dihapus.", e.getMessage());
+        assertEquals("data AIF233101-A masih dipakai data lain, jadi belum bisa dihapus.", e.getMessage());
     }
 }
