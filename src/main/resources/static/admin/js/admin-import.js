@@ -77,9 +77,42 @@ function pilihFile(file) {
     if (file.size > MAX_BYTES) return showToast("Ukuran file maksimal 10 MB");
 
     fileDipilih = file;
-    fileNama.textContent = file.name;
+    fileNama.innerHTML = `
+    <span class="file-chip">
+      <i class="fa-solid fa-file-excel"></i>
+      <span>${esc(file.name)}</span>
+      <small>${ukuranFile(file.size)}</small>
+      <button class="file-batal" type="button" id="batalFile" aria-label="Batalkan pilihan file" title="Batalkan">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </span>
+    <span class="file-ganti">Pilih file lain dengan tombol Pilih File</span>`;
+    document.getElementById("batalFile").addEventListener("click", clearFile);
     tombolImport.disabled = false;
     hasilPanel.classList.add("hidden");
+}
+
+// ukuran file dalam KB atau MB, biar gampang dibaca
+function ukuranFile(bytes) {
+    return bytes >= 1024 * 1024
+        ? `${(bytes / 1024 / 1024).toFixed(1)} MB`
+        : `${Math.max(1, Math.round(bytes / 1024))} KB`;
+}
+
+// cuma ngosongin pilihan file, panel hasil nggak ikut hilang
+function clearFile() {
+    fileDipilih = null;
+    fileInput.value = "";
+    dropzone.classList.remove("has-file");
+    fileNama.textContent = "Belum ada file dipilih";
+    tombolImport.disabled = true;
+}
+
+function reset() {
+    clearFile();
+    hasilPanel.classList.add("hidden");
+    const cfg = JENIS[jenis];
+    hint.innerHTML = `Kolom wajib: <b>${cfg.kolom.join(", ")}</b><br>Contoh baris: <span class="contoh">${cfg.contoh.join(" | ")}</span>`;
 }
 
 /* template */
