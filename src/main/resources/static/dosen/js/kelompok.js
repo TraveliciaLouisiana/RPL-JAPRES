@@ -70,7 +70,7 @@ function render() {
     : `<section class="panel"><p class="empty">Belum ada kelompok untuk mata kuliah ini. Klik <b>Tambah Kelompok</b> untuk membuat kelompok pertama; mahasiswa lalu memilih kelompok sendiri.</p></section>`;
 
   const catatan = locked
-    ? `<p class="dk-note"><i class="fa-solid fa-lock"></i> Kelompok dikunci: anggota dan kelompok tidak dapat diubah. Klik <b>Buka Kunci</b> untuk mengubahnya.</p>` : "";
+    ? `<p class="dk-note"><i class="fa-solid fa-lock"></i> Kelompok sudah ditetapkan: anggota dan kelompok tidak dapat diubah. Klik <b>Buka Kelompok</b> untuk mengubahnya.</p>` : "";
   box.innerHTML = head + catatan + list;
 }
 
