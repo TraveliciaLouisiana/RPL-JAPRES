@@ -97,7 +97,7 @@
   justify-content: space-between;
   flex-wrap: nowrap;
   gap: 6px;
-  width: max-content;             /* selalu membungkus tanggal + kedua panah, apa pun ukuran hurufnya */
+  width: max-content;             /* membungkus tanggal (lebarnya tetap, lihat .jd-week b) + kedua panah */
   background: var(--pale);
   border-radius: 10px;
   padding: 4px;
@@ -108,6 +108,9 @@
   white-space: nowrap;
   flex: none;
   text-align: center;
+  /* lebar TETAP untuk minggu mana pun: muat label terpanjang "26 Agu – 30 Agu 2030" (±158px pada 14.5px Inter) */
+  width: 160px;
+  box-sizing: content-box;          /* lebar di atas = ruang teks saja, padding ditambahkan di luar */
 }
 .jd-week .icon-btn { flex-shrink: 0; }
 
@@ -168,6 +171,7 @@
 @container (max-width: 800px) {
   .jd-toolbar { gap: 8px; padding: 18px 12px 12px; }
   .jd-year { display: none; }
+  .jd-week b { width: 118px; }      /* tanpa tahun: label terpanjang "26 Agu – 30 Agu" ±116px */
   .jd-field > small i { display: none; }
   .jd-week .icon-btn { width: 26px; }
   .jd-field select { padding: 0 4px 0 8px; }
@@ -196,6 +200,9 @@
 /* Kartu jadwal mengajar Dosen: gaya kartu kuliah mahasiswa versi netral */
 .dosen-class { --accent: #3b82c4; z-index: 1; }
 .dosen-class .ev-badge { background: #d7ebff; color: var(--blue-dark); }
+/* kartu ini hanya informasi: klik tidak melakukan apa-apa, jadi tanpa efek hover dan kursor biasa */
+.dosen-class { cursor: default; }
+.dosen-class:hover { z-index: 1; transform: none; box-shadow: 0 1px 3px rgba(20, 36, 59, .22); }
 
 /* Pil "Kel. N: 10.00 – 10.30" (slot presentasi kelompok) */
 .slot-pill {
