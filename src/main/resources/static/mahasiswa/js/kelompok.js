@@ -14,7 +14,7 @@ function render() {
 
    // Pemberitahuan hanya muncul saat Dosen sudah mengunci kelompok.
   document.getElementById("lockNotice").innerHTML = locked
-    ? `<div class="info-bar warn"><span><b>Kelompok sudah dikunci oleh Dosen.</b> Anda tidak dapat pindah kelompok. Anda hanya dapat melihat nama &amp; NPM anggota serta jadwal presentasi.</span></div>`
+    ? `<div class="info-bar warn"><span><b>Kelompok sudah ditetapkan oleh Dosen.</b> Anda tidak dapat pindah kelompok. Anda hanya dapat melihat nama &amp; NPM anggota serta jadwal presentasi.</span></div>`
     : "";  
   renderGroups(locked);
   renderSaveBar(locked);
@@ -109,7 +109,7 @@ async function doSave() {
 // Tombol Keluar Kelompok (hanya sebelum dikunci)
 function tryLeave() {
   const g = getMyGroup(); if (!g) return;
-  if (isLocked()) return reject("Tidak dapat keluar kelompok", "Kelompok sudah dikunci oleh Dosen, sehingga Anda tidak dapat keluar dari kelompok.");
+  if (isLocked()) return reject("Tidak dapat keluar kelompok", "Kelompok sudah ditetapkan oleh Dosen, sehingga Anda tidak dapat keluar dari kelompok.");
   dialog({ title: `Keluar dari Kelompok ${g.nomor}?`, ok: "Ya, keluar", danger: true,
     body: `<p>Keanggotaan Anda akan dihapus dan slot Anda terbuka untuk mahasiswa lain.</p>`,
     onOk: async () => {
