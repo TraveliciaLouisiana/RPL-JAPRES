@@ -77,7 +77,7 @@ server.port=8080
 **5. Jalankan**
 
 ```bash
-./gradlew bootRun       
+./gradlew bootRun
 ```
 
 Tunggu sampai muncul tulisan `Started JapresApplication`, lalu buka http://localhost:8080. Halaman akan diarahkan ke login.
@@ -94,3 +94,56 @@ Semua dari `data.sql`.
 
 Daftar lengkapnya ada di `database/data.sql`.
 
+## Menjalankan white-box testing
+
+test white-box ada di folder `src/test/java/com/example/japres/`.
+sebagian besar test itu unit test murni (pakai fake JDBC / objek langsung) jadi **ga butuh database** dan ga perlu nyalain postgres.
+
+### yang dibutuhin
+- JDK 21 (sama kayak yang buat jalanin app)
+
+### jalanin semua test
+dari root project:
+
+```bash
+# windows (powershell / cmd)
+.\gradlew.bat test
+
+# mac / linux
+./gradlew test
+```
+
+### jalanin test bagian tertentu (berguna pas ngerjain bagian sendiri)
+```bash
+# semua test admin (punya aku)
+.\gradlew.bat test --tests "com.example.japres.admin.*"
+
+# test session/auth (dipake buat cek akses admin)
+.\gradlew.bat test --tests "com.example.japres.auth.*"
+
+# test aturan jadwal dosen
+.\gradlew.bat test --tests "com.example.japres.dosen.AturanJadwalTest"
+
+# test aturan kelompok dosen
+.\gradlew.bat test --tests "com.example.japres.dosen.AturanKelompokTest"
+
+# test service portal/mahasiswa
+.\gradlew.bat test --tests "com.example.japres.portal.*"
+```
+
+kalau mau lebih detail pas gagal, tambah `--info` atau `--stacktrace`:
+```bash
+.\gradlew.bat test --tests "com.example.japres.admin.*" --console=plain --stacktrace
+```
+
+### lihat laporan hasil test
+setelah jalan, laporan HTML otomatis kebentuk di:
+- `build/reports/tests/test/index.html` (buka di browser)
+
+hasil xml per kelas test juga ada di:
+- `build/test-results/test/`
+
+### catatan penting
+- test `JapresApplicationTests` (`contextLoads`) itu test integrasi spring boot, dia **butuh database postgres nyala** dan konfigurasi `application.properties` bener. jadi kalau mau jalanin semua termasuk ini, pastiin db `JAPRES` udah dibuat dan `application.properties` udah diisi.
+- kalau cuma mau ngecek white-box unit test (yang ga butuh db), jalanin pake filter `--tests` kayak contoh di atas (admin/dosen/portal/auth) biar `contextLoads` ga ikut.
+- di CI (GitHub Actions) semua test dijalanin otomatis, dan CI udah nyediain postgres sementara + env datasource, jadi aman.

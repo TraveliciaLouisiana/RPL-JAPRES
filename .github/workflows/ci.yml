@@ -1,17 +1,18 @@
-# CI: otomatis jalanin test setiap ada push atau pull request.
-# tujuannya biar kalau ada kode yang rusak, ketahuan sebelum masuk ke branch utama
+# ci: jalanin test otomatis tiap push / pull request
+# biar kalau ada yang rusak langsung ketauan sebelum masuk branch utama
 
 name: CI
 
 on:
   push:
+    branches: ["**"]
   pull_request:
 
 jobs:
   test:
     runs-on: ubuntu-latest
 
-    # database PostgreSQL sementara buat test (JapresApplicationTests butuh koneksi database)
+    # database postgres sementara buat test yang butuh koneksi (mis. JapresApplicationTests)
     services:
       postgres:
         image: postgres:16
@@ -22,37 +23,41 @@ jobs:
         ports:
           - 5432:5432
         options: >-
-          --health-cmd pg_isready
-          --health-interval 10s
-          --health-timeout 5s
-          --health-retries 5
+          --health-cmd="pg_isready -U postgres -d japres"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
 
-    # application.properties nggak ada di git (sengaja), jadi koneksi database diisi lewat env
+    # application.properties emang ga di-commit (ada password), jadi koneksi db diisi lewat env
     env:
       SPRING_DATASOURCE_URL: jdbc:postgresql://localhost:5432/japres
       SPRING_DATASOURCE_USERNAME: postgres
       SPRING_DATASOURCE_PASSWORD: postgres
+      SPRING_DATASOURCE_DRIVER_CLASS_NAME: org.postgresql.Driver
 
     steps:
-      - name: Ambil kode dari GitHub
+      - name: ambil kode
         uses: actions/checkout@v4
 
-      - name: Pasang Java 21
+      - name: pasang java 21
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '21'
           cache: gradle
 
-      - name: Beri izin eksekusi ke gradlew
+      - name: kasih izin eksekusi gradlew
         run: chmod +x gradlew
 
-      - name: Jalankan semua test
-        run: ./gradlew test --no-daemon
+      - name: jalanin semua test
+        run: ./gradlew test --no-daemon --stacktrace
 
-      - name: Simpan laporan test
+      - name: upload laporan test
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: laporan-test
-          path: build/reports/tests/
+          path: |
+            build/reports/tests/test
+            build/test-results/test
+          if-no-files-found: warn
