@@ -114,3 +114,9 @@
     padding-left: 20px;
     line-height: 1.7;
 }
+
+/* ini buat keterangan format dan batas ukuran di bawah teks upload */
+.batas-file {
+    font-size: 13px;
+    color: var(--muted);
+}
